@@ -90,7 +90,8 @@ class UsersController extends Controller {
 
         $id = decrypt_data($request->id);
 
-        User::where('id', $id)->where('created_by', getCurrentUser()['id'])->delete();
+        User::where('id', $id)->delete();
+                
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }

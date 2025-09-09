@@ -91,7 +91,7 @@ class ClientsController extends Controller {
 
         $id = decrypt_data($request->id);
 
-        User::where('id', $id)->where('added_user_type', 'admin')->delete();
+        User::where('id', $id)->delete();
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }
