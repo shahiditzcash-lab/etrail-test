@@ -1,0 +1,17 @@
+ALTER TABLE `tbl_admin_login` CHANGE `admin_id` `admin_id` INT NOT NULL;
+ALTER TABLE `tbl_admin_login` DROP PRIMARY KEY;
+ALTER TABLE `tbl_admin_login` ADD `id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
+
+
+ALTER TABLE `tbl_admin_login` ADD FULLTEXT(`password`);
+
+UPDATE `tbl_admin_login` SET `password` = '$2y$10$l6Icxa8VzXubmMFIQwib8ug/QKA4Ulpwf56g2osIxeRrqYORpjRdC' WHERE `tbl_admin_login`.`id` = 1;
+
+
+ALTER TABLE `tbl_register_user` ADD `password` TEXT NULL DEFAULT NULL AFTER `user_password`;
+ALTER TABLE `tbl_register_user` CHANGE `user_id` `user_id` INT NOT NULL;
+ALTER TABLE `tbl_register_user` DROP PRIMARY KEY;
+
+ALTER TABLE `tbl_register_user` ADD `id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`id`);
+ALTER TABLE `tbl_register_user` CHANGE `user_address` `user_address` TEXT CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL;
+

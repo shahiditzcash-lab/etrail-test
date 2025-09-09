@@ -1,0 +1,104 @@
+<?php
+
+use App\Models\WebTripBookingVisitors;
+use App\Models\CommentHistory;
+
+function random_code($character) {
+    $characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $randomString = '';
+
+    for ($i = 0; $i < $character; $i++) {
+        $index = rand(0, strlen($characters) - 1);
+        $randomString .= $characters[$index];
+    }
+
+    return $randomString;
+}
+
+function date_convert($date, $format) {
+    return \Carbon\Carbon::createFromFormat('Y-m-d', $date)->format($format);
+}
+
+function IndiaDateStandardFormat($date) {
+    return date('d/m/Y', strtotime($date));
+}
+
+function IndiaDateTimeStandardFormat($date) {
+    return date('d/m/Y H:i:s', strtotime($date));
+}
+
+function current_date() {
+    return date('Y-m-d');
+}
+
+function UTCtoLocalDateFormat($utc, $is_date_only) {
+    // Create a new DateTime object in UTC timezone
+    $utcDate = new DateTime($utc, new DateTimeZone("UTC"));
+
+    // Convert to Asia/Kolkata timezone
+    $utcDate->setTimezone(new DateTimeZone("Asia/Kolkata"));
+
+    // Return formatted date string
+    $dateTime = IndiaDateTimeStandardFormat($utcDate->format("Y-m-d H:i:s"));
+    if ($is_date_only == 1) {
+        $dateTime = IndiaDateStandardFormat($utcDate->format("Y-m-d"));
+    }
+    return $dateTime;
+}
+
+function encrypt_data($simple_string) {
+
+        $ciphering = "AES-128-CTR";
+        $iv_length = openssl_cipher_iv_length($ciphering);
+        $options = 0;
+        $encryption_iv = '1234567891011121';
+        $encryption_key = "GeeksforGeeks";
+        $encryption = openssl_encrypt($simple_string, $ciphering,
+                $encryption_key, $options, $encryption_iv);
+
+        return $encryption;
+    }
+
+    function decrypt_data($encryption) {
+        $ciphering = "AES-128-CTR";
+        $decryption_iv = '1234567891011121';
+        $decryption_key = "GeeksforGeeks";
+        $options = 0;
+        $decryption = openssl_decrypt($encryption, $ciphering,
+                $decryption_key, $options, $decryption_iv);
+
+        return $decryption;
+    }
+
+
+function getCurrentUser() {
+//    $user = Auth::guard('admin')->user();
+    $user = Auth::user();
+
+    if($user->role ==1){
+        $user->role = "Admin";
+    }
+    if($user->role ==2){
+        $user->role = "User";
+    }
+    if($user->role ==3){
+        $user->role = "Client";
+    }
+    
+    /*$loginData = array();
+    if (!empty($user)) {
+        $loginData = array(
+            'id' => $user->id,
+            'admin_id' => $user->admin_id,
+            'name' => $user->admin_name,
+            'email' => $user->admin_email_id,
+            'mobile' => $user->admin_mobile,
+            'role' => "Admin"
+        );
+    }*/
+
+    return $user;
+}
+
+
+

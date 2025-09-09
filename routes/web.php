@@ -1,0 +1,99 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\LoginController as LoginController;
+use App\Http\Controllers\MasterController as MasterController;
+
+use App\Http\Controllers\HomeController as HomeController;
+use App\Http\Controllers\DashboardController as DashboardController;
+use App\Http\Controllers\UsersController as UsersController;
+use App\Http\Controllers\ClientsController as ClientsController;
+
+
+
+use App\Http\Controllers\Masters\ProductTypesController;
+use App\Http\Controllers\Masters\CategoryController;
+use App\Http\Controllers\Masters\ProductsController;
+
+/*
+  |--------------------------------------------------------------------------
+  | Web Routes
+  |--------------------------------------------------------------------------
+  |
+  | Here is where you can register web routes for your application. These
+  | routes are loaded by the RouteServiceProvider and all of them will
+  | be assigned to the "web" middleware group. Make something great!
+  |
+ */
+/*
+  Route::get('/', function () {
+  return redirect('/login');
+  //    return view('welcome');
+  });
+ */
+Route::get('/', [LoginController::class, 'index'])->name('index');
+Route::get('/login', [LoginController::class, 'index'])->name('index');
+
+Route::post('/loginPost', [LoginController::class, 'loginPost'])->name('loginPost');
+
+Auth::routes();
+
+
+Route::group(['prefix' => 'dashboard'], function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('loadNewCases', [DashboardController::class, 'loadNewCases'])->name('dashboard.loadNewCases');
+    Route::post('loadWIPCases', [DashboardController::class, 'loadWIPCases'])->name('dashboard.loadWIPCases');
+    Route::post('loadInTatCases', [DashboardController::class, 'loadInTatCases'])->name('dashboard.loadInTatCases');
+    Route::post('loadOutTatCases', [DashboardController::class, 'loadOutTatCases'])->name('dashboard.loadOutTatCases');
+    Route::post('loadCompletedCases', [DashboardController::class, 'loadCompletedCases'])->name('dashboard.loadCompletedCases');
+});
+
+Route::group(['prefix' => 'users'], function () {
+    Route::get('/', [UsersController::class, 'index'])->name('users.index');
+    Route::post('list', [UsersController::class, 'list'])->name('users.list');
+    Route::get('add', [UsersController::class, 'add'])->name('users.add');
+    Route::get('edit', [UsersController::class, 'edit'])->name('users.edit');
+    Route::post('save', [UsersController::class, 'save'])->name('users.save');
+    Route::post('delete_record', [UsersController::class, 'delete_record'])->name('users.delete_record');
+});
+
+Route::group(['prefix' => 'clients'], function () {
+    Route::get('/', [ClientsController::class, 'index'])->name('users.index');
+    Route::post('list', [ClientsController::class, 'list'])->name('users.list');
+    Route::get('add', [ClientsController::class, 'add'])->name('users.add');
+    Route::get('edit', [ClientsController::class, 'edit'])->name('users.edit');
+    Route::post('save', [ClientsController::class, 'save'])->name('users.save');
+    Route::post('delete_record', [ClientsController::class, 'delete_record'])->name('users.delete_record');
+});
+
+Route::group(['prefix' => 'masters'], function () {
+    Route::post('/getState', [MasterController::class, 'getState'])->name('master.getState');
+    Route::post('/getCity', [MasterController::class, 'getCity'])->name('master.getCity');
+});
+
+
+
+
+
+
+
+Route::get('product_type', [ProductTypesController::class, 'index'])->name('masters.product_type');
+Route::get('product_type/list', [ProductTypesController::class, 'list'])->name('masters.product_type.list');
+Route::post('product_type/save', [ProductTypesController::class, 'save'])->name('masters.product_type.save');
+Route::post('product_type/delete', [ProductTypesController::class, 'delete'])->name('masters.product_type.delete');
+//});
+//Route::group(['prefix' => 'master'], function () {
+Route::get('category', [CategoryController::class, 'index'])->name('masters.category');
+Route::get('category/list', [CategoryController::class, 'list'])->name('masters.category.list');
+Route::post('category/save', [CategoryController::class, 'save'])->name('masters.category.save');
+Route::post('category/delete', [CategoryController::class, 'delete'])->name('masters.category.delete');
+//});
+Route::group(['prefix' => 'products'], function () {
+    Route::get('/', [ProductsController::class, 'index'])->name('masters.products');
+    Route::get('list', [ProductsController::class, 'list'])->name('masters.products.list');
+    Route::get('edit/{id}', [ProductsController::class, 'edit'])->name('masters.products.edit');
+    Route::get('add', [ProductsController::class, 'add'])->name('masters.products.add');
+    Route::post('save', [ProductsController::class, 'save'])->name('masters.products.save');
+    Route::post('delete', [ProductsController::class, 'delete'])->name('masters.products.delete');
+});
+
