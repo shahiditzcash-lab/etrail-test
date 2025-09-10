@@ -69,7 +69,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                     <div class="row pt-3">
                                         <div class="col-md-4">
                                             <div class="mb-3">
-                                                <label class="form-label">Company User Name</label>
+                                                <label class="form-label">Company User Name <span class="text-danger">*</span></label>
                                                 <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
                                                 <small class="form-control-feedback text-danger" id="error-username" >
 
@@ -78,7 +78,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-4">
                                             <div class="mb-3">
-                                                <label class="form-label">Company Name</label>
+                                                <label class="form-label">Company Name <span class="text-danger">*</span></label>
                                                 <input value="{{$name}}" type="text" id="name" name="name" class="form-control" placeholder="Company Name" >
                                                 <small class="form-control-feedback text-danger" id="error-name" >
 
@@ -244,7 +244,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-4">
                                             <div class="mb-3">
-                                                <label class="form-label">Status</label>
+                                                <label class="form-label">Status <span class="text-danger">*</span></label>
                                                 <select id="status" name="status" class="select2 form-control" tabindex="1" >
                                                     <option value="">--Select Status--</option>
                                                     <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
@@ -272,7 +272,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                     <div class="row mt-3">
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Name</label>
+                                                <label class="form-label">Name <span class="text-danger">*</span></label>
                                                 <input value="" type="text" id="spoc_name" name="spoc_name" class="form-control" placeholder="Spoc Name" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_name" >
 
@@ -281,7 +281,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Number</label>
+                                                <label class="form-label">Number <span class="text-danger">*</span></label>
                                                 <input value="" type="text" id="spoc_number" name="spoc_number" class="form-control number_allowed_only" placeholder="Spoc Number" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_number" >
 
@@ -299,7 +299,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Location</label>
+                                                <label class="form-label">Location <span class="text-danger">*</span></label>
                                                 <input value="" type="text" id="spoc_location" name="spoc_location" class="form-control" placeholder="Spoc Location" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_location" >
 
@@ -308,7 +308,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Email</label>
+                                                <label class="form-label">Email <span class="text-danger">*</span></label>
                                                 <input type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
                                                 <small class="form-control-feedback text-danger" id="error-email">
 
@@ -319,7 +319,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <!--/span-->
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Password</label>
+                                                <label class="form-label">Password <span class="text-danger">*</span></label>
                                                 <input type="text" id="password" name="password" class="form-control" placeholder="Password" maxlength="8">
                                                 <small class="form-control-feedback text-danger" id="error-password" >
 
@@ -328,7 +328,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Confirm Password</label>
+                                                <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
                                                 <input type="text" id="cpassword" name="cpassword" class="form-control" placeholder="Confirm Password" maxlength="8">
                                                 <small class="form-control-feedback text-danger" id="error-cpassword" >
 
@@ -551,7 +551,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                     <div class="row mt-3">
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">HR Name</label>
+                                                <label class="form-label">HR Name <span class="text-danger">*</span></label>
                                                 <input type="text" id="HR_Head_name" name="HR_Head_name" class="form-control" placeholder="HR Name" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_name" >
 
@@ -560,7 +560,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Mobile Number</label>
+                                                <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
                                                 <input type="text" id="HR_Head_mobile_number" name="HR_Head_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_mobile_number" >
 
@@ -569,7 +569,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
-                                                <label class="form-label">Email</label>
+                                                <label class="form-label">Email <span class="text-danger">*</span></label>
                                                 <input type="text" id="HR_Head_email" name="HR_Head_email" class="form-control" placeholder="Email" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_email" >
 
