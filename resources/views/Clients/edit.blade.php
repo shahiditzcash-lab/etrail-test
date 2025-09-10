@@ -42,6 +42,11 @@ $country_id = !empty($results->country_id) ? $results->country_id : '';
 $state_id = !empty($results->state_id) ? $results->state_id : '';
 $city_id = !empty($results->city_id) ? $results->city_id : '';
 $status = !empty($results->status) ? $results->status : '';
+
+
+$billing_country_id = !empty($results->billing_country_id) ? $results->billing_country_id : '';
+$billing_state_id = !empty($results->billing_state_id) ? $results->billing_state_id : '';
+$billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id : '';
 ?>
 
 <div class="body-wrapper">
@@ -113,7 +118,9 @@ $status = !empty($results->status) ? $results->status : '';
                                                 <label class="form-label">Company Legal Identity</label>
                                                 <select class="form-select select2" id="company_legal_identity" name="company_legal_identity" >
                                                     <option value="0">--Select Company Legal Identity--</option>
-
+                                                    @foreach(LegalIdentity() as $key=>$value)
+                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    @endforeach
                                                 </select>
 
                                                 <small class="form-control-feedback text-danger" id="error-company_legal_identity" >
@@ -126,7 +133,9 @@ $status = !empty($results->status) ? $results->status : '';
                                                 <label class="form-label">Client Industry</label>
                                                 <select class="form-select select2" id="client_industry" name="client_industry" >
                                                     <option value="0">--Select Client Industry--</option>
-
+                                                    @foreach(ClientIndustry() as $key=>$value)
+                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-client_industry" >
 
@@ -147,30 +156,24 @@ $status = !empty($results->status) ? $results->status : '';
                                                 <label class="form-label">Pricing Type</label>
                                                 <select class="form-select select2" id="pricing_type" name="pricing_type" >
                                                     <option value="0">--Select Pricing Type--</option>
+                                                    @foreach(PricingType() as $key=>$value)
+                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-pricing_type" >
 
                                                 </small>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Client Industry</label>
-                                                <select class="form-select" id="client_industry" name="client_industry" >
-                                                    <option value="0">--Select Client Industry--</option>
 
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-client_industry" >
-
-                                                </small>
-                                            </div>
-                                        </div>
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Mode of Verification</label>
                                                 <select class="form-select" id="mode_verification" name="mode_verification" >
                                                     <option value="0">--Select Mode of Verification--</option>
-
+                                                    @foreach(ModeVerification() as $key=>$value)
+                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-mode_verification" >
 
@@ -195,28 +198,7 @@ $status = !empty($results->status) ? $results->status : '';
                                                 </small>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status</label>
-                                                <select id="status" name="status" class="select2 form-control" tabindex="1" >
-                                                    <option value="">--Select Status--</option>
-                                                    <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
-                                                    <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-status" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Address</label>
-                                                <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" ></textarea>
-                                                <small class="form-control-feedback text-danger" id="error-company_address">
-
-                                                </small>
-                                            </div>
-                                        </div>
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Country</label>
@@ -256,6 +238,28 @@ $status = !empty($results->status) ? $results->status : '';
                                                 <label class="form-label">Postal Code</label>
                                                 <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
                                                 <small class="form-control-feedback text-danger" id="error-postal_code" >
+
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="mb-3">
+                                                <label class="form-label">Status</label>
+                                                <select id="status" name="status" class="select2 form-control" tabindex="1" >
+                                                    <option value="">--Select Status--</option>
+                                                    <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
+                                                    <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
+                                                </select>
+                                                <small class="form-control-feedback text-danger" id="error-status" >
+
+                                                </small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="mb-3">
+                                                <label class="form-label">Company Address</label>
+                                                <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" ></textarea>
+                                                <small class="form-control-feedback text-danger" id="error-company_address">
 
                                                 </small>
                                             </div>
@@ -694,9 +698,74 @@ function load_city() {
     });
 }
 
+/*------------------------------------------------------------*/
+var selected_billing_state_id = "{{$billing_state_id}}";
+var selected_billing_city_id = "{{$billing_city_id}}";
+
+$('body').on('change', '#billing_country_id', function () {
+    load_biling_state();
+});
+setTimeout(function () {
+    load_biling_state();
+}, 1000);
+function load_biling_state() {
+    country_id = $('#billing_country_id').val();
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/masters/getState') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            country_id: country_id,
+            selected_state_id: selected_billing_state_id
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#billing_state_id').html(data.html);
+            load_billing_city();
+        },
+        error: function (data) {
+
+        }
+    });
+}
+$('body').on('change', '#billing_state_id', function () {
+    load_billing_city();
+});
+function load_billing_city() {
+    state_id = $('#billing_state_id').val();
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/masters/getCity') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            state_id: state_id,
+            selected_city_id: selected_billing_city_id
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#billing_city_id').html(data.html);
+        },
+        error: function (data) {
+
+        }
+    });
+}
+
 $('#save_form').on('submit', (function (e) {
 
-     toastr.error("Sorry, We are working on", "");
+    toastr.error("Sorry, We are working on", "");
     return false;
     e.preventDefault();
     $('.form-control-feedback').text('');

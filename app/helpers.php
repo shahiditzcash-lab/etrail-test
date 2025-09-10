@@ -48,57 +48,92 @@ function UTCtoLocalDateFormat($utc, $is_date_only) {
 
 function encrypt_data($simple_string) {
 
-        $ciphering = "AES-128-CTR";
-        $iv_length = openssl_cipher_iv_length($ciphering);
-        $options = 0;
-        $encryption_iv = '1234567891011121';
-        $encryption_key = "GeeksforGeeks";
-        $encryption = openssl_encrypt($simple_string, $ciphering,
-                $encryption_key, $options, $encryption_iv);
+    $ciphering = "AES-128-CTR";
+    $iv_length = openssl_cipher_iv_length($ciphering);
+    $options = 0;
+    $encryption_iv = '1234567891011121';
+    $encryption_key = "GeeksforGeeks";
+    $encryption = openssl_encrypt($simple_string, $ciphering,
+            $encryption_key, $options, $encryption_iv);
 
-        return $encryption;
-    }
+    return $encryption;
+}
 
-    function decrypt_data($encryption) {
-        $ciphering = "AES-128-CTR";
-        $decryption_iv = '1234567891011121';
-        $decryption_key = "GeeksforGeeks";
-        $options = 0;
-        $decryption = openssl_decrypt($encryption, $ciphering,
-                $decryption_key, $options, $decryption_iv);
+function decrypt_data($encryption) {
+    $ciphering = "AES-128-CTR";
+    $decryption_iv = '1234567891011121';
+    $decryption_key = "GeeksforGeeks";
+    $options = 0;
+    $decryption = openssl_decrypt($encryption, $ciphering,
+            $decryption_key, $options, $decryption_iv);
 
-        return $decryption;
-    }
-
+    return $decryption;
+}
 
 function getCurrentUser() {
 //    $user = Auth::guard('admin')->user();
     $user = Auth::user();
 
-    if($user->role ==1){
+    if ($user->role == 1) {
         $user->role = "Admin";
     }
-    if($user->role ==2){
+    if ($user->role == 2) {
         $user->role = "User";
     }
-    if($user->role ==3){
+    if ($user->role == 3) {
         $user->role = "Client";
     }
-    
-    /*$loginData = array();
-    if (!empty($user)) {
-        $loginData = array(
-            'id' => $user->id,
-            'admin_id' => $user->admin_id,
-            'name' => $user->admin_name,
-            'email' => $user->admin_email_id,
-            'mobile' => $user->admin_mobile,
-            'role' => "Admin"
-        );
-    }*/
+
+    /* $loginData = array();
+      if (!empty($user)) {
+      $loginData = array(
+      'id' => $user->id,
+      'admin_id' => $user->admin_id,
+      'name' => $user->admin_name,
+      'email' => $user->admin_email_id,
+      'mobile' => $user->admin_mobile,
+      'role' => "Admin"
+      );
+      } */
 
     return $user;
 }
 
+function LegalIdentity() {
+    $results = array(
+        1 => 'Ltd',
+        2 => 'Pvt.Ltd',
+        3 => 'Proprietorship',
+        4 => 'Partnership', 'LLP'
+    );
+    return $results;
+}
 
+function ClientIndustry() {
+    $results = array(
+        1 => 'IT',
+        2 => 'Pvt.Ltd',
+        3 => 'Proprietorship',
+        4 => 'Partnership',
+        5 => 'LLP'
+    );
+    return $results;
+}
 
+function PricingType() {
+    $results = array(
+        1 => 'Package',
+        2 => 'Check',
+        3 => 'Multiple Package',
+        4 => 'Package + Check'
+    );
+    return $results;
+}
+
+function ModeVerification() {
+    $results = array(
+        1 => 'Verbal',
+        2 => 'Written'
+    );
+    return $results;
+}
