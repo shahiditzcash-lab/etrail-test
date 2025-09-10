@@ -168,7 +168,7 @@
 
                                         </div>
 
-                                        <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">
+                                        <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2" id="submit_button">
                                             {{ __('Sign In') }}
                                         </button>
 
@@ -448,6 +448,7 @@
                                 }
                                 var login_url = $('#formAuthentication').attr('action');
 
+                               $('#submit_button').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
                                $.ajaxSetup({
                                     headers: {
                                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -466,15 +467,18 @@
                                         if (response.status) {
                                             $('.password-error').html('<center><span class="text-success">'+response.message+'</span></center>');
                                          //   $('.password-error').text(response.message);
+
                                             setTimeout(function(){
+                                                $('#submit_button').html('Sign In');
                                                 window.location.href = response.redirect_url;
-                                            },2000);
+                                            },1000);
 
                                         } else {
                                             $('.password-error').html('<center><span class="text-danger">'+response.message+'</span></center>');
                                         }
                                     },
                                     error: function (xhr) {
+                                        $('#submit_button').html('Sign In');
                                         $('#responseMsg').text(xhr.responseJSON.message || 'Something went wrong');
                                     }
                                 });
@@ -502,14 +506,7 @@
                                     return false;
                                 }
                             }
-        </script>
 
-
-
-
-
-
-        <script>
             function validateCaptchaText() {
                 const captchaText = captchaTextField.value.trim().toLowerCase();
                 if (captchaText === "captcha") {
