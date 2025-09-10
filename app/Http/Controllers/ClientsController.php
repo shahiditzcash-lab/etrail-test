@@ -74,7 +74,7 @@ class ClientsController extends Controller {
 
     public function save(Request $request) {
 
-        $validator = $this->UserSaveValidate($request);
+        $validator = $this->ClientSaveValidate($request);
 
         if ($validator->fails()) {
 
@@ -82,9 +82,12 @@ class ClientsController extends Controller {
                         'status' => 'error',
                         'errors' => $validator->errors()
                             ], 422);
-        }
-        $data = $this->ClientsServices->save_user($request);
-        echo json_encode($data);
+        } 
+        /*
+          $data = $this->ClientsServices->save_user($request);
+          echo json_encode($data); */
+
+        echo json_encode(array('status' => false, 'message' => "Sorry, I am working on that"));
     }
 
     public function delete_record(Request $request) {

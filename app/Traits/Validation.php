@@ -47,4 +47,38 @@ trait Validation {
 
         return $validator;
     }
+
+    public function ClientSaveValidate($request) {
+
+        $data = [
+            'username' => 'required',
+            'name' => 'required',
+            'company_name' => 'required',
+            'status' => 'required|not_in:0',
+            'spoc_name' => 'required',
+            'spoc_number' => 'required',
+            'spoc_designation' => 'required',
+            'spoc_location' => 'required',
+            'email' => 'required|email',
+//            'HR_name' => 'required',
+//            'HR_mobile_number' => 'required',
+//            'HR_email' => 'required',
+//            'HR_designation' => 'required',
+            'HR_email' => 'required|email',
+            'HR_Head_name' => 'required',
+            'HR_Head_mobile_number' => 'required',
+        ];
+
+        if (empty($request->edit_id)) {
+            $data['password'] = 'required';
+        }
+
+        if (!empty($request->company_logo)) {
+            $data['company_logo'] = 'required|image|mimes:jpg,jpeg,png|max:2048';
+        }
+
+        $validator = Validator::make($request->all(), $data);
+
+        return $validator;
+    }
 }

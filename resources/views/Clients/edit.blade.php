@@ -43,7 +43,6 @@ $state_id = !empty($results->state_id) ? $results->state_id : '';
 $city_id = !empty($results->city_id) ? $results->city_id : '';
 $status = !empty($results->status) ? $results->status : '';
 
-
 $billing_country_id = !empty($results->billing_country_id) ? $results->billing_country_id : '';
 $billing_state_id = !empty($results->billing_state_id) ? $results->billing_state_id : '';
 $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id : '';
@@ -79,7 +78,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company Name <span class="text-danger">*</span></label>
-                                                <input value="{{$name}}" type="text" id="name" name="name" class="form-control" placeholder="Company Name" >
+                                                <input value="{{$name}}" type="text" id="company_name" name="company_name" class="form-control" placeholder="Company Name" >
                                                 <small class="form-control-feedback text-danger" id="error-name" >
 
                                                 </small>
@@ -322,15 +321,6 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <label class="form-label">Password <span class="text-danger">*</span></label>
                                                 <input type="text" id="password" name="password" class="form-control" placeholder="Password" maxlength="8">
                                                 <small class="form-control-feedback text-danger" id="error-password" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
-                                                <input type="text" id="cpassword" name="cpassword" class="form-control" placeholder="Confirm Password" maxlength="8">
-                                                <small class="form-control-feedback text-danger" id="error-cpassword" >
 
                                                 </small>
                                             </div>
@@ -765,8 +755,7 @@ function load_billing_city() {
 
 $('#save_form').on('submit', (function (e) {
 
-    toastr.error("Sorry, We are working on", "");
-    return false;
+
     e.preventDefault();
     $('.form-control-feedback').text('');
     var id = $('#edit_id').val();
@@ -793,7 +782,8 @@ $('#save_form').on('submit', (function (e) {
                     window.location.href = "{{url('/clients')}}";
                 }, 1000);
             } else {
-                $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
+                toastr.error(data.message, "");
+//                $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
                 return false;
 
             }
