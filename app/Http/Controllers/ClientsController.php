@@ -8,6 +8,7 @@ use Auth;
 use DB;
 //---------- Models -------------
 use App\Models\User;
+use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -57,8 +58,6 @@ class ClientsController extends Controller {
 
         $data = $this->ClientsServices->user_details($request);
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
-        $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
-        $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
         return view('Clients.edit', $data);
     }
 
@@ -66,8 +65,6 @@ class ClientsController extends Controller {
         $data['results'] = [];
 
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
-        $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
-        $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
 
         return view('Clients.edit', $data);
     }
@@ -82,18 +79,19 @@ class ClientsController extends Controller {
                         'status' => 'error',
                         'errors' => $validator->errors()
                             ], 422);
-        } 
-        /*
-          $data = $this->ClientsServices->save_user($request);
-          echo json_encode($data); */
+        }
 
-        echo json_encode(array('status' => false, 'message' => "Sorry, I am working on that"));
+        $data = $this->ClientsServices->save_user($request);
+        echo json_encode($data);
+
+
     }
 
     public function delete_record(Request $request) {
 
         $id = decrypt_data($request->id);
 
+        UserProfile::where('user_id', $id)->delete();
         User::where('id', $id)->delete();
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));

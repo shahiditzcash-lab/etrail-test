@@ -103,6 +103,7 @@
 
 <script>
 
+
 $(function () {
 
     $('body').on('click', '#load_more', function () {
@@ -127,29 +128,46 @@ $(function () {
         var id = $(this).attr('data-id');
         var index = $(this).attr('data-index');
 
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.value) {
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                var action_url = "{{ url('/users/delete_record') }}";
+                $.ajax({
+                    type: 'POST',
+                    url: action_url,
+                    data: {
+                        id: id
+                    },
+                    dataType: "json",
+                    success: (data) => {
+
+                        $('#qtr_' + index).remove();
+                        //toastr.success("Record deleted Successfully", "");
+                        Swal.fire("Deleted!", "Your record has been deleted.", "success");
+                        load_user_record(1);
+                    },
+                    error: function (data) {
+
+                    }
+                });
+
             }
         });
-        var action_url = "{{ url('/users/delete_record') }}";
-        $.ajax({
-            type: 'POST',
-            url: action_url,
-            data: {
-                id: id
-            },
-            dataType: "json",
-            success: (data) => {
 
-                $('#qtr_' + index).remove();
-                toastr.success("Record deleted Successfully", "");
-                load_user_record(1);
-            },
-            error: function (data) {
 
-            }
-        });
+        /* */
 
     });
 

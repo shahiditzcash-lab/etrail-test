@@ -92,21 +92,13 @@ $status = !empty($results->status) ? $results->status : '';
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Password</label>
-                                                <input type="text" id="password" name="password" class="form-control" placeholder="Password" maxlength="8">
+                                                <input type="text" id="password" name="password" class="form-control" placeholder="Password" >
                                                 <small class="form-control-feedback text-danger" id="error-password" >
 
                                                 </small>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Confirm Password</label>
-                                                <input type="text" id="cpassword" name="cpassword" class="form-control" placeholder="Confirm Password" maxlength="8">
-                                                <small class="form-control-feedback text-danger" id="error-cpassword" >
-
-                                                </small>
-                                            </div>
-                                        </div>
+                                    
                                         <div class="col-md-4">
                                             <div class="mb-3 has-success">
                                                 <label class="form-label">Gender</label>

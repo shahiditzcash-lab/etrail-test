@@ -352,6 +352,8 @@
 
 
         <script>
+         
+
                             const captchaDisplay = document.getElementById("captcha-display");
                             const captchaTextField = document.getElementById("captchaText");
                             const captchaTextError = document.getElementById("captcha-text-error");
@@ -449,6 +451,7 @@
                                 var login_url = $('#formAuthentication').attr('action');
 
                                $('#submit_button').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...');
+
                                $.ajaxSetup({
                                     headers: {
                                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -469,16 +472,22 @@
                                          //   $('.password-error').text(response.message);
 
                                             setTimeout(function(){
-                                                $('#submit_button').html('Sign In');
+
                                                 window.location.href = response.redirect_url;
                                             },1000);
 
                                         } else {
                                             $('.password-error').html('<center><span class="text-danger">'+response.message+'</span></center>');
                                         }
+                                        setTimeout(function(){
+                                            $('#submit_button').html('Sign In');
+                                        },1000)
+
                                     },
                                     error: function (xhr) {
-                                        $('#submit_button').html('Sign In');
+                                         setTimeout(function(){
+                                            $('#submit_button').html('Sign In');
+                                        },1000)
                                         $('#responseMsg').text(xhr.responseJSON.message || 'Something went wrong');
                                     }
                                 });

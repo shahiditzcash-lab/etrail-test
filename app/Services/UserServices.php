@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Auth;
 // ------------ Model ------------------
 use App\Models\User;
+use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -133,7 +134,7 @@ class UserServices {
             $dataObject->created_by = getCurrentUser()['id'];
         }
         $dataObject->username = $request->username;
-        $dataObject->name = $request->username;
+        $dataObject->name = ucfirst($request->username);
         $dataObject->email = $request->email;
         $dataObject->mobile = $request->mobile_number;
         $dataObject->gender = $request->gender;
@@ -152,7 +153,7 @@ class UserServices {
 
             if (!empty($dataObject->profile_image)) {
                 try {
-                    unlink(public_path("uploads/".$dataObject->profile_image));
+                    unlink(public_path("uploads/" . $dataObject->profile_image));
                 } catch (\Exception $e) {
 
                 }
@@ -165,6 +166,17 @@ class UserServices {
         }
 
         $dataObject->save();
+
+        $user_id = $dataObject->id;
+
+        $UserProfile = UserProfile::where('user_id', $user_id)->first();
+
+        if (empty($UserProfile)) {
+            $UserProfile = new UserProfile();
+            $UserProfile->client_id = time() . $user_id;
+            $UserProfile->user_id = $user_id;
+        }
+        $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully");
     }

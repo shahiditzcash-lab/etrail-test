@@ -8,6 +8,7 @@ use Auth;
 use DB;
 //---------- Models -------------
 use App\Models\User;
+use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -90,8 +91,8 @@ class UsersController extends Controller {
 
         $id = decrypt_data($request->id);
 
+        UserProfile::where('user_id', $id)->delete();
         User::where('id', $id)->delete();
-                
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }

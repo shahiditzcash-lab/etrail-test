@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Auth;
 // ------------ Model ------------------
 use App\Models\User;
+use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -26,29 +27,21 @@ class ClientsServices {
 
         $id = decrypt_data($request->i);
 
-        $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
-                })
-                ->where('users.id', $id)
+        $results = User::join('users_profile', function ($join) {
+                    $join->on('users.id', '=', 'users_profile.user_id');
+                })->where('users.id', $id)
                 ->where('users.role', 3)
                 ->orderBy('users.id', 'desc')
                 ->select(
+                        'users_profile.*',
                         'users.*',
-                        'users.pincode as postal_code',
-                        'users_role_master.user_role_name',
-                )
+                        'users.pincode as postal_code')
                 ->first();
         if (!empty($results)) {
-            if (!empty($results->user_type)) {
-                $user_type = json_decode($results->user_type, true); // Convert JSON string to PHP array
-                $user_type_array = UserTypeMaster::whereIn('user_type_id', $user_type)->select('user_type_name', 'user_type_id')->get()->toArray();
-                $results->user_type_array = !empty($user_type_array) ? array_column($user_type_array, 'user_type_id') : [];
-                $results->user_type = !empty($user_type_array) ? array_column($user_type_array, 'user_type_name') : '';
-            } else {
-                $results->user_type = [];
-                $results->user_type_array = [];
-            }
+
         }
+
+
         $data['results'] = $results;
 
         return $data;
@@ -63,10 +56,9 @@ class ClientsServices {
 
         $search = $request->search;
 
-        $data['results'] = $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
-                })
-                ->orderBy('users.id', 'desc')
+        $data['results'] = $results = User::join('users_profile', function ($join) {
+                    $join->on('users.id', '=', 'users_profile.user_id');
+                })->orderBy('users.id', 'desc')
                 ->select(
                         'users.id',
                         'users.name',
@@ -75,10 +67,13 @@ class ClientsServices {
                         'users.address',
                         'users.user_type',
                         'users.profile_image',
-                        'users_role_master.user_role_name',
                         'users.user_role',
                         'users.user_type',
                         'users.status',
+                        'users.created_at',
+                        'users_profile.client_id',
+                        'users_profile.client_code'
+
                 )->where(function ($query) use ($search) {
                     if (!empty($search)) {
                         $query->where('users.username', 'like', '%' . $search . '%')
@@ -92,15 +87,9 @@ class ClientsServices {
                 ->limit($limit)   // number of records
                 ->get();
 
-        foreach ($results as $row) {
-            if (!empty($row->user_type)) {
-                $user_type = json_decode($row->user_type, true); // Convert JSON string to PHP array
-                $user_type_array = UserTypeMaster::whereIn('user_type_id', $user_type)->select('user_type_name')->get()->toArray();
-                $row->user_type = !empty($user_type_array) ? array_column($user_type_array, 'user_type_name') : '';
-            } else {
-                $row->user_type = [];
-            }
-        }
+//        foreach ($results as $row) {
+//
+//        }
         $data['results'] = $results;
         $data['total_records'] = count($results);
         return $data;
@@ -110,10 +99,6 @@ class ClientsServices {
 
         $edit_id = $request->edit_id;
         $email = $request->email;
-        //  $email = "user1@gmail.com";
-
-
-
 
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {
@@ -129,42 +114,144 @@ class ClientsServices {
             $dataObject = User::find($edit_id);
         } else {
             $dataObject = new User();
-            $dataObject->role = 2;
+            $dataObject->role = 3;
             $dataObject->created_by = getCurrentUser()['id'];
         }
+
+
+
         $dataObject->username = $request->username;
-        $dataObject->name = $request->username;
+        $dataObject->name = ucfirst($request->company_name);
         $dataObject->email = $request->email;
         $dataObject->mobile = $request->mobile_number;
         $dataObject->gender = $request->gender;
+        $dataObject->address = $request->company_address;
+
         $dataObject->country_id = $request->country_id;
         $dataObject->state_id = $request->state_id;
         $dataObject->city_id = $request->city_id;
         $dataObject->pincode = $request->postal_code;
-        $dataObject->user_role = $request->role_id;
+        $dataObject->user_role = 0;
         $dataObject->status = $request->status;
-        $dataObject->user_type = !empty($request->user_type) ? json_encode($request->user_type) : '';
+        $dataObject->user_type = '';
 
         if (!empty($request->password)) {
             $dataObject->password = Hash::make($request->password);
         }
-        if ($request->hasFile('profile_image')) {
+        if ($request->hasFile('company_logo')) {
 
             if (!empty($dataObject->profile_image)) {
                 try {
-                    unlink(public_path("uploads/".$dataObject->profile_image));
+                    unlink(public_path("uploads/" . $dataObject->profile_image));
                 } catch (\Exception $e) {
 
                 }
             }
-
-            $file = $request->file('profile_image');
+            $file = $request->file('company_logo');
             $filename = time() . rand(111, 999) . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('uploads/user_profile'), $filename);
             $dataObject->profile_image = 'user_profile/' . $filename;
         }
 
         $dataObject->save();
+
+        $user_id = $dataObject->id;
+
+        $UserProfile = UserProfile::where('user_id', $user_id)->first();
+
+        if (empty($UserProfile)) {
+            $UserProfile = new UserProfile();
+            $UserProfile->client_id = time() . $user_id;
+            $UserProfile->user_id = $user_id;
+        }
+
+
+        $UserProfile->company_user_name = $request->username;
+        $UserProfile->company_website = $request->company_website;
+        $UserProfile->company_name = $request->company_name;
+        $UserProfile->mobile = $request->mobile_number;
+        $UserProfile->Tat = $request->tat;
+        $UserProfile->company_legal_identity = $request->company_legal_identity;
+        $UserProfile->company_logo = $dataObject->profile_image;
+        $UserProfile->industry = $request->client_industry;
+        $UserProfile->client_code = $request->client_code;
+        if ($request->hasFile('company_certificate')) {
+
+            if (!empty($UserProfile->company_certificate)) {
+                try {
+                    unlink(public_path("uploads/" . $UserProfile->company_certificate));
+                } catch (\Exception $e) {
+
+                }
+            }
+            $file = $request->file('company_certificate');
+            $filename = "certificate_" . time() . rand(111, 999) . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/document'), $filename);
+            $UserProfile->company_certificate = 'document/' . $filename;
+        }
+        if ($request->hasFile('upload_gst')) {
+
+            if (!empty($UserProfile->company_gst_upload)) {
+                try {
+                    unlink(public_path("uploads/" . $UserProfile->company_gst_upload));
+                } catch (\Exception $e) {
+
+                }
+            }
+            $file = $request->file('upload_gst');
+            $filename = "gst_" . time() . rand(111, 999) . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/document'), $filename);
+            $UserProfile->company_gst_upload = 'document/' . $filename;
+        }
+
+        $UserProfile->pricing_type = $request->pricing_type;
+        //   $UserProfile->package = $request->package;
+        //   $UserProfile->check_details = $request->check_details;
+        $UserProfile->mode_of_verification = $request->mode_verification;
+        $UserProfile->company_address = $request->company_address;
+
+        $UserProfile->spoc_name = $request->spoc_name;
+        $UserProfile->spoc_designation = $request->spoc_designation;
+        $UserProfile->spoc_mobile_number = $request->spoc_number;
+        $UserProfile->spoc_email = $request->email;
+        $UserProfile->spoc_location = $request->spoc_location;
+
+        $UserProfile->cin = $request->cin;
+
+        //$UserProfile->cin_upload = $request->cin_upload;
+        $UserProfile->company_gst = $request->company_gst;
+        /*
+          $UserProfile->company_client_state = $request->company_client_state;
+          $UserProfile->company_client_city = $request->company_client_city;
+          $UserProfile->company_client_pincode = $request->company_client_pincode;
+         */
+        $UserProfile->contract_start_date = $request->contract_start_date;
+        $UserProfile->contract_end_date = $request->contract_end_date;
+        $UserProfile->contract_duration = $request->contract_duration;
+
+        $UserProfile->billing_country = $request->billing_country_id;
+        $UserProfile->billing_state = $request->billing_state_id;
+        $UserProfile->billing_city = $request->billing_city_id;
+        $UserProfile->billing_pincode = $request->billing_postal_code;
+        $UserProfile->company_billing_address = $request->billing_company_address;
+
+        $UserProfile->accountant_name = $request->finance_account_name;
+        $UserProfile->accountant_mobile_number = $request->finance_mobile_number;
+        $UserProfile->accountant_email_id = $request->finance_email;
+        $UserProfile->accountant_designation = $request->finance_designation;
+
+        $UserProfile->hr_name = $request->HR_name;
+        $UserProfile->hr_mobile = $request->HR_mobile_number;
+        $UserProfile->hr_email = $request->HR_email;
+        $UserProfile->hr_designation = $request->HR_designation;
+
+        $UserProfile->chro_hr_name = $request->HR_Head_name;
+        $UserProfile->chro_hr_mobile = $request->HR_Head_mobile_number;
+        $UserProfile->chro_hr_email = $request->HR_Head_email;
+        $UserProfile->chro_hr_designation = $request->HR_Head_designation;
+        $UserProfile->status = 1;
+        // $UserProfile->subclient_details = $request->subclient_details;
+        $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully");
     }

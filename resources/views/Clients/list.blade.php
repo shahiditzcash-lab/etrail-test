@@ -1,4 +1,4 @@
-<?php $i = 1;?>
+<?php $i = 1; ?>
 @foreach($results as $row)
 <?php
 $id = $row->id;
@@ -7,6 +7,7 @@ $filePath = public_path('uploads/' . $row->profile_image);
 ?>
 <tr id="qtr_{{$i}}">
     <th hidden>{{$row->id}}</th>
+    <th>{{$row->client_id}}</th>
     <th>
         <div class="d-flex align-items-center">
             @if (file_exists($filePath) && !empty($row->profile_image))
@@ -20,19 +21,11 @@ $filePath = public_path('uploads/' . $row->profile_image);
                 <span class="fw-normal">{{$row->email}}</span>
             </div>
         </div>
-
     </th>
-
-    <th>{{$row->mobile}}</th>
     <th>
-        @if(!empty($row->user_type))
-        @foreach($row->user_type as $key=>$value)
-        <span class="badge bg-primary-subtle text-primary">{{$value}}</span>
-        @endforeach
-        @endif
-
+        {{$row->client_code}}
     </th>
-    <th>{{$row->user_role_name}}</th>
+    <th>{{$row->mobile}}</th>
     <th>
         @if($row->status == 1)
         <span class="badge bg-success-subtle text-success">Active</span>
@@ -61,5 +54,6 @@ $filePath = public_path('uploads/' . $row->profile_image);
         </div>
     </th>
 </tr>
-<?php $i++;; ?>
+<?php $i++;
+; ?>
 @endforeach

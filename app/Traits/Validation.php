@@ -36,7 +36,7 @@ trait Validation {
 
         if (empty($request->edit_id)) {
             $data['password'] = 'required';
-            $data['cpassword'] = 'required';
+            
         }
 
         if (!empty($request->profile_image)) {
@@ -52,7 +52,7 @@ trait Validation {
 
         $data = [
             'username' => 'required',
-            'name' => 'required',
+            'company_name' => 'required',
             'company_name' => 'required',
             'status' => 'required|not_in:0',
             'spoc_name' => 'required',

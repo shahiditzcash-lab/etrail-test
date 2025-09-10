@@ -4,6 +4,7 @@
 /public/hot
 /public/storage
 /public/uploads/user_profile/*.*
+/public/uploads/document/*.*
 /storage/*.key
 /vendor
 .env
@@ -18,4 +19,4 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
-/nbproject/private/
+/nbproject/private/ 

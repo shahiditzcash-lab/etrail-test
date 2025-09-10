@@ -25,7 +25,6 @@
 
 @endsection
 
-
 <?php
 $id = !empty($results->id) ? $results->id : '';
 $name = !empty($results->name) ? $results->name : '';
@@ -36,6 +35,7 @@ $user_type = !empty($results->type) ? $results->user_type : '';
 $user_type_array = !empty($results->user_type_array) ? $results->user_type_array : [];
 $user_role = !empty($results->user_role) ? $results->user_role : '';
 $gender = !empty($results->gender) ? $results->gender : '';
+$address = !empty($results->address) ? $results->address : '';
 
 $postal_code = !empty($results->pincode) ? $results->pincode : '';
 $country_id = !empty($results->country_id) ? $results->country_id : '';
@@ -43,9 +43,53 @@ $state_id = !empty($results->state_id) ? $results->state_id : '';
 $city_id = !empty($results->city_id) ? $results->city_id : '';
 $status = !empty($results->status) ? $results->status : '';
 
-$billing_country_id = !empty($results->billing_country_id) ? $results->billing_country_id : '';
-$billing_state_id = !empty($results->billing_state_id) ? $results->billing_state_id : '';
-$billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id : '';
+$client_id = !empty($results->client_id) ? $results->client_id : '';
+$company_user_name = !empty($results->company_user_name) ? $results->company_user_name : '';
+$company_website = !empty($results->company_website) ? $results->company_website : '';
+$company_name = !empty($results->company_name) ? $results->company_name : '';
+$Tat = !empty($results->Tat) ? $results->Tat : '';
+$company_legal_identity = !empty($results->company_legal_identity) ? $results->company_legal_identity : '';
+$company_logo = !empty($results->company_logo) ? $results->company_logo : '';
+$industry = !empty($results->industry) ? $results->industry : '';
+$client_code = !empty($results->client_code) ? $results->client_code : '';
+$company_certificate = !empty($results->company_certificate) ? $results->company_certificate : '';
+
+$pricing_type = !empty($results->pricing_type) ? $results->pricing_type : '';
+$mode_of_verification = !empty($results->mode_of_verification) ? $results->mode_of_verification : '';
+$spoc_name = !empty($results->spoc_name) ? $results->spoc_name : '';
+$spoc_designation = !empty($results->spoc_designation) ? $results->spoc_designation : '';
+$spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobile_number : '';
+$spoc_email = !empty($results->spoc_email) ? $results->spoc_email : '';
+$spoc_location = !empty($results->spoc_location) ? $results->spoc_location : '';
+
+$cin = !empty($results->cin) ? $results->cin : '';
+$company_gst_upload = !empty($results->company_gst_upload) ? $results->company_gst_upload : '';
+$company_gst = !empty($results->company_gst) ? $results->company_gst : '';
+$contract_start_date = !empty($results->contract_start_date) ? $results->contract_start_date : '';
+$contract_end_date = !empty($results->contract_end_date) ? $results->contract_end_date : '';
+$contract_duration = !empty($results->contract_duration) ? $results->contract_duration : '';
+$billing_country_id = !empty($results->billing_country) ? $results->billing_country : '';
+$billing_state_id = !empty($results->billing_state) ? $results->billing_state : '';
+$billing_city_id = !empty($results->billing_city) ? $results->billing_city : '';
+$billing_pincode = !empty($results->billing_pincode) ? $results->billing_pincode : '';
+$company_billing_address = !empty($results->company_billing_address) ? $results->company_billing_address : '';
+
+$accountant_name = !empty($results->accountant_name) ? $results->accountant_name : '';
+$accountant_mobile_number = !empty($results->accountant_mobile_number) ? $results->accountant_mobile_number : '';
+$accountant_email_id= !empty($results->accountant_email_id) ? $results->accountant_email_id : '';
+$accountant_designation= !empty($results->accountant_designation) ? $results->accountant_designation : '';
+$hr_name = !empty($results->hr_name) ? $results->hr_name : '';
+$hr_mobile = !empty($results->hr_mobile) ? $results->hr_mobile : '';
+
+$hr_email = !empty($results->hr_email) ? $results->hr_email : '';
+$hr_designation = !empty($results->hr_designation) ? $results->hr_designation : '';
+
+$chro_hr_name = !empty($results->chro_hr_name) ? $results->chro_hr_name : '';
+$chro_hr_mobile = !empty($results->chro_hr_mobile) ? $results->chro_hr_mobile : '';
+$chro_hr_email= !empty($results->chro_hr_email) ? $results->chro_hr_email : '';
+$chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr_designation : '';
+
+
 ?>
 
 <div class="body-wrapper">
@@ -87,7 +131,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Client Code</label>
-                                                <input   type="text" id="client_code" name="client_code" class="form-control" placeholder="Client Code" >
+                                                <input  value="{{$client_id}}" type="text" id="client_code" name="client_code" class="form-control" placeholder="Client Code" >
                                                 <small class="form-control-feedback text-danger" id="error-client_code" >
 
                                                 </small>
@@ -96,7 +140,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company Website</label>
-                                                <input  type="text" id="company_website" name="company_website" class="form-control" placeholder="Company Website" >
+                                                <input value="{{$company_website}}" type="text" id="company_website" name="company_website" class="form-control" placeholder="Company Website" >
                                                 <small class="form-control-feedback text-danger" id="error-name" >
 
                                                 </small>
@@ -118,7 +162,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <select class="form-select select2" id="company_legal_identity" name="company_legal_identity" >
                                                     <option value="0">--Select Company Legal Identity--</option>
                                                     @foreach(LegalIdentity() as $key=>$value)
-                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    <option value="{{$key}}" @if($company_legal_identity == $key) selected="selected" @endif>{{$value}}</option>
                                                     @endforeach
                                                 </select>
 
@@ -133,7 +177,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <select class="form-select select2" id="client_industry" name="client_industry" >
                                                     <option value="0">--Select Client Industry--</option>
                                                     @foreach(ClientIndustry() as $key=>$value)
-                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    <option value="{{$key}}" @if($industry == $key) selected="selected" @endif>{{$value}}</option>
                                                     @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-client_industry" >
@@ -144,7 +188,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">TAT(In Working Days)</label>
-                                                <input  type="text" id="tat" name="tat" class="form-control number_allowed_only" placeholder="Ex:XXXX" >
+                                                <input value="{{$Tat}}" type="text" id="tat" name="tat" class="form-control number_allowed_only" placeholder="Ex:XXXX" >
                                                 <small class="form-control-feedback text-danger" id="error-tat" >
 
                                                 </small>
@@ -156,7 +200,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <select class="form-select select2" id="pricing_type" name="pricing_type" >
                                                     <option value="0">--Select Pricing Type--</option>
                                                     @foreach(PricingType() as $key=>$value)
-                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    <option value="{{$key}}"  @if($pricing_type == $key) selected="selected" @endif>{{$value}}</option>
                                                     @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-pricing_type" >
@@ -171,7 +215,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <select class="form-select" id="mode_verification" name="mode_verification" >
                                                     <option value="0">--Select Mode of Verification--</option>
                                                     @foreach(ModeVerification() as $key=>$value)
-                                                    <option value="{{$key}}">{{$value}}</option>
+                                                    <option value="{{$key}}" @if($mode_of_verification == $key) selected="selected" @endif>{{$value}}</option>
                                                     @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-mode_verification" >
@@ -182,7 +226,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company Certificate</label>
-                                                <input class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
+                                                <input  class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
                                                 <small class="form-control-feedback text-danger" id="error-company_certificate" >
 
                                                 </small>
@@ -257,7 +301,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company Address</label>
-                                                <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" ></textarea>
+                                                <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" >{{$address}}</textarea>
                                                 <small class="form-control-feedback text-danger" id="error-company_address">
 
                                                 </small>
@@ -272,7 +316,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Name <span class="text-danger">*</span></label>
-                                                <input value="" type="text" id="spoc_name" name="spoc_name" class="form-control" placeholder="Spoc Name" >
+                                                <input value="{{$spoc_name}}" type="text" id="spoc_name" name="spoc_name" class="form-control" placeholder="Spoc Name" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_name" >
 
                                                 </small>
@@ -281,7 +325,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Number <span class="text-danger">*</span></label>
-                                                <input value="" type="text" id="spoc_number" name="spoc_number" class="form-control number_allowed_only" placeholder="Spoc Number" >
+                                                <input value="{{$spoc_mobile_number}}" type="text" id="spoc_number" name="spoc_number" class="form-control number_allowed_only" placeholder="Spoc Number" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_number" >
 
                                                 </small>
@@ -290,7 +334,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Designation</label>
-                                                <input value="" type="text" id="spoc_designation" name="spoc_designation" class="form-control" placeholder="Spoc Designation" >
+                                                <input value="{{$spoc_designation}}"  type="text" id="spoc_designation" name="spoc_designation" class="form-control" placeholder="Spoc Designation" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_designation" >
 
                                                 </small>
@@ -299,7 +343,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Location <span class="text-danger">*</span></label>
-                                                <input value="" type="text" id="spoc_location" name="spoc_location" class="form-control" placeholder="Spoc Location" >
+                                                <input value="{{$spoc_location}}"  type="text" id="spoc_location" name="spoc_location" class="form-control" placeholder="Spoc Location" >
                                                 <small class="form-control-feedback text-danger" id="error-spoc_location" >
 
                                                 </small>
@@ -308,7 +352,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Email <span class="text-danger">*</span></label>
-                                                <input type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
+                                                <input  value="{{$spoc_email}}" type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
                                                 <small class="form-control-feedback text-danger" id="error-email">
 
                                                 </small>
@@ -319,7 +363,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Password <span class="text-danger">*</span></label>
-                                                <input type="text" id="password" name="password" class="form-control" placeholder="Password" maxlength="8">
+                                                <input   type="text" id="password" name="password" class="form-control" placeholder="Password" >
                                                 <small class="form-control-feedback text-danger" id="error-password" >
 
                                                 </small>
@@ -346,7 +390,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">CIN</label>
-                                                <input type="text" id="cin" name="cin" class="form-control" placeholder="CIN" >
+                                                <input value="{{$cin}}" type="text" id="cin" name="cin" class="form-control" placeholder="CIN" >
                                                 <small class="form-control-feedback text-danger" id="error-cin" >
 
                                                 </small>
@@ -355,7 +399,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Contract Start Date</label>
-                                                <input type="date" id="contract_start_date" name="contract_start_date" class="form-control" placeholder="CIN" >
+                                                <input value="{{$contract_start_date}}" type="date" id="contract_start_date" name="contract_start_date" class="form-control"  >
                                                 <small class="form-control-feedback text-danger" id="error-contract_start_date" >
 
                                                 </small>
@@ -364,7 +408,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Contract End Date</label>
-                                                <input type="date" id="contract_end_date" name="contract_end_date" class="form-control" placeholder="Contract End Date" >
+                                                <input value="{{$contract_end_date}}" type="date" id="contract_end_date" name="contract_end_date" class="form-control" placeholder="Contract End Date" >
                                                 <small class="form-control-feedback text-danger" id="error-contract_end_date" >
 
                                                 </small>
@@ -373,7 +417,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Contract Duration(In Days)</label>
-                                                <input type="number" id="contract_duration" name="contract_duration" class="form-control number_allowed_only" placeholder="Contract Duration(In Days)" >
+                                                <input value="{{$contract_duration}}" type="number" id="contract_duration" name="contract_duration" class="form-control number_allowed_only" placeholder="Contract Duration(In Days)" >
                                                 <small class="form-control-feedback text-danger" id="error-contract_duration" >
 
                                                 </small>
@@ -382,7 +426,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company GST</label>
-                                                <input type="text" id="company_gst" name="company_gst" class="form-control" placeholder="Company GST" >
+                                                <input value="{{$company_gst}}" type="text" id="company_gst" name="company_gst" class="form-control" placeholder="Company GST" >
                                                 <small class="form-control-feedback text-danger" id="error-company_gst" >
 
                                                 </small>
@@ -403,7 +447,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                                 <select class="select2 form-control" id="billing_country_id" name="billing_country_id" placeholder="Country" >
                                                     <option value="0">--Select Country--</option>
                                                     @foreach($country as $row)
-                                                    <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
+                                                    <option value="{{$row->country_id}}" @if($billing_country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
                                                     @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-country_id" >
@@ -424,7 +468,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="billing_city_id" name="city_id"   >
+                                                <select class="select2 form-control"  id="billing_city_id" name="billing_city_id"   >
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-billing_city_id" >
 
@@ -443,7 +487,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-4">
                                             <div class="mb-3">
                                                 <label class="form-label">Company Address</label>
-                                                <textarea id="billing_company_address" name="billing_company_address" class="form-control" placeholder="Company Address" ></textarea>
+                                                <textarea id="billing_company_address" name="billing_company_address" class="form-control" placeholder="Company Address" >{{trim($company_billing_address)}}</textarea>
                                                 <small class="form-control-feedback text-danger" id="error-billing_company_address">
 
                                                 </small>
@@ -463,7 +507,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Account Name</label>
-                                                <input type="text" id="finance_account_name" name="finance_account_name" class="form-control" placeholder="Account Name" >
+                                                <input value="{{$accountant_name}}" type="text" id="finance_account_name" name="finance_account_name" class="form-control" placeholder="Account Name" >
                                                 <small class="form-control-feedback text-danger" id="error-finance_account_name" >
 
                                                 </small>
@@ -472,7 +516,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Mobile Number</label>
-                                                <input type="text" id="finance_mobile_number" name="finance_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                <input value="{{$accountant_mobile_number}}" type="text" id="finance_mobile_number" name="finance_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
                                                 <small class="form-control-feedback text-danger" id="error-finance_mobile_number" >
 
                                                 </small>
@@ -481,7 +525,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Email</label>
-                                                <input type="text" id="finance_email" name="finance_email" class="form-control" placeholder="Email" >
+                                                <input value="{{$accountant_email_id}}" type="text" id="finance_email" name="finance_email" class="form-control" placeholder="Email" >
                                                 <small class="form-control-feedback text-danger" id="error-finance_email" >
 
                                                 </small>
@@ -490,7 +534,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Designation</label>
-                                                <input type="text" id="finance_designation" name="finance_designation" class="form-control" placeholder="Designation" >
+                                                <input value="{{$accountant_designation}}" type="text" id="finance_designation" name="finance_designation" class="form-control" placeholder="Designation" >
                                                 <small class="form-control-feedback text-danger" id="error-finance_designation" >
 
                                                 </small>
@@ -503,7 +547,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">HR Name</label>
-                                                <input type="text" id="HR_name" name="HR_name" class="form-control" placeholder="HR Name" >
+                                                <input value="{{$hr_name}}" type="text" id="HR_name" name="HR_name" class="form-control" placeholder="HR Name" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_name" >
 
                                                 </small>
@@ -512,7 +556,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Mobile Number</label>
-                                                <input type="text" id="HR_mobile_number" name="HR_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                <input value="{{$hr_mobile}}" type="text" id="HR_mobile_number" name="HR_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_mobile_number" >
 
                                                 </small>
@@ -521,7 +565,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Email</label>
-                                                <input type="text" id="HR_email" name="HR_email" class="form-control" placeholder="Email" >
+                                                <input value="{{$hr_email}}" type="text" id="HR_email" name="HR_email" class="form-control" placeholder="Email" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_email" >
 
                                                 </small>
@@ -530,7 +574,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Designation</label>
-                                                <input type="text" id="HR_designation" name="HR_designation" class="form-control" placeholder="Designation" >
+                                                <input value="{{$hr_designation}}" type="text" id="HR_designation" name="HR_designation" class="form-control" placeholder="Designation" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_designation" >
 
                                                 </small>
@@ -542,7 +586,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">HR Name <span class="text-danger">*</span></label>
-                                                <input type="text" id="HR_Head_name" name="HR_Head_name" class="form-control" placeholder="HR Name" >
+                                                <input value="{{$chro_hr_name}}" type="text" id="HR_Head_name" name="HR_Head_name" class="form-control" placeholder="HR Name" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_name" >
 
                                                 </small>
@@ -551,7 +595,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
-                                                <input type="text" id="HR_Head_mobile_number" name="HR_Head_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                <input value="{{$chro_hr_mobile}}" type="text" id="HR_Head_mobile_number" name="HR_Head_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_mobile_number" >
 
                                                 </small>
@@ -560,7 +604,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Email <span class="text-danger">*</span></label>
-                                                <input type="text" id="HR_Head_email" name="HR_Head_email" class="form-control" placeholder="Email" >
+                                                <input  value="{{$chro_hr_email}}" type="text" id="HR_Head_email" name="HR_Head_email" class="form-control" placeholder="Email" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_email" >
 
                                                 </small>
@@ -569,7 +613,7 @@ $billing_city_id = !empty($results->billing_city_id) ? $results->billing_city_id
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Designation</label>
-                                                <input type="text" id="HR_Head_designation" name="HR_Head_designation" class="form-control" placeholder="Designation" >
+                                                <input  value="{{$chro_hr_designation}}" type="text" id="HR_Head_designation" name="HR_Head_designation" class="form-control" placeholder="Designation" >
                                                 <small class="form-control-feedback text-danger" id="error-HR_Head_designation" >
 
                                                 </small>

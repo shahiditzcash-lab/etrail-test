@@ -49,15 +49,13 @@
                                 <!-- start row -->
                                 <tr>
                                     <th hidden>Id</th>
-                                    <th>Name</th>
-
+                                    <th>Client Code</th>
+                                    <th>Company Info</th>
+                                    <th>Company Code</th>
                                     <th>Mobile</th>
-                                    <th>Department</th>
-                                    <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
-
 
                                 <!-- end row -->
                             </thead>
@@ -126,30 +124,44 @@ $(function () {
 
         var id = $(this).attr('data-id');
         var index = $(this).attr('data-index');
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.value) {
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                var action_url = "{{ url('/clients/delete_record') }}";
+                $.ajax({
+                    type: 'POST',
+                    url: action_url,
+                    data: {
+                        id: id
+                    },
+                    dataType: "json",
+                    success: (data) => {
 
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        $('#qtr_' + index).remove();
+                        toastr.success("Record deleted Successfully", "");
+                        load_user_record(1);
+                    },
+                    error: function (data) {
+
+                    }
+                });
+
+
             }
         });
-        var action_url = "{{ url('/clients/delete_record') }}";
-        $.ajax({
-            type: 'POST',
-            url: action_url,
-            data: {
-                id: id
-            },
-            dataType: "json",
-            success: (data) => {
 
-                $('#qtr_' + index).remove();
-                toastr.success("Record deleted Successfully", "");
-                load_user_record(1);
-            },
-            error: function (data) {
-
-            }
-        });
 
     });
 
