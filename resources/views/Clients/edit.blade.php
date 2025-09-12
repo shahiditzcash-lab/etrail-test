@@ -111,20 +111,22 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                         <span class="d-none d-md-block ms-2">Client Info</span>
                                     </a>
                                 </li>
+
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex" data-bs-toggle="tab" href="#locations_info" role="tab">
+                                    <a class="nav-link d-flex @if(empty($id)) disabled @endif" data-bs-toggle="tab" href="#locations_info" role="tab" >
                                         <span><i class="ti ti-location fs-4"></i>
                                         </span>
                                         <span class="d-none d-md-block ms-2">Location</span>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link d-flex" data-bs-toggle="tab" href="#location_entry_info" role="tab">
+                                    <a class="nav-link d-flex @if(empty($id)) disabled @endif" data-bs-toggle="tab" href="#location_entry_info" role="tab" >
                                         <span><i class="ti ti-location fs-4"></i>
                                         </span>
                                         <span class="d-none d-md-block ms-2">Location Entry</span>
                                     </a>
                                 </li>
+
                             </ul>
                             <!-- Tab panes -->
                             <div class="tab-content">
