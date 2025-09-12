@@ -76,8 +76,8 @@ $company_billing_address = !empty($results->company_billing_address) ? $results-
 
 $accountant_name = !empty($results->accountant_name) ? $results->accountant_name : '';
 $accountant_mobile_number = !empty($results->accountant_mobile_number) ? $results->accountant_mobile_number : '';
-$accountant_email_id= !empty($results->accountant_email_id) ? $results->accountant_email_id : '';
-$accountant_designation= !empty($results->accountant_designation) ? $results->accountant_designation : '';
+$accountant_email_id = !empty($results->accountant_email_id) ? $results->accountant_email_id : '';
+$accountant_designation = !empty($results->accountant_designation) ? $results->accountant_designation : '';
 $hr_name = !empty($results->hr_name) ? $results->hr_name : '';
 $hr_mobile = !empty($results->hr_mobile) ? $results->hr_mobile : '';
 
@@ -86,10 +86,8 @@ $hr_designation = !empty($results->hr_designation) ? $results->hr_designation : 
 
 $chro_hr_name = !empty($results->chro_hr_name) ? $results->chro_hr_name : '';
 $chro_hr_mobile = !empty($results->chro_hr_mobile) ? $results->chro_hr_mobile : '';
-$chro_hr_email= !empty($results->chro_hr_email) ? $results->chro_hr_email : '';
+$chro_hr_email = !empty($results->chro_hr_email) ? $results->chro_hr_email : '';
 $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr_designation : '';
-
-
 ?>
 
 <div class="body-wrapper">
@@ -99,542 +97,629 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
             <div class="card">
                 <div class="card-body">
                     <div class="card">
-                        <div class="card-header text-bg-primary">
-                            <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif</h4>
-                        </div>
-                        <form action="{{url('/clients/save')}}" method="post" id="save_form" enctype="multipart/form-data">
-                            @csrf
-                            <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
-                            <div>
-                                <div class="card-body">
+                        <!--                        <div class="card-header text-bg-primary">
+                                                    <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif</h4>
+                                                </div>-->
 
-                                    <h4 class="card-title badge text-bg-primary">Client Basic Info</h4>
-                                    <div class="row pt-3">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company User Name <span class="text-danger">*</span></label>
-                                                <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
-                                                <small class="form-control-feedback text-danger" id="error-username" >
+                        <div>
+                            <!-- Nav tabs -->
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex active" data-bs-toggle="tab" href="#client_info" role="tab">
+                                        <span><i class="ti ti-user fs-4"></i>
+                                        </span>
+                                        <span class="d-none d-md-block ms-2">Client Info</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex" data-bs-toggle="tab" href="#locations_info" role="tab">
+                                        <span><i class="ti ti-location fs-4"></i>
+                                        </span>
+                                        <span class="d-none d-md-block ms-2">Location</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex" data-bs-toggle="tab" href="#location_entry_info" role="tab">
+                                        <span><i class="ti ti-location fs-4"></i>
+                                        </span>
+                                        <span class="d-none d-md-block ms-2">Location Entry</span>
+                                    </a>
+                                </li>
+                            </ul>
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="client_info" role="tabpanel">
+                                    <form action="{{url('/clients/save')}}" method="post" id="save_form" enctype="multipart/form-data">
+                                        @csrf
+                                        <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
+                                        <div>
+                                            <div class="card-body">
 
-                                                </small>
+                                                <h4 class="card-title badge text-bg-primary">Client Basic Info</h4>
+                                                <div class="row pt-3">
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company User Name <span class="text-danger">*</span></label>
+                                                            <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-username" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                                                            <input value="{{$name}}" type="text" id="company_name" name="company_name" class="form-control" placeholder="Company Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Client Code</label>
+                                                            <input  value="{{$client_id}}" type="text" id="client_code" name="client_code" class="form-control" placeholder="Client Code" >
+                                                            <small class="form-control-feedback text-danger" id="error-client_code" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Website</label>
+                                                            <input value="{{$company_website}}" type="text" id="company_website" name="company_website" class="form-control" placeholder="Company Website" >
+                                                            <small class="form-control-feedback text-danger" id="error-name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <!--/span-->
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3 "> <!--has-danger-->
+                                                            <label class="form-label">Phone Number</label>
+                                                            <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX">
+                                                            <small class="form-control-feedback text-danger" id="error-mobile_number" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Legal Identity</label>
+                                                            <select class="form-select select2" id="company_legal_identity" name="company_legal_identity" >
+                                                                <option value="0">--Select Company Legal Identity--</option>
+                                                                @foreach(LegalIdentity() as $key=>$value)
+                                                                <option value="{{$key}}" @if($company_legal_identity == $key) selected="selected" @endif>{{$value}}</option>
+                                                                @endforeach
+                                                            </select>
+
+                                                            <small class="form-control-feedback text-danger" id="error-company_legal_identity" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Client Industry</label>
+                                                            <select class="form-select select2" id="client_industry" name="client_industry" >
+                                                                <option value="0">--Select Client Industry--</option>
+                                                                @foreach(ClientIndustry() as $key=>$value)
+                                                                <option value="{{$key}}" @if($industry == $key) selected="selected" @endif>{{$value}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-client_industry" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">TAT(In Working Days)</label>
+                                                            <input value="{{$Tat}}" type="text" id="tat" name="tat" class="form-control number_allowed_only" placeholder="Ex:XXXX" >
+                                                            <small class="form-control-feedback text-danger" id="error-tat" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Pricing Type</label>
+                                                            <select class="form-select select2" id="pricing_type" name="pricing_type" >
+                                                                <option value="0">--Select Pricing Type--</option>
+                                                                @foreach(PricingType() as $key=>$value)
+                                                                <option value="{{$key}}"  @if($pricing_type == $key) selected="selected" @endif>{{$value}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-pricing_type" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Mode of Verification</label>
+                                                            <select class="form-select" id="mode_verification" name="mode_verification" >
+                                                                <option value="0">--Select Mode of Verification--</option>
+                                                                @foreach(ModeVerification() as $key=>$value)
+                                                                <option value="{{$key}}" @if($mode_of_verification == $key) selected="selected" @endif>{{$value}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-mode_verification" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Certificate</label>
+                                                            <input  class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
+                                                            <small class="form-control-feedback text-danger" id="error-company_certificate" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Logo</label>
+                                                            <input class="form-control" type="file" name="company_logo" id="company_logo" accept="image/png, image/gif, image/jpeg" >
+                                                            <small class="form-control-feedback text-danger" id="error-company_logo" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Country</label>
+                                                            <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
+                                                                <option value="0">--Select Country--</option>
+                                                                @foreach($country as $row)
+                                                                <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-country_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">State</label>
+                                                            <select class="select2 form-control" id="state_id" name="state_id"   >
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-state_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">City</label>
+                                                            <select class="select2 form-control"  id="city_id" name="city_id"   >
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-city_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Postal Code</label>
+                                                            <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
+                                                            <small class="form-control-feedback text-danger" id="error-postal_code" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Status <span class="text-danger">*</span></label>
+                                                            <select id="status" name="status" class="select2 form-control" tabindex="1" >
+                                                                <option value="">--Select Status--</option>
+                                                                <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
+                                                                <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-status" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Address</label>
+                                                            <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" >{{$address}}</textarea>
+                                                            <small class="form-control-feedback text-danger" id="error-company_address">
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <hr/>
+                                                <h4 class="card-title badge text-bg-primary">Spoc Info</h4>
+
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Name <span class="text-danger">*</span></label>
+                                                            <input value="{{$spoc_name}}" type="text" id="spoc_name" name="spoc_name" class="form-control" placeholder="Spoc Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-spoc_name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Number <span class="text-danger">*</span></label>
+                                                            <input value="{{$spoc_mobile_number}}" type="text" id="spoc_number" name="spoc_number" class="form-control number_allowed_only" placeholder="Spoc Number" >
+                                                            <small class="form-control-feedback text-danger" id="error-spoc_number" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Designation</label>
+                                                            <input value="{{$spoc_designation}}"  type="text" id="spoc_designation" name="spoc_designation" class="form-control" placeholder="Spoc Designation" >
+                                                            <small class="form-control-feedback text-danger" id="error-spoc_designation" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Location <span class="text-danger">*</span></label>
+                                                            <input value="{{$spoc_location}}"  type="text" id="spoc_location" name="spoc_location" class="form-control" placeholder="Spoc Location" >
+                                                            <small class="form-control-feedback text-danger" id="error-spoc_location" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                                            <input  value="{{$spoc_email}}" type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
+                                                            <small class="form-control-feedback text-danger" id="error-email">
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+                                                    <!--/span-->
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Password <span class="text-danger">*</span></label>
+                                                            <input   type="text" id="password" name="password" class="form-control" placeholder="Password" >
+                                                            <small class="form-control-feedback text-danger" id="error-password" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3 has-success">
+                                                            <label class="form-label">Gender</label>
+                                                            <select class="form-select" name="gender" id="gender" >
+                                                                <option value="0">--Select Gender--</option>
+                                                                <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
+                                                                <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-gender" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr/>
+                                                <h4 class="card-title badge text-bg-primary">Client Billing Info</h4>
+
+                                                <div class="row mt-3">
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">CIN</label>
+                                                            <input value="{{$cin}}" type="text" id="cin" name="cin" class="form-control" placeholder="CIN" >
+                                                            <small class="form-control-feedback text-danger" id="error-cin" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Contract Start Date</label>
+                                                            <input value="{{$contract_start_date}}" type="date" id="contract_start_date" name="contract_start_date" class="form-control"  >
+                                                            <small class="form-control-feedback text-danger" id="error-contract_start_date" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Contract End Date</label>
+                                                            <input value="{{$contract_end_date}}" type="date" id="contract_end_date" name="contract_end_date" class="form-control" placeholder="Contract End Date" >
+                                                            <small class="form-control-feedback text-danger" id="error-contract_end_date" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Contract Duration(In Days)</label>
+                                                            <input value="{{$contract_duration}}" type="number" id="contract_duration" name="contract_duration" class="form-control number_allowed_only" placeholder="Contract Duration(In Days)" >
+                                                            <small class="form-control-feedback text-danger" id="error-contract_duration" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company GST</label>
+                                                            <input value="{{$company_gst}}" type="text" id="company_gst" name="company_gst" class="form-control" placeholder="Company GST" >
+                                                            <small class="form-control-feedback text-danger" id="error-company_gst" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Upload GST</label>
+                                                            <input class="form-control" type="file" name="upload_gst" id="upload_gst"  >
+                                                            <small class="form-control-feedback text-danger" id="error-upload_gst" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Country</label>
+                                                            <select class="select2 form-control" id="billing_country_id" name="billing_country_id" placeholder="Country" >
+                                                                <option value="0">--Select Country--</option>
+                                                                @foreach($country as $row)
+                                                                <option value="{{$row->country_id}}" @if($billing_country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-country_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">State</label>
+                                                            <select class="select2 form-control" id="billing_state_id" name="billing_state_id"   >
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-billing_state_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">City</label>
+                                                            <select class="select2 form-control"  id="billing_city_id" name="billing_city_id"   >
+                                                            </select>
+                                                            <small class="form-control-feedback text-danger" id="error-billing_city_id" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Postal Code</label>
+                                                            <input value="{{$postal_code}}" type="text" id="billing_postal_code" name="billing_postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
+                                                            <small class="form-control-feedback text-danger" id="error-postal_code" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Company Address</label>
+                                                            <textarea id="billing_company_address" name="billing_company_address" class="form-control" placeholder="Company Address" >{{trim($company_billing_address)}}</textarea>
+                                                            <small class="form-control-feedback text-danger" id="error-billing_company_address">
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-12">
+                                                        <div id="error_message"></div>
+                                                    </div>
+                                                </div>
+
+                                                <hr/>
+                                                <h4 class="card-title badge text-bg-primary">Client Finance SPOC Info</h4>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Account Name</label>
+                                                            <input value="{{$accountant_name}}" type="text" id="finance_account_name" name="finance_account_name" class="form-control" placeholder="Account Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-finance_account_name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Mobile Number</label>
+                                                            <input value="{{$accountant_mobile_number}}" type="text" id="finance_mobile_number" name="finance_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                            <small class="form-control-feedback text-danger" id="error-finance_mobile_number" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Email</label>
+                                                            <input value="{{$accountant_email_id}}" type="text" id="finance_email" name="finance_email" class="form-control" placeholder="Email" >
+                                                            <small class="form-control-feedback text-danger" id="error-finance_email" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Designation</label>
+                                                            <input value="{{$accountant_designation}}" type="text" id="finance_designation" name="finance_designation" class="form-control" placeholder="Designation" >
+                                                            <small class="form-control-feedback text-danger" id="error-finance_designation" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr/>
+                                                <h4 class="card-title badge text-bg-primary">Client HR SPOC Info</h4>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">HR Name</label>
+                                                            <input value="{{$hr_name}}" type="text" id="HR_name" name="HR_name" class="form-control" placeholder="HR Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Mobile Number</label>
+                                                            <input value="{{$hr_mobile}}" type="text" id="HR_mobile_number" name="HR_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_mobile_number" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Email</label>
+                                                            <input value="{{$hr_email}}" type="text" id="HR_email" name="HR_email" class="form-control" placeholder="Email" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_email" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Designation</label>
+                                                            <input value="{{$hr_designation}}" type="text" id="HR_designation" name="HR_designation" class="form-control" placeholder="Designation" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_designation" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <h4 class="card-title badge text-bg-primary">Client CHRO/HR Head Info</h4>
+                                                <div class="row mt-3">
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">HR Name <span class="text-danger">*</span></label>
+                                                            <input value="{{$chro_hr_name}}" type="text" id="HR_Head_name" name="HR_Head_name" class="form-control" placeholder="HR Name" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_Head_name" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                                            <input value="{{$chro_hr_mobile}}" type="text" id="HR_Head_mobile_number" name="HR_Head_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_Head_mobile_number" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                                            <input  value="{{$chro_hr_email}}" type="text" id="HR_Head_email" name="HR_Head_email" class="form-control" placeholder="Email" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_Head_email" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Designation</label>
+                                                            <input  value="{{$chro_hr_designation}}" type="text" id="HR_Head_designation" name="HR_Head_designation" class="form-control" placeholder="Designation" >
+                                                            <small class="form-control-feedback text-danger" id="error-HR_Head_designation" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-actions">
+
+                                                <div class="card-body border-top">
+                                                    <button type="submit" class="btn btn-primary" id='submit_button' name='submit_button'>
+                                                        Save
+                                                    </button>
+                                                    <a type="button" class="btn bg-danger-subtle text-danger ms-6" href="{{url('/')}}/clients">
+                                                        Cancel
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Name <span class="text-danger">*</span></label>
-                                                <input value="{{$name}}" type="text" id="company_name" name="company_name" class="form-control" placeholder="Company Name" >
-                                                <small class="form-control-feedback text-danger" id="error-name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Client Code</label>
-                                                <input  value="{{$client_id}}" type="text" id="client_code" name="client_code" class="form-control" placeholder="Client Code" >
-                                                <small class="form-control-feedback text-danger" id="error-client_code" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Website</label>
-                                                <input value="{{$company_website}}" type="text" id="company_website" name="company_website" class="form-control" placeholder="Company Website" >
-                                                <small class="form-control-feedback text-danger" id="error-name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <!--/span-->
-                                        <div class="col-md-4">
-                                            <div class="mb-3 "> <!--has-danger-->
-                                                <label class="form-label">Phone Number</label>
-                                                <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX">
-                                                <small class="form-control-feedback text-danger" id="error-mobile_number" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Legal Identity</label>
-                                                <select class="form-select select2" id="company_legal_identity" name="company_legal_identity" >
-                                                    <option value="0">--Select Company Legal Identity--</option>
-                                                    @foreach(LegalIdentity() as $key=>$value)
-                                                    <option value="{{$key}}" @if($company_legal_identity == $key) selected="selected" @endif>{{$value}}</option>
-                                                    @endforeach
-                                                </select>
-
-                                                <small class="form-control-feedback text-danger" id="error-company_legal_identity" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Client Industry</label>
-                                                <select class="form-select select2" id="client_industry" name="client_industry" >
-                                                    <option value="0">--Select Client Industry--</option>
-                                                    @foreach(ClientIndustry() as $key=>$value)
-                                                    <option value="{{$key}}" @if($industry == $key) selected="selected" @endif>{{$value}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-client_industry" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">TAT(In Working Days)</label>
-                                                <input value="{{$Tat}}" type="text" id="tat" name="tat" class="form-control number_allowed_only" placeholder="Ex:XXXX" >
-                                                <small class="form-control-feedback text-danger" id="error-tat" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Pricing Type</label>
-                                                <select class="form-select select2" id="pricing_type" name="pricing_type" >
-                                                    <option value="0">--Select Pricing Type--</option>
-                                                    @foreach(PricingType() as $key=>$value)
-                                                    <option value="{{$key}}"  @if($pricing_type == $key) selected="selected" @endif>{{$value}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-pricing_type" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Mode of Verification</label>
-                                                <select class="form-select" id="mode_verification" name="mode_verification" >
-                                                    <option value="0">--Select Mode of Verification--</option>
-                                                    @foreach(ModeVerification() as $key=>$value)
-                                                    <option value="{{$key}}" @if($mode_of_verification == $key) selected="selected" @endif>{{$value}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-mode_verification" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Certificate</label>
-                                                <input  class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
-                                                <small class="form-control-feedback text-danger" id="error-company_certificate" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Logo</label>
-                                                <input class="form-control" type="file" name="company_logo" id="company_logo" accept="image/png, image/gif, image/jpeg" >
-                                                <small class="form-control-feedback text-danger" id="error-company_logo" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
-                                                    <option value="0">--Select Country--</option>
-                                                    @foreach($country as $row)
-                                                    <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-country_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">State</label>
-                                                <select class="select2 form-control" id="state_id" name="state_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-state_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="city_id" name="city_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-city_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Postal Code</label>
-                                                <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
-                                                <small class="form-control-feedback text-danger" id="error-postal_code" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status <span class="text-danger">*</span></label>
-                                                <select id="status" name="status" class="select2 form-control" tabindex="1" >
-                                                    <option value="">--Select Status--</option>
-                                                    <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
-                                                    <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-status" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Address</label>
-                                                <textarea id="company_address" name="company_address" class="form-control" placeholder="Company Address" >{{$address}}</textarea>
-                                                <small class="form-control-feedback text-danger" id="error-company_address">
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr/>
-                                    <h4 class="card-title badge text-bg-primary">Spoc Info</h4>
-
-                                    <div class="row mt-3">
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Name <span class="text-danger">*</span></label>
-                                                <input value="{{$spoc_name}}" type="text" id="spoc_name" name="spoc_name" class="form-control" placeholder="Spoc Name" >
-                                                <small class="form-control-feedback text-danger" id="error-spoc_name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Number <span class="text-danger">*</span></label>
-                                                <input value="{{$spoc_mobile_number}}" type="text" id="spoc_number" name="spoc_number" class="form-control number_allowed_only" placeholder="Spoc Number" >
-                                                <small class="form-control-feedback text-danger" id="error-spoc_number" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Designation</label>
-                                                <input value="{{$spoc_designation}}"  type="text" id="spoc_designation" name="spoc_designation" class="form-control" placeholder="Spoc Designation" >
-                                                <small class="form-control-feedback text-danger" id="error-spoc_designation" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Location <span class="text-danger">*</span></label>
-                                                <input value="{{$spoc_location}}"  type="text" id="spoc_location" name="spoc_location" class="form-control" placeholder="Spoc Location" >
-                                                <small class="form-control-feedback text-danger" id="error-spoc_location" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email <span class="text-danger">*</span></label>
-                                                <input  value="{{$spoc_email}}" type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
-                                                <small class="form-control-feedback text-danger" id="error-email">
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <!--/span-->
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Password <span class="text-danger">*</span></label>
-                                                <input   type="text" id="password" name="password" class="form-control" placeholder="Password" >
-                                                <small class="form-control-feedback text-danger" id="error-password" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3 has-success">
-                                                <label class="form-label">Gender</label>
-                                                <select class="form-select" name="gender" id="gender" >
-                                                    <option value="0">--Select Gender--</option>
-                                                    <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
-                                                    <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-gender" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <h4 class="card-title badge text-bg-primary">Client Billing Info</h4>
-
-                                    <div class="row mt-3">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">CIN</label>
-                                                <input value="{{$cin}}" type="text" id="cin" name="cin" class="form-control" placeholder="CIN" >
-                                                <small class="form-control-feedback text-danger" id="error-cin" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Contract Start Date</label>
-                                                <input value="{{$contract_start_date}}" type="date" id="contract_start_date" name="contract_start_date" class="form-control"  >
-                                                <small class="form-control-feedback text-danger" id="error-contract_start_date" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Contract End Date</label>
-                                                <input value="{{$contract_end_date}}" type="date" id="contract_end_date" name="contract_end_date" class="form-control" placeholder="Contract End Date" >
-                                                <small class="form-control-feedback text-danger" id="error-contract_end_date" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Contract Duration(In Days)</label>
-                                                <input value="{{$contract_duration}}" type="number" id="contract_duration" name="contract_duration" class="form-control number_allowed_only" placeholder="Contract Duration(In Days)" >
-                                                <small class="form-control-feedback text-danger" id="error-contract_duration" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company GST</label>
-                                                <input value="{{$company_gst}}" type="text" id="company_gst" name="company_gst" class="form-control" placeholder="Company GST" >
-                                                <small class="form-control-feedback text-danger" id="error-company_gst" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Upload GST</label>
-                                                <input class="form-control" type="file" name="upload_gst" id="upload_gst"  >
-                                                <small class="form-control-feedback text-danger" id="error-upload_gst" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="select2 form-control" id="billing_country_id" name="billing_country_id" placeholder="Country" >
-                                                    <option value="0">--Select Country--</option>
-                                                    @foreach($country as $row)
-                                                    <option value="{{$row->country_id}}" @if($billing_country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-country_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">State</label>
-                                                <select class="select2 form-control" id="billing_state_id" name="billing_state_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-billing_state_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="billing_city_id" name="billing_city_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-billing_city_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Postal Code</label>
-                                                <input value="{{$postal_code}}" type="text" id="billing_postal_code" name="billing_postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
-                                                <small class="form-control-feedback text-danger" id="error-postal_code" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Company Address</label>
-                                                <textarea id="billing_company_address" name="billing_company_address" class="form-control" placeholder="Company Address" >{{trim($company_billing_address)}}</textarea>
-                                                <small class="form-control-feedback text-danger" id="error-billing_company_address">
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-
-
-                                        <div class="col-md-12">
-                                            <div id="error_message"></div>
-                                        </div>
-                                    </div>
-
-                                    <hr/>
-                                    <h4 class="card-title badge text-bg-primary">Client Finance SPOC Info</h4>
-                                    <div class="row mt-3">
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Account Name</label>
-                                                <input value="{{$accountant_name}}" type="text" id="finance_account_name" name="finance_account_name" class="form-control" placeholder="Account Name" >
-                                                <small class="form-control-feedback text-danger" id="error-finance_account_name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Mobile Number</label>
-                                                <input value="{{$accountant_mobile_number}}" type="text" id="finance_mobile_number" name="finance_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
-                                                <small class="form-control-feedback text-danger" id="error-finance_mobile_number" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input value="{{$accountant_email_id}}" type="text" id="finance_email" name="finance_email" class="form-control" placeholder="Email" >
-                                                <small class="form-control-feedback text-danger" id="error-finance_email" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Designation</label>
-                                                <input value="{{$accountant_designation}}" type="text" id="finance_designation" name="finance_designation" class="form-control" placeholder="Designation" >
-                                                <small class="form-control-feedback text-danger" id="error-finance_designation" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <hr/>
-                                    <h4 class="card-title badge text-bg-primary">Client HR SPOC Info</h4>
-                                    <div class="row mt-3">
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">HR Name</label>
-                                                <input value="{{$hr_name}}" type="text" id="HR_name" name="HR_name" class="form-control" placeholder="HR Name" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Mobile Number</label>
-                                                <input value="{{$hr_mobile}}" type="text" id="HR_mobile_number" name="HR_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_mobile_number" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input value="{{$hr_email}}" type="text" id="HR_email" name="HR_email" class="form-control" placeholder="Email" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_email" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Designation</label>
-                                                <input value="{{$hr_designation}}" type="text" id="HR_designation" name="HR_designation" class="form-control" placeholder="Designation" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_designation" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <h4 class="card-title badge text-bg-primary">Client CHRO/HR Head Info</h4>
-                                    <div class="row mt-3">
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">HR Name <span class="text-danger">*</span></label>
-                                                <input value="{{$chro_hr_name}}" type="text" id="HR_Head_name" name="HR_Head_name" class="form-control" placeholder="HR Name" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_Head_name" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
-                                                <input value="{{$chro_hr_mobile}}" type="text" id="HR_Head_mobile_number" name="HR_Head_mobile_number" class="form-control number_allowed_only" placeholder="Mobile Number" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_Head_mobile_number" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email <span class="text-danger">*</span></label>
-                                                <input  value="{{$chro_hr_email}}" type="text" id="HR_Head_email" name="HR_Head_email" class="form-control" placeholder="Email" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_Head_email" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="mb-3">
-                                                <label class="form-label">Designation</label>
-                                                <input  value="{{$chro_hr_designation}}" type="text" id="HR_Head_designation" name="HR_Head_designation" class="form-control" placeholder="Designation" >
-                                                <small class="form-control-feedback text-danger" id="error-HR_Head_designation" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    </form>
                                 </div>
+                                <div class="tab-pane p-3" id="locations_info" role="tabpanel">
+                                    <A href="javascript:;" class="btn btn-primary btn-sm edit_location" data-id="" data-name="" data-status=""  data-bs-toggle="modal" data-bs-target="#LocationModal" data-bs-whatever="@fat" style="float: right;">+ Add</a>
+                                    <table class="table text-nowrap mb-0 align-middle">
+                                        <thead class="text-dark fs-4">
+                                            <tr>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">S.No</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Name</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Status</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Created At</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Action</h6>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="load_locations">
 
-                                <div class="form-actions">
+                                        </tbody>
+                                    </table>
 
-                                    <div class="card-body border-top">
-                                        <button type="submit" class="btn btn-primary" id='submit_button' name='submit_button'>
-                                            Save
-                                        </button>
-                                        <a type="button" class="btn bg-danger-subtle text-danger ms-6" href="{{url('/')}}/clients">
-                                            Cancel
-                                        </a>
-                                    </div>
+                                </div>
+                                <div class="tab-pane p-3" id="location_entry_info" role="tabpanel">
+                                    <A href="javascript:;" class="btn btn-primary btn-sm edit_location_entry" data-id="" data-name="" data-status=""  data-bs-toggle="modal" data-bs-target="#LocationEntryModal" data-bs-whatever="@fat" style="float: right;">+ Add</a>
+                                    <table class="table text-nowrap mb-0 align-middle">
+                                        <thead class="text-dark fs-4">
+                                            <tr>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">S.No</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Name</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Status</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Created At</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Action</h6>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="load_locations_entry">
+
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -645,7 +730,99 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
 @endsection
 
 @section('popup_models')
+<div class="modal fade" id="LocationModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="{{url('/clients/save_location')}}" method="post" id="save_location_form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header d-flex align-items-center">
+                    <h4 class="modal-title" id="LocationModalLabel">
 
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" class="form-control" id="location_id" name="location_id">
+                    <input type="hidden" class="form-control" id="client_id" name="client_id" value="{{$id}}">
+
+                    <div class="mb-3">
+                        <label for="recipient-name" class="">Location Name:</label>
+                        <input type="text" class="form-control mt-2" id="location_name" name="location_name" required>
+                        <small class="form-control-feedback text-danger" id="error-location_name" >
+                        </small>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="message-text" class="">Status:</label>
+                        <select name="location_status" id="location_status" class="form-control mt-2">
+                            <option value="1">Active</option>
+                            <option value="0">In-Active</option>
+                        </select>
+                        <small class="form-control-feedback text-danger" id="error-location_status" >
+                        </small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn bg-danger-subtle text-danger " data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn btn-primary" id='submit_location_button' name='submit_location_button'>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="LocationEntryModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <form action="{{url('/clients/save_location_entry')}}" method="post" id="save_location_entry_form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header d-flex align-items-center">
+                    <h4 class="modal-title" id="LocationEntryModalLabel">
+
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" class="form-control" id="location_entry_id" name="location_id">
+                    <input type="hidden" class="form-control" id="client_id" name="client_id" value="{{$id}}">
+
+                    <div class="mb-3">
+                        <label for="recipient-name" class="">Location Name:</label>
+                        <input type="text" class="form-control mt-2" id="location_entry_name" name="location_name" required>
+                        <small class="form-control-feedback text-danger" id="error-location_name" >
+                        </small>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="message-text" class="">Status:</label>
+                        <select name="location_status" id="location_entry_status" class="form-control mt-2">
+                            <option value="1">Active</option>
+                            <option value="0">In-Active</option>
+                        </select>
+                        <small class="form-control-feedback text-danger" id="error-location_status" >
+                        </small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn bg-danger-subtle text-danger " data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn btn-primary" id='submit_location_entry_button' name='submit_location_entry_button'>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')
@@ -849,6 +1026,269 @@ $('#save_form').on('submit', (function (e) {
         }
     }); // ajax end
 }));
+
+
+
+$('body').on('click', '.edit_location', function () {
+    $('#save_location_form')[0].reset();
+    id = $(this).attr('data-id');
+    name = $(this).attr('data-name');
+    status = $(this).attr('data-status');
+    $('#location_id').val(id);
+    $('#location_name').val(name);
+    // $('#location_status').val(status);
+    $('#LocationModalLabel').html("Edit " + name);
+    $("#location_status").val(status).trigger("change");
+});
+
+
+$('#save_location_form').on('submit', (function (e) {
+    e.preventDefault();
+    $('.form-control-feedback').text('');
+    var id = $('#edit_id').val();
+    var formData = new FormData(this);
+    $('#submit_location_button').attr('disabled', true);
+    $('#submit_location_button').html(spinner());
+    //Ajax functionality here
+    $.ajax({
+        url: $(this).attr('action'),
+        type: "post",
+        data: formData,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+        success: function (data) {
+            console.log(data);
+            $('#submit_location_button').attr('disabled', false);
+            $('#submit_location_button').html("Save");
+
+            if (data.status == true) {
+                location_load();
+                $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
+                toastr.success("Record saved Successfully", "");
+                $('#LocationModal').modal('hide');
+            } else {
+                toastr.error(data.message, "");
+
+                return false;
+
+            }
+        },
+        error: function (xhr) {
+            if (xhr.status === 422) {
+                $('.error-text').text(''); // clear old errors
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function (key, value) {
+                    console.log(key)
+                    $('#error-' + key).text(value[0]);
+                });
+            }
+            //  toastr.error("Something went wrong!", "");
+            $('#submit_location_button').attr('disabled', false);
+            $('#submit_location_button').html("Save");
+
+        }
+    }); // ajax end
+}));
+
+location_load()
+function location_load() {
+    client_id = "{{$id}}";
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/clients/load_locations') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            client_id: client_id
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#load_locations').html(data.html);
+        },
+        error: function (data) {
+            toastr.error("Something went wrong to fetching location data!", "");
+        }
+    });
+}
+
+$('body').on('click', '.edit_location_entry', function () {
+    $('#save_location_entry_form')[0].reset();
+    id = $(this).attr('data-id');
+    name = $(this).attr('data-name');
+    status = $(this).attr('data-status');
+    $('#location_entry_id').val(id);
+    $('#location_entry_name').val(name);
+    $('#LocationEntryModalLabel').html("Edit " + name);
+    $("#location_entry_status").val(status).trigger("change");
+});
+
+
+$('#save_location_entry_form').on('submit', (function (e) {
+    e.preventDefault();
+    $('.form-control-feedback').text('');
+    var id = $('#edit_id').val();
+    var formData = new FormData(this);
+    $('#submit_location_entry_button').attr('disabled', true);
+    $('#submit_location_entry_button').html(spinner());
+    //Ajax functionality here
+    $.ajax({
+        url: $(this).attr('action'),
+        type: "post",
+        data: formData,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+        success: function (data) {
+            console.log(data);
+            $('#submit_location_entry_button').attr('disabled', false);
+            $('#submit_location_entry_button').html("Save");
+
+            if (data.status == true) {
+                load_locations_entry();
+                $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
+                toastr.success("Record saved Successfully", "");
+                $('#LocationEntryModal').modal('hide');
+            } else {
+                toastr.error(data.message, "");
+
+                return false;
+
+            }
+        },
+        error: function (xhr) {
+            if (xhr.status === 422) {
+                $('.error-text').text(''); // clear old errors
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function (key, value) {
+                    console.log(key)
+                    $('#error-' + key).text(value[0]);
+                });
+            }
+            //  toastr.error("Something went wrong!", "");
+            $('#submit_location_entry_button').attr('disabled', false);
+            $('#submit_location_entry_button').html("Save");
+
+        }
+    }); // ajax end
+}));
+
+$('body').on('click', '.delete_location', function () {
+    client_id = "{{$id}}";
+    id = $(this).attr('data-id');
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+        if (result.value) {
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var action_url = "{{ url('/clients/delete_location') }}";
+            $.ajax({
+                type: 'POST',
+                url: action_url,
+                data: {
+                    client_id: client_id,
+                    id: id
+                },
+                dataType: "json",
+                success: (data) => {
+                    location_load();
+                    toastr.success(data.message);
+                },
+                error: function (data) {
+                    toastr.error("Something went wrong to fetching location data!", "");
+                }
+            });
+        }
+    });
+
+});
+
+
+load_locations_entry()
+function load_locations_entry() {
+    client_id = "{{$id}}";
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/clients/load_locations_entry') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            client_id: client_id
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#load_locations_entry').html(data.html);
+        },
+        error: function (data) {
+            toastr.error("Something went wrong to fetching location data!", "");
+        }
+    });
+}
+
+$('body').on('click', '.delete_location_entry', function () {
+    client_id = "{{$id}}";
+    id = $(this).attr('data-id');
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+        if (result.value) {
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var action_url = "{{ url('/clients/delete_location_entry') }}";
+            $.ajax({
+                type: 'POST',
+                url: action_url,
+                data: {
+                    client_id: client_id,
+                    id: id
+                },
+                dataType: "json",
+                success: (data) => {
+                    load_locations_entry();
+                    toastr.success(data.message);
+                },
+                error: function (data) {
+                    toastr.error("Something went wrong to fetching location data!", "");
+                }
+            });
+        }
+    });
+
+});
+
 
 </script>
 

@@ -36,7 +36,6 @@ trait Validation {
 
         if (empty($request->edit_id)) {
             $data['password'] = 'required';
-            
         }
 
         if (!empty($request->profile_image)) {
@@ -76,6 +75,18 @@ trait Validation {
         if (!empty($request->company_logo)) {
             $data['company_logo'] = 'required|image|mimes:jpg,jpeg,png|max:2048';
         }
+
+        $validator = Validator::make($request->all(), $data);
+
+        return $validator;
+    }
+
+    public function ClientSaveLocationValidate($request) {
+
+        $data = [
+            'location_name' => 'required',
+            'location_status' => 'required'
+        ];
 
         $validator = Validator::make($request->all(), $data);
 

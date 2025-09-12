@@ -3,14 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController as LoginController;
 use App\Http\Controllers\MasterController as MasterController;
-
 use App\Http\Controllers\HomeController as HomeController;
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
 use App\Http\Controllers\ClientsController as ClientsController;
-
-
-
 use App\Http\Controllers\Masters\ProductTypesController;
 use App\Http\Controllers\Masters\CategoryController;
 use App\Http\Controllers\Masters\ProductsController;
@@ -38,7 +34,6 @@ Route::post('/loginPost', [LoginController::class, 'loginPost'])->name('loginPos
 
 Auth::routes();
 
-
 Route::group(['prefix' => 'dashboard'], function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('loadNewCases', [DashboardController::class, 'loadNewCases'])->name('dashboard.loadNewCases');
@@ -64,18 +59,20 @@ Route::group(['prefix' => 'clients'], function () {
     Route::get('edit', [ClientsController::class, 'edit'])->name('users.edit');
     Route::post('save', [ClientsController::class, 'save'])->name('users.save');
     Route::post('delete_record', [ClientsController::class, 'delete_record'])->name('users.delete_record');
+
+    Route::post('load_locations', [ClientsController::class, 'load_locations'])->name('users.load_locations');
+    Route::post('save_location', [ClientsController::class, 'save_location'])->name('users.save_location');
+    Route::post('delete_location', [ClientsController::class, 'delete_location'])->name('users.delete_location');
+
+    Route::post('load_locations_entry', [ClientsController::class, 'load_locations_entry'])->name('users.load_locations_entry');
+    Route::post('save_location_entry', [ClientsController::class, 'save_location_entry'])->name('users.save_location_entry');
+    Route::post('delete_location_entry', [ClientsController::class, 'delete_location_entry'])->name('users.delete_location_entry');
 });
 
 Route::group(['prefix' => 'masters'], function () {
     Route::post('/getState', [MasterController::class, 'getState'])->name('master.getState');
     Route::post('/getCity', [MasterController::class, 'getCity'])->name('master.getCity');
 });
-
-
-
-
-
-
 
 Route::get('product_type', [ProductTypesController::class, 'index'])->name('masters.product_type');
 Route::get('product_type/list', [ProductTypesController::class, 'list'])->name('masters.product_type.list');

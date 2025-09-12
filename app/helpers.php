@@ -20,7 +20,7 @@ function date_convert($date, $format) {
 }
 
 function IndiaDateStandardFormat($date) {
-    return date('d/m/Y', strtotime($date));
+    return date('d-M-Y', strtotime($date));
 }
 
 function IndiaDateTimeStandardFormat($date) {

@@ -56,6 +56,11 @@ class UsersController extends Controller {
 
     public function edit(Request $request) {
         $data = $this->UserServices->user_details($request);
+        
+        if (empty($data['results'])) {
+            return redirect('/users')->with('back_message', 'You are not authorized to access this page.');
+        }
+
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
         $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();

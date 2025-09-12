@@ -214,11 +214,16 @@ $(function () {
 setTimeout(function () {
     $('.clients_nav').addClass('active');
 }, 200);
-
-
-
-
 </script>
+<!-- Example in a Blade template (Laravel) -->
+@if (session('back_message'))
+<script>
+    toastr.error("{{ session('back_message') }}", "");
+</script>
+
+@endif
+
+
 
 @endsection
 

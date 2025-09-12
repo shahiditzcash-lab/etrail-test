@@ -57,6 +57,13 @@ class ClientsController extends Controller {
     public function edit(Request $request) {
 
         $data = $this->ClientsServices->user_details($request);
+
+        if (empty($data['results'])) {
+            return redirect('/clients')->with('back_message', 'You are not authorized to access this page.');
+        }
+
+      //  $data['ClientLocation'] = \App\Models\ClientLocation::where('client_id', 503)->orderBy('id', 'desc')->get();
+
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         return view('Clients.edit', $data);
     }
@@ -83,8 +90,6 @@ class ClientsController extends Controller {
 
         $data = $this->ClientsServices->save_user($request);
         echo json_encode($data);
-
-
     }
 
     public function delete_record(Request $request) {
@@ -95,5 +100,65 @@ class ClientsController extends Controller {
         User::where('id', $id)->delete();
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
+    }
+
+    public function save_location(Request $request) {
+
+        $validator = $this->ClientSaveLocationValidate($request);
+
+        if ($validator->fails()) {
+
+            return response()->json([
+                        'status' => 'error',
+                        'errors' => $validator->errors()
+                            ], 422);
+        }
+
+        $data = $this->ClientsServices->save_location($request);
+        echo json_encode($data);
+    }
+
+    public function load_locations(Request $request) {
+        $data = $this->ClientsServices->load_locations($request);
+        return array(
+            'current_page' => (int) $request->page_number,
+            'total_records' => (int) $data['total_records'],
+            'html' => view('Clients.location_list', $data)->render()
+        );
+    }
+    public function save_location_entry(Request $request) {
+
+        $validator = $this->ClientSaveLocationValidate($request);
+
+        if ($validator->fails()) {
+
+            return response()->json([
+                        'status' => 'error',
+                        'errors' => $validator->errors()
+                            ], 422);
+        }
+
+        $data = $this->ClientsServices->save_location_entry($request);
+        echo json_encode($data);
+    }
+
+    public function delete_location_entry(Request $request) {
+
+        $data = $this->ClientsServices->delete_location_entry($request);
+        echo json_encode($data);
+    }
+    public function delete_location(Request $request) {
+
+        $data = $this->ClientsServices->delete_location($request);
+        echo json_encode($data);
+    }
+
+    public function load_locations_entry(Request $request) {
+        $data = $this->ClientsServices->load_locations_entry($request);
+        return array(
+            'current_page' => (int) $request->page_number,
+            'total_records' => (int) $data['total_records'],
+            'html' => view('Clients.location_entry_list', $data)->render()
+        );
     }
 }

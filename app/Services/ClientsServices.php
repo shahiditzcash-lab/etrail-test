@@ -10,6 +10,8 @@ use Auth;
 // ------------ Model ------------------
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Models\ClientLocation;
+use App\Models\ClientLocationEntry;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -37,10 +39,6 @@ class ClientsServices {
                         'users.*',
                         'users.pincode as postal_code')
                 ->first();
-        if (!empty($results)) {
-
-        }
-
 
         $data['results'] = $results;
 
@@ -73,7 +71,6 @@ class ClientsServices {
                         'users.created_at',
                         'users_profile.client_id',
                         'users_profile.client_code'
-
                 )->where(function ($query) use ($search) {
                     if (!empty($search)) {
                         $query->where('users.username', 'like', '%' . $search . '%')
@@ -254,5 +251,136 @@ class ClientsServices {
         $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully");
+    }
+
+    public function save_location($request) {
+        $edit_id = decrypt_data($request->location_id);
+
+        //$edit_id = $request->edit_id;
+        $location_name = ucfirst(trim($request->location_name));
+
+        $status = $request->location_status;
+        $client_id = $request->client_id;
+
+        $checkExits = ClientLocation::where('location_name', $location_name)
+                ->where(function ($query) use ($edit_id) {
+                    if (!empty($edit_id)) {
+                        $query->where('id', '!=', $edit_id);
+                    }
+                })
+                ->where('is_deleted', 0)
+                ->where('client_id', $client_id)
+                ->count();
+
+        if ($checkExits >= 1) {
+            return array('status' => false, 'message' => "The Location Name you entered already exists");
+        }
+        if (!empty($edit_id)) {
+            $dataObject = ClientLocation::find($edit_id);
+        } else {
+            $dataObject = new ClientLocation();
+            $dataObject->client_id = $client_id;
+        }
+        $dataObject->location_name = $location_name;
+        $dataObject->status = $status;
+        $dataObject->save();
+
+        return array('status' => true, 'message' => "Record Saved successfully");
+    }
+
+    public function load_locations($request) {
+
+        $client_id = $request->client_id;
+
+        $data['results'] = $results = ClientLocation::where('client_id', $client_id)->orderBy('id', 'desc')
+                ->select(
+                        '*'
+                )
+                ->where('is_deleted', 0)
+                ->get();
+
+        $data['results'] = $results;
+        $data['total_records'] = count($results);
+        return $data;
+    }
+
+    public function save_location_entry($request) {
+        $edit_id = decrypt_data($request->location_id);
+
+        //$edit_id = $request->edit_id;
+        $location_name = ucfirst(trim($request->location_name));
+
+        $status = $request->location_status;
+        $client_id = $request->client_id;
+
+        $checkExits = ClientLocationEntry::where('location_entry_name', $location_name)
+                ->where(function ($query) use ($edit_id) {
+                    if (!empty($edit_id)) {
+                        $query->where('id', '!=', $edit_id);
+                    }
+                })
+                ->where('is_deleted', 0)
+                ->where('client_id', $client_id)
+                ->count();
+
+        if ($checkExits >= 1) {
+            return array('status' => false, 'message' => "The Location Name you entered already exists");
+        }
+        if (!empty($edit_id)) {
+            $dataObject = ClientLocationEntry::find($edit_id);
+        } else {
+            $dataObject = new ClientLocationEntry();
+            $dataObject->client_id = $client_id;
+        }
+        $dataObject->location_entry_name = $location_name;
+        $dataObject->status = $status;
+        $dataObject->save();
+
+        return array('status' => true, 'message' => "Record Saved successfully");
+    }
+
+    public function load_locations_entry($request) {
+
+        $client_id = $request->client_id;
+
+        $data['results'] = $results = ClientLocationEntry::where('client_id', $client_id)->orderBy('id', 'desc')
+                ->select(
+                        '*'
+                )
+                ->where('is_deleted', 0)
+                ->get();
+
+        $data['results'] = $results;
+        $data['total_records'] = count($results);
+        return $data;
+    }
+
+    public function delete_location_entry($request) {
+
+        $client_id = $request->client_id;
+
+        $id = decrypt_data($request->id);
+
+        $dataObject = ClientLocationEntry::where('client_id', $client_id)->where('id', $id)->first();
+
+        if (!empty($dataObject)) {
+            $dataObject->is_deleted = 1;
+            $dataObject->save();
+        }
+        return array('status' => true, 'message' => "Location Entry deleted successfully!");
+    }
+    public function delete_location($request) {
+
+        $client_id = $request->client_id;
+
+        $id = decrypt_data($request->id);
+
+        $dataObject = ClientLocation::where('client_id', $client_id)->where('id', $id)->first();
+
+        if (!empty($dataObject)) {
+            $dataObject->is_deleted = 1;
+            $dataObject->save();
+        }
+        return array('status' => true, 'message' => "Location Entry deleted successfully!");
     }
 }
