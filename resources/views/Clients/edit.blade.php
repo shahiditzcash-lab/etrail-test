@@ -1137,8 +1137,11 @@ $('#save_form').on('submit', (function (e) {
                 $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                 toastr.success("Record saved Successfully", "");
                 setTimeout(function () {
-
-                    window.location.href = "{{url('/clients')}}/edit?i="+data.user_id;
+                    if(id){
+                        window.location.href = "{{url('/clients')}}";
+                    }else{
+                        window.location.href = "{{url('/clients')}}/edit?i="+data.user_id;
+                    }
                 }, 1000);
             } else {
                 toastr.error(data.message, "");
