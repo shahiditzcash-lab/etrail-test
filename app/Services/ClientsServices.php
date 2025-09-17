@@ -252,7 +252,7 @@ class ClientsServices {
         // $UserProfile->subclient_details = $request->subclient_details;
         $UserProfile->save();
 
-        return array('status' => true, 'message' => "Record Saved successfully");
+        return array('status' => true, 'message' => "Record Saved successfully",'user_id'=> encrypt_data($user_id));
     }
 
     public function save_location($request) {
@@ -457,7 +457,7 @@ class ClientsServices {
 
         if ($checkExits >= 1) {
             return array('status' => false, 'message' => "The Email you entered already exists");
-        } 
+        }
         if (!empty($edit_id)) {
             $dataObject = User::find($edit_id);
         } else {
