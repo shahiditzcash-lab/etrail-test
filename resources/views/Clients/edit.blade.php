@@ -1175,7 +1175,11 @@ $('body').on('click', '.edit_location', function () {
     $('#location_id').val(id);
     $('#location_name').val(name);
     // $('#location_status').val(status);
-    $('#LocationModalLabel').html("Edit " + name);
+    if(id){
+        $('#LocationModalLabel').html("Edit " + name);
+    }else{
+        $('#LocationModalLabel').html("Add");
+    }
     $("#location_status").val(status).trigger("change");
 });
 
