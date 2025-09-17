@@ -6,6 +6,7 @@ use App\Http\Controllers\MasterController as MasterController;
 use App\Http\Controllers\HomeController as HomeController;
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
+use App\Http\Controllers\VendorsController as VendorsController;
 use App\Http\Controllers\ClientsController as ClientsController;
 use App\Http\Controllers\Masters\ProductTypesController;
 use App\Http\Controllers\Masters\CategoryController;
@@ -67,7 +68,26 @@ Route::group(['prefix' => 'clients'], function () {
     Route::post('load_locations_entry', [ClientsController::class, 'load_locations_entry'])->name('users.load_locations_entry');
     Route::post('save_location_entry', [ClientsController::class, 'save_location_entry'])->name('users.save_location_entry');
     Route::post('delete_location_entry', [ClientsController::class, 'delete_location_entry'])->name('users.delete_location_entry');
+
+
+
+    Route::post('load_sub_client', [ClientsController::class, 'load_sub_client'])->name('users.load_sub_client');
+    Route::post('save_sub_client', [ClientsController::class, 'save_sub_client'])->name('users.save_sub_client');
+    Route::post('sub_client_details', [ClientsController::class, 'sub_client_details'])->name('users.sub_client_details');
+    Route::post('delete_sub_client', [ClientsController::class, 'delete_sub_client'])->name('users.delete_sub_client');
 });
+
+
+Route::group(['prefix' => 'vendors'], function () {
+    Route::get('/', [VendorsController::class, 'index'])->name('vendors.index');
+    Route::post('list', [VendorsController::class, 'list'])->name('vendors.list');
+    Route::get('add', [VendorsController::class, 'add'])->name('vendors.add');
+    Route::get('edit', [VendorsController::class, 'edit'])->name('vendors.edit');
+    Route::post('save', [VendorsController::class, 'save'])->name('vendors.save');
+    Route::post('delete_record', [VendorsController::class, 'delete_record'])->name('vendors.delete_record');
+});
+
+
 
 Route::group(['prefix' => 'masters'], function () {
     Route::post('/getState', [MasterController::class, 'getState'])->name('master.getState');

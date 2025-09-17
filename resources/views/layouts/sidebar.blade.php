@@ -55,6 +55,14 @@
                         <span class="hide-menu">Clients</span>
                     </a>
                 </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link  vendors_nav" href="{{url('/vendors')}}"  id="get-url"  aria-expanded="false">
+                        <span>
+                            <i class="ti ti-aperture"></i>
+                        </span>
+                        <span class="hide-menu">Vendors</span>
+                    </a>
+                </li>
 
 
                 <li class="sidebar-item" style="display: none;">

@@ -15,6 +15,8 @@ use App\Models\ClientLocationEntry;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
+use App\Models\SubClientLocations;
+use App\Models\SubClientPackages;
 
 //---------- Models -------------
 
@@ -119,7 +121,7 @@ class ClientsServices {
 
         $dataObject->username = $request->username;
         $dataObject->name = ucfirst($request->company_name);
-        $dataObject->email = $request->email;
+        $dataObject->email = strtolower($request->email);
         $dataObject->mobile = $request->mobile_number;
         $dataObject->gender = $request->gender;
         $dataObject->address = $request->company_address;
@@ -369,6 +371,7 @@ class ClientsServices {
         }
         return array('status' => true, 'message' => "Location Entry deleted successfully!");
     }
+
     public function delete_location($request) {
 
         $client_id = $request->client_id;
@@ -382,5 +385,130 @@ class ClientsServices {
             $dataObject->save();
         }
         return array('status' => true, 'message' => "Location Entry deleted successfully!");
+    }
+
+    public function load_sub_client($request) {
+
+        $client_id = $request->client_id;
+
+        $data['results'] = $results = User::where('created_by', $client_id)
+                ->where('role', 4)
+                ->orderBy('id', 'desc')
+                ->select(
+                        '*'
+                )
+                ->get();
+
+        $data['results'] = $results;
+        $data['total_records'] = count($results);
+        return $data;
+    }
+
+    public function sub_client_details($request) {
+
+        $id = decrypt_data($request->id);
+
+        $data['results'] = $results = User::where('id', $id)
+                ->orderBy('id', 'desc')
+                ->select(
+                        '*'
+                )
+                ->first();
+
+        $data['locations'] = $locations = SubClientLocations::where('sub_client_id', $results->id)
+                ->where('client_id', $results->created_by)
+                ->orderBy('id', 'desc')
+                ->select('*')
+                ->get()->pluck('client_location_id');
+
+        $data['packages'] = $packages = SubClientPackages::where('sub_client_id', $results->id)
+                ->where('client_id', $results->created_by)
+                ->orderBy('id', 'desc')
+                ->select('*')
+                ->get()->pluck('package_id');
+
+
+
+
+        return $data;
+    }
+
+    public function save_sub_client($request) {
+
+
+        $edit_id = $request->sub_client_id;
+
+        //$edit_id = $request->edit_id;
+        $sub_client_name = ucfirst(trim($request->sub_client_name));
+        $sub_client_email = trim($request->sub_client_email);
+
+        $locations_id = $request->locations_id;
+        $case_packages_id = $request->case_packages_id;
+        $status = $request->sub_client_status;
+        $client_id = $request->client_id;
+
+        $checkExits = User::where('email', $sub_client_email)
+                ->where(function ($query) use ($edit_id) {
+                    if (!empty($edit_id)) {
+                        $query->where('id', '!=', $edit_id);
+                    }
+                })
+                ->count();
+
+        if ($checkExits >= 1) {
+            return array('status' => false, 'message' => "The Email you entered already exists");
+        } 
+        if (!empty($edit_id)) {
+            $dataObject = User::find($edit_id);
+        } else {
+            $dataObject = new User();
+            $dataObject->role = 4; // Sub Clinet
+            $dataObject->created_by = $client_id;
+        }
+
+        $dataObject->username = $sub_client_name;
+        $dataObject->name = $sub_client_name;
+        $dataObject->email = strtolower($sub_client_email);
+
+        if (!empty($request->sub_client_password)) {
+            $dataObject->password = Hash::make($request->sub_client_password);
+        }
+        $dataObject->status = $status;
+        $dataObject->save();
+
+        $user_id = $dataObject->id;
+
+        $UserProfile = UserProfile::where('user_id', $user_id)->first();
+
+        if (empty($UserProfile)) {
+            $UserProfile = new UserProfile();
+            $UserProfile->client_id = time() . $user_id;
+            $UserProfile->user_id = $user_id;
+        }
+        $UserProfile->status = $status;
+        $UserProfile->save();
+
+        SubClientLocations::where('client_id', $client_id)->where('sub_client_id', $user_id)->delete();
+        if (!empty($locations_id)) {
+            foreach ($locations_id as $key => $value) {
+                $SubClientLocations = new SubClientLocations();
+                $SubClientLocations->client_id = $client_id;
+                $SubClientLocations->sub_client_id = $user_id;
+                $SubClientLocations->client_location_id = $value;
+                $SubClientLocations->save();
+            }
+        }
+        SubClientPackages::where('client_id', $client_id)->where('sub_client_id', $user_id)->delete();
+        if (!empty($case_packages_id)) {
+            foreach ($case_packages_id as $key => $value) {
+                $SubClientLocations = new SubClientPackages();
+                $SubClientLocations->client_id = $client_id;
+                $SubClientLocations->sub_client_id = $user_id;
+                $SubClientLocations->package_id = $value;
+                $SubClientLocations->save();
+            }
+        }
+
+        return array('status' => true, 'message' => "Record Saved successfully");
     }
 }

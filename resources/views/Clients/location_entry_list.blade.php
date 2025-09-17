@@ -25,3 +25,11 @@
     </td>
 </tr>
 @endforeach
+
+@if(empty($results))
+<tr>
+    <td colspan="5">
+<center><h5>There is no record found!</h5></center>
+    </td>
+</tr>
+@endif

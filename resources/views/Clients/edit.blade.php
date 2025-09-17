@@ -21,6 +21,14 @@
     .select2-selection__arrow{
         display: none;
     }
+
+    .select2-container {
+        z-index: 9999 !important; /* Ensure dropdown is above modal */
+    }
+
+    .select2-dropdown {
+        z-index: 99999 !important; /* Higher than modal */
+    }
 </style>
 
 @endsection
@@ -124,6 +132,13 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                         <span><i class="ti ti-location fs-4"></i>
                                         </span>
                                         <span class="d-none d-md-block ms-2">Location Entry</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link d-flex @if(empty($id)) disabled @endif" data-bs-toggle="tab" href="#sub_clients_entry_info" role="tab" >
+                                        <span><i class="ti ti-location fs-4"></i>
+                                        </span>
+                                        <span class="d-none d-md-block ms-2">Sub Clients</span>
                                     </a>
                                 </li>
 
@@ -720,6 +735,37 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                         </tbody>
                                     </table>
                                 </div>
+
+                                <div class="tab-pane p-3" id="sub_clients_entry_info" role="tabpanel">
+                                    <A href="javascript:;" class="btn btn-primary btn-sm edit_sub_client" data-bs-target="#SubClientModal"  data-id="" data-name="" data-status=""  data-bs-toggle="modal" data-bs-whatever="@fat" style="float: right;">+ Add</a>
+                                    <table class="table text-nowrap mb-0 align-middle">
+                                        <thead class="text-dark fs-4">
+                                            <tr>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">S.No</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Name</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Email</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Status</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Created At</h6>
+                                                </th>
+                                                <th>
+                                                    <h6 class="fs-4 fw-semibold mb-0">Action</h6>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="load_sub_client">
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -818,6 +864,95 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                         Close
                     </button>
                     <button type="submit" class="btn btn-primary" id='submit_location_entry_button' name='submit_location_entry_button'>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="SubClientModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <form action="{{url('/clients/save_sub_client')}}" method="post" id="save_sub_client_form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header d-flex align-items-center">
+                    <h4 class="modal-title" id="SubClientModalLabel">
+
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                    <input type="hidden" class="form-control" id="sub_client_id" name="sub_client_id">
+                    <input type="hidden" class="form-control" id="client_id" name="client_id" value="{{$id}}">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="recipient-name" class="">Name:</label>
+                                <input type="text" class="form-control mt-2" id="sub_client_name" name="sub_client_name" required>
+                                <small class="form-control-feedback text-danger" id="error-sub_client_name" >
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="message-text" class="">Status:</label>
+                                <select name="sub_client_status" id="sub_client_status" class="form-control mt-2">
+                                    <option value="1">Active</option>
+                                    <option value="0">In-Active</option>
+                                </select>
+                                <small class="form-control-feedback text-danger" id="error-sub_client_status" >
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="recipient-name" class="">Email:</label>
+                                <input type="email" class="form-control mt-2" id="sub_client_email" name="sub_client_email" required>
+                                <small class="form-control-feedback text-danger" id="error-sub_client_email" >
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="recipient-name" class="change_password_label">Password:</label>
+                                <input type="text" class="form-control mt-2" id="sub_client_password" name="sub_client_password" required>
+                                <small class="form-control-feedback text-danger" id="error-sub_client_password" >
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="message-text" class="mb-2">Locations:</label>
+                                <select name="locations_id[]" id="locations_id" class="select2-with-border form-control" multiple="multiple" data-border-color="info" data-border-variation="accent-2" data-text-color="white" >
+
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label for="message-text" class="mb-2">Packages:</label>
+                                <select name="case_packages_id[]" id="case_packages_id" class="select2-with-border form-control" multiple="multiple" data-border-color="info" data-border-variation="accent-2" data-text-color="white">
+                                    @foreach($CasePackage as $row)
+                                    <option value="{{$row->id}}">{{$row->case_package_name}}</option>
+                                    @endforeach
+                                </select>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn bg-danger-subtle text-danger " data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn btn-primary" id='submit_sub_client_button' name='submit_sub_client_button'>
                         Save
                     </button>
                 </div>
@@ -1112,6 +1247,7 @@ function location_load() {
         dataType: "json",
         success: (data) => {
             $('#load_locations').html(data.html);
+            $('#locations_id').html(data.location_option_html);
         },
         error: function (data) {
             toastr.error("Something went wrong to fetching location data!", "");
@@ -1222,7 +1358,6 @@ $('body').on('click', '.delete_location', function () {
 
 });
 
-
 load_locations_entry()
 function load_locations_entry() {
     client_id = "{{$id}}";
@@ -1280,6 +1415,186 @@ $('body').on('click', '.delete_location_entry', function () {
                 dataType: "json",
                 success: (data) => {
                     load_locations_entry();
+                    toastr.success(data.message);
+                },
+                error: function (data) {
+                    toastr.error("Something went wrong to fetching location data!", "");
+                }
+            });
+        }
+    });
+
+});
+
+
+
+
+</script>
+<script>
+
+    $('body').on('click', '.edit_sub_client', function () {
+
+        $('#save_sub_client_form')[0].reset();
+        id = $(this).attr('data-id');
+        if (id) {
+            $('.change_password_label').html("Change Password");
+            $('#sub_client_password').removeAttr("required");
+
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var action_url = "{{ url('/clients/sub_client_details') }}";
+            $.ajax({
+                type: 'POST',
+                url: action_url,
+                data: {
+                    id: id
+                },
+                dataType: "json",
+                success: (data) => {
+
+                    $('#sub_client_id').val(data.results.id);
+                    $('#sub_client_name').val(data.results.name);
+                    $('#sub_client_status').val(data.results.status);
+                    $('#sub_client_email').val(data.results.email);
+
+                    $('#locations_id').val(data.locations).trigger("change");
+                    $('#case_packages_id').val(data.packages).trigger("change");
+
+                },
+                error: function (data) {
+                    toastr.error("Something went wrong to fetching location data!", "");
+                }
+            });
+        } else {
+            $('#sub_client_id').val('');
+            $('.change_password_label').html("Password");
+            $('#sub_client_password').attr("required", true);
+
+            $('#locations_id').val([]).trigger("change");
+            $('#case_packages_id').val([]).trigger("change");
+
+        }
+        return false;
+
+    });
+
+
+    $('#save_sub_client_form').on('submit', (function (e) {
+
+        e.preventDefault();
+        $('.form-control-feedback').text('');
+        var id = $('#edit_id').val();
+        var formData = new FormData(this);
+        $('#submit_sub_client_button').attr('disabled', true);
+        $('#submit_sub_client_button').html(spinner());
+        //Ajax functionality here
+        $.ajax({
+            url: $(this).attr('action'),
+            type: "post",
+            data: formData,
+            dataType: 'json',
+            contentType: false,
+            processData: false,
+            success: function (data) {
+                console.log(data);
+                $('#submit_sub_client_button').attr('disabled', false);
+                $('#submit_sub_client_button').html("Save");
+
+                if (data.status == true) {
+                    load_sub_client();
+                    $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
+                    toastr.success("Record saved Successfully", "");
+                    $('#SubClientModal').modal('hide');
+                            $('#save_sub_client_form')[0].reset();
+
+                } else {
+                    toastr.error(data.message, "");
+
+                    return false;
+
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 422) {
+                    $('.error-text').text(''); // clear old errors
+                    let errors = xhr.responseJSON.errors;
+                    $.each(errors, function (key, value) {
+                        console.log(key)
+                        $('#error-' + key).text(value[0]);
+                    });
+                }
+                //  toastr.error("Something went wrong!", "");
+                $('#submit_sub_client_button').attr('disabled', false);
+                $('#submit_sub_client_button').html("Save");
+
+            }
+        }); // ajax end
+    }));
+
+
+    load_sub_client();
+    function load_sub_client() {
+        client_id = "{{$id}}";
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var action_url = "{{ url('/clients/load_sub_client') }}";
+        $.ajax({
+            type: 'POST',
+            url: action_url,
+            data: {
+                client_id: client_id
+            },
+            dataType: "json",
+            success: (data) => {
+                $('#load_sub_client').html(data.html);
+            },
+            error: function (data) {
+                toastr.error("Something went wrong to fetching location data!", "");
+            }
+        });
+    }
+
+
+
+$('body').on('click', '.delete_sub_client', function () {
+    client_id = "{{$id}}";
+    id = $(this).attr('data-id');
+
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        type: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+        if (result.value) {
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var action_url = "{{ url('/clients/delete_sub_client') }}";
+            $.ajax({
+                type: 'POST',
+                url: action_url,
+                data: {
+                    client_id: client_id,
+                    id: id
+                },
+                dataType: "json",
+                success: (data) => {
+load_sub_client();
                     toastr.success(data.message);
                 },
                 error: function (data) {
