@@ -74,6 +74,7 @@ class ClientsController extends Controller {
     public function add(Request $request) {
         $data['results'] = [];
 
+          $data['CasePackage'] = CasePackage::where('status', 1)->orderBy('case_package_name', 'asc')->get();
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
 
         return view('Clients.edit', $data);
@@ -201,7 +202,7 @@ class ClientsController extends Controller {
     public function delete_sub_client(Request $request) {
 
         $id = decrypt_data($request->id);
-         
+
         SubClientLocations::where('sub_client_id', $id)->delete();
         SubClientPackages::where('sub_client_id', $id)->delete();
         User::where('id', $id)->delete();
