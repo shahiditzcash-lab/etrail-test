@@ -31,4 +31,18 @@
 
         this.value = value;
     });
+    $('body').on('input','.number_allowed_only', function () {
+        let value = this.value;
+
+        // Remove any character that's not a digit or a dot
+        value = value.replace(/[^0-9.]/g, '');
+
+        // Allow only one dot
+        const parts = value.split('.');
+        if (parts.length > 2) {
+            value = parts[0] + '.' + parts[1];
+        }
+
+        this.value = value;
+    });
 </script>

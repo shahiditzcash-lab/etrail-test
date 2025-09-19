@@ -196,7 +196,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
@@ -216,7 +216,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
@@ -234,7 +234,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
@@ -252,7 +252,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
@@ -274,7 +274,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
@@ -292,7 +292,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 </div>
                                 <div class="col-md-2 mb-1">
                                     <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
-                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm number_allowed_only" value="{{$row->price}}"/>
                                 </div>
                                 @endif
                                 @endforeach
