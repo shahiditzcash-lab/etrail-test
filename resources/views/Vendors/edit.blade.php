@@ -648,6 +648,7 @@ function load_city() {
                             window.location.href = "{{url('/vendors')}}";
                         }, 1000);
                     } else {
+                        toastr.error(data.message, "");
                         $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
                         return false;
 
@@ -659,8 +660,11 @@ function load_city() {
                         let errors = xhr.responseJSON.errors;
                         $.each(errors, function (key, value) {
                             console.log(key)
-                            $('#error-' + key).text(value[0]);
+                             toastr.error(value[0], "");
+                            //$('#error-' + key).text(value[0]);
                         });
+
+
                     }
 
 //                    $('#submit_button').html("Save");
