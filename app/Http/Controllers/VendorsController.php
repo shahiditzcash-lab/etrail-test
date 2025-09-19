@@ -84,7 +84,7 @@ class VendorsController extends Controller {
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
         $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
-        $data['VerificationType'] = VerificationType::where('status', 1)->orderBy('id', 'asc')->select('verification_type.*', '0 as price')->get();
+        $data['VerificationType'] = VerificationType::where('status', 1)->orderBy('id', 'asc')->select('verification_type.*')->get();
 
         return view('Vendors.edit', $data);
     }
