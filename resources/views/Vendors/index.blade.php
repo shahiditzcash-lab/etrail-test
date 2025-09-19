@@ -52,8 +52,8 @@
                                     <th>Name</th>
 
                                     <th>Mobile</th>
-                                    <th>Department</th>
-                                    <th>Role</th>
+                                    <th>Location</th>
+                                    <th>GST.No</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>

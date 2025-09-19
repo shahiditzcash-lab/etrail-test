@@ -12,6 +12,7 @@ use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
+use App\Models\VerificationType;
 //*************Traits****************************
 use \App\Traits\Validation;
 //*************Services****************************
@@ -56,14 +57,24 @@ class VendorsController extends Controller {
 
     public function edit(Request $request) {
         $data = $this->VendorsServices->user_details($request);
-
         if (empty($data['results'])) {
-            return redirect('/users')->with('back_message', 'You are not authorized to access this page.');
+            return redirect('/vendors')->with('back_message', 'You are not authorized to access this page.');
         }
+
+        $vendor_user_id = decrypt_data($request->i);
 
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
         $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
+        $data['VerificationType'] = VerificationType::
+                leftJoin('user_verification_type', function ($join) use ($vendor_user_id) {
+                    $join->on('verification_type.id', '=', 'user_verification_type.verification_type_id')
+                    ->where('user_verification_type.user_id', $vendor_user_id);
+                })
+                ->where('verification_type.status', 1)
+                ->orderBy('verification_type.id', 'asc')
+                ->select('verification_type.*', 'user_verification_type.price')
+                ->get();
         return view('Vendors.edit', $data);
     }
 
@@ -73,13 +84,14 @@ class VendorsController extends Controller {
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['role'] = UserRoleMaster::where('status', 1)->orderBy('user_role_name', 'desc')->get();
         $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
+        $data['VerificationType'] = VerificationType::where('status', 1)->orderBy('id', 'asc')->select('verification_type.*', '0 as price')->get();
 
         return view('Vendors.edit', $data);
     }
 
     public function save(Request $request) {
 
-        $validator = $this->UserSaveValidate($request);
+        $validator = $this->VendorSaveValidate($request);
 
         if ($validator->fails()) {
 
@@ -88,6 +100,7 @@ class VendorsController extends Controller {
                         'errors' => $validator->errors()
                             ], 422);
         }
+
         $data = $this->VendorsServices->save_user($request);
         echo json_encode($data);
     }

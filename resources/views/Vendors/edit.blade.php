@@ -29,6 +29,7 @@
 <?php
 $id = !empty($results->id) ? $results->id : '';
 $username = !empty($results->username) ? $results->username : '';
+$name = !empty($results->name) ? $results->name : '';
 $user_email = !empty($results->email) ? $results->email : '';
 $user_mobile = !empty($results->mobile) ? $results->mobile : '';
 $user_type = !empty($results->type) ? $results->user_type : '';
@@ -36,11 +37,18 @@ $user_type_array = !empty($results->user_type_array) ? $results->user_type_array
 $user_role = !empty($results->user_role) ? $results->user_role : '';
 $gender = !empty($results->gender) ? $results->gender : '';
 
+$address = !empty($results->address) ? $results->address : '';
 $postal_code = !empty($results->pincode) ? $results->pincode : '';
 $country_id = !empty($results->country_id) ? $results->country_id : '';
 $state_id = !empty($results->state_id) ? $results->state_id : '';
 $city_id = !empty($results->city_id) ? $results->city_id : '';
 $status = !empty($results->status) ? $results->status : '';
+
+$company_gst = !empty($results->company_gst) ? $results->company_gst : '';
+$spoc_location = !empty($results->spoc_location) ? $results->spoc_location : '';
+$spoc_name = !empty($results->spoc_name) ? $results->spoc_name : '';
+$spoc_email = !empty($results->spoc_email) ? $results->spoc_email : '';
+$spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobile_number : '';
 ?>
 
 <div class="body-wrapper">
@@ -48,191 +56,249 @@ $status = !empty($results->status) ? $results->status : '';
         <div class="datatables">
             <!-- start Zero Configuration -->
             <div class="card">
-                <div class="card-body">
-                    <div class="card">
-                        <div class="card-header text-bg-primary">
-                            <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif</h4>
-                        </div>
-                        <form action="{{url('/vendors/save')}}" method="post" id="save_form" enctype="multipart/form-data">
-                            @csrf
-                            <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
-                            <div>
-                                <div class="card-body">
-                                    <!--<h4 class="card-title">Person Info</h4>-->
-                                    <div class="row pt-3">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">User Name</label>
-                                                <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
-                                                <small class="form-control-feedback text-danger" id="error-username" >
+                <div class="card-body wizard-content">
+                    <h4 class="card-title">Vendor Info</h4>
+                    <!--<p class="card-subtitle mb-3"> You can us the validation like what we did </p>-->
+                    <form action="{{url('/vendors/save')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
+                        @csrf
+                        <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
+                        <!-- Step 1 -->
+                        <h6>Vendor Info</h6>
+                        <section>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="name">Name : <span class="danger">*</span>
+                                        </label>
+                                        <input value="{{$name}}" type="text" id="name" name="name" class="form-control required" placeholder="Name" >
+                                       <!--<input type="text" class="form-control required" id="wfirstName2" name="firstName" />-->
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="email">Email</label>
+                                        <input type="text" id="email" name="email" class="form-control required" placeholder="Email" value="{{$user_email}}" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
-                                                <small class="form-control-feedback text-danger" id="error-email">
+                                    </div>
+                                </div>
+                                <!--/span-->
+                                <div class="col-md-4">
+                                    <div class="mb-3 "> <!--has-danger-->
+                                        <label class="form-label">Phone Number</label>
+                                        <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" >
+                                        <small class="form-control-feedback text-danger" id="error-mobile_number" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <!--/span-->
-                                        <div class="col-md-4">
-                                            <div class="mb-3 "> <!--has-danger-->
-                                                <label class="form-label">Phone Number</label>
-                                                <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" >
-                                                <small class="form-control-feedback text-danger" id="error-mobile_number" >
+                                        </small>
+                                    </div>
+                                </div>
+                                <!--/span-->
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="text" id="password" name="password" class="form-control @if(empty($id)) required @endif" placeholder="Password" >
+                                        <small class="form-control-feedback text-danger" id="error-password" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <!--/span-->
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Password</label>
-                                                <input type="text" id="password" name="password" class="form-control" placeholder="Password" >
-                                                <small class="form-control-feedback text-danger" id="error-password" >
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">GST.No</label>
+                                        <input type="text" id="gst_no" name="gst_no" class="form-control" placeholder="GST Number" value="{{$company_gst}}" >
+                                        <small class="form-control-feedback text-danger" id="error-gst_no">
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Location</label>
+                                        <input type="text" id="location" name="location" class="form-control" placeholder="Location" value="{{$spoc_location}}" >
+                                        <small class="form-control-feedback text-danger" id="error-location">
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3 has-success">
+                                        <label class="form-label">Gender</label>
+                                        <select class="form-select required" name="gender" id="gender" >
+                                            <option value="0">--Select Gender--</option>
+                                            <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
+                                            <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-gender" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3 has-success">
-                                                <label class="form-label">Gender</label>
-                                                <select class="form-select" name="gender" id="gender" >
-                                                    <option value="0">--Select Gender--</option>
-                                                    <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
-                                                    <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-gender" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
-                                                    <option value="0">--Select Country--</option>
-                                                    @foreach($country as $row)
-                                                    <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-country_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">State</label>
-                                                <select class="select2 form-control" id="state_id" name="state_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-state_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="city_id" name="city_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-city_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Postal Code</label>
-                                                <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
-                                                <small class="form-control-feedback text-danger" id="error-postal_code" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Role</label>
-                                                <select id="role_id" name="role_id" class="select2 form-control"  tabindex="1" >
-                                                    <option value="">--Select Role--</option>
-                                                    @foreach($role as $row)
-                                                    <option value="{{$row->user_role_id}}" @if($row->user_role_id == $user_role) selected="selected" @endif>{{$row->user_role_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-role_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status</label>
-                                                <select id="status" name="status" class="select2 form-control" tabindex="1" >
-                                                    <option value="">--Select Status--</option>
-                                                    <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
-                                                    <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-status" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Profile Image</label>
-                                                <input class="form-control" type="file" name="profile_image" id="profile_image" accept="image/png, image/gif, image/jpeg" >
-                                                <small class="form-control-feedback text-danger" id="error-profile_image" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <label class="form-label">Department</label>
-                                            <div class="row">
-                                                @foreach($UserTypeMaster as  $row)
-                                                <div class="col-md-3">
-                                                    <div class="mb-3">
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input success" id="user_type" name="user_type[]" type="checkbox" id="success2-check{{$row->user_type_id}}" value="{{$row->user_type_id}}" @if(in_array($row->user_type_id,$user_type_array)) checked="" @endif>
-                                                            <label class="form-check-label" for="success2-check{{$row->user_type_id}}">{{$row->user_type_name}}</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-12">
-                                            <div id="error_message"></div>
-                                        </div>
+                                        </small>
                                     </div>
                                 </div>
 
-                                <div class="form-actions">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Status</label>
+                                        <select id="status" name="status" class="select2 form-control" tabindex="1" >
+                                            <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
+                                            <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
+                                        </select>
 
-                                    <div class="card-body border-top">
-                                        <button type="submit" class="btn btn-primary" id='submit_button' name='submit_button'>
-                                            Save
-                                        </button>
-                                        <a type="button" class="btn bg-danger-subtle text-danger ms-6" href="{{url('/')}}/users">
-                                            Cancel
-                                        </a>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Address</label>
+                                        <textarea id="address" name="address" class="form-control" placeholder="Address" >{{$address}}</textarea>
+                                        <small class="form-control-feedback text-danger" id="error-address">
+
+                                        </small>
                                     </div>
                                 </div>
                             </div>
-                        </form>
-                    </div>
+                        </section>
+                        <!-- Step 2 -->
+                        <h6>SPOC</h6>
+                        <section>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="name">Name : <span class="danger">*</span>
+                                        </label>
+                                        <input   type="text" id="spoc_name" name="spoc_name" class="form-control required" placeholder="Name" value="{{$spoc_name}}">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="email">Email</label>
+                                        <input type="text" id="spoc_email" name="spoc_email" class="form-control required" placeholder="Email"   value="{{$spoc_email}}">
+
+                                    </div>
+                                </div>
+                                <!--/span-->
+                                <div class="col-md-4">
+                                    <div class="mb-3 "> <!--has-danger-->
+                                        <label class="form-label">Phone Number</label>
+                                        <input    type="text" value="{{$spoc_mobile_number}}" id="spoc_mobile_number" name="spoc_mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" >
+
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        <!-- Step 3 -->
+                        <h6>Verification Type</h6>
+                        <section>
+                            <div class="row">
+                                <div class="col-md-12  mb-2">
+                                    <h5>Education</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 1)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+
+
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12  mb-2">
+                                    <h5>Employement</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 2)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12  mb-2">
+                                    <h5>Address</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 3)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12  mb-2">
+                                    <h5>Criminal Record</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 4)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                        </section>
+                        <!-- Step 4 -->
+                        <h6>Step 4</h6>
+                        <section>
+                            <div class="row mt-3">
+                                <div class="col-md-12  mb-2">
+                                    <h5>Credit History</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 5)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12  mb-2">
+                                    <h5>GDC</h5>
+                                </div>
+                                @foreach($VerificationType as $row)
+                                @if($row->department == 6)
+                                <div class="col-md-2 mb-1">
+                                    <span>
+                                        {{$row->type}}
+                                    </span>
+                                </div>
+                                <div class="col-md-2 mb-1">
+                                    <input type="hidden" value="{{$row->id}}" name="verification_type_id[]" id="verification_type" class="form-control form-control-sm"/>
+                                    <input type="text" name="verification_type_price[]" id="verification_type" class="form-control form-control-sm" value="{{$row->price}}"/>
+                                </div>
+                                @endif
+                                @endforeach
+                            </div>
+                        </section>
+                    </form>
                 </div>
             </div>
         </div>
@@ -259,6 +325,27 @@ $status = !empty($results->status) ? $results->status : '';
 <script src="{{url('/')}}/assets/libs/select2/dist/js/select2.full.min.js"></script>
 <script src="{{url('/')}}/assets/libs/select2/dist/js/select2.min.js"></script>
 <script src="{{url('/')}}/assets/js/forms/select2.init.js"></script>
+
+
+
+
+<!-- solar icons -->
+<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+<!-- highlight.js (code view) -->
+<script src="{{url('/')}}/assets/js/highlights/highlight.min.js"></script>
+<script>
+hljs.initHighlightingOnLoad();
+
+
+document.querySelectorAll("pre.code-view > code").forEach((codeBlock) => {
+    codeBlock.textContent = codeBlock.innerHTML;
+});
+</script>
+<script src="{{url('/')}}/assets/libs/jquery-steps/build/jquery.steps.min.js"></script>
+<script src="{{url('/')}}/assets/libs/jquery-validation/dist/jquery.validate.min.js"></script>
+<!--<script src="{{url('/')}}/assets/js/forms/form-wizard.js"></script>-->
+
 
 <script>
 setTimeout(function () {
@@ -328,57 +415,286 @@ function load_city() {
         }
     });
 }
+/*
+ $('#save_form').on('submit', (function (e) {
+ e.preventDefault();
+ $('.form-control-feedback').text('');
+ var id = $('#edit_id').val();
+ var formData = new FormData(this);
+ $('#submit_button').attr('disabled', true);
+ $('#submit_button').html(spinner());
+ //Ajax functionality here
+ $.ajax({
+ url: $(this).attr('action'),
+ type: "post",
+ data: formData,
+ dataType: 'json',
+ contentType: false,
+ processData: false,
+ success: function (data) {
+ console.log(data);
+ $('#submit_button').attr('disabled', false);
+ $('#submit_button').html("Save");
 
-$('#save_form').on('submit', (function (e) {
-    e.preventDefault();
-    $('.form-control-feedback').text('');
-    var id = $('#edit_id').val();
-    var formData = new FormData(this);
-    $('#submit_button').attr('disabled', true);
-    $('#submit_button').html(spinner());
-    //Ajax functionality here
-    $.ajax({
-        url: $(this).attr('action'),
-        type: "post",
-        data: formData,
-        dataType: 'json',
-        contentType: false,
-        processData: false,
-        success: function (data) {
-            console.log(data);
-            $('#submit_button').attr('disabled', false);
-            $('#submit_button').html("Save");
+ if (data.status == true) {
 
-            if (data.status == true) {
-                $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
-                  toastr.success("Record saved Successfully", "");
-                setTimeout(function () {
-                    window.location.href = "{{url('/vendors')}}";
-                }, 1000);
-            } else {
-                $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
-                return false;
+ toastr.success("Record saved Successfully", "");
+ setTimeout(function () {
+ window.location.href = "{{url('/vendors')}}";
+ }, 1000);
+ } else {
 
-            }
+ return false;
+
+ }
+ },
+ error: function (xhr) {
+ if (xhr.status === 422) {
+ $('.error-text').text(''); // clear old errors
+ let errors = xhr.responseJSON.errors;
+ $.each(errors, function (key, value) {
+ console.log(key)
+ $('#error-' + key).text(value[0]);
+ });
+ }
+
+ $('#submit_button').html("Save");
+ console.log(data);
+ $('#submit_button').attr('disabled', false);
+
+ }
+ }); // ajax end
+ }));
+ */
+</script>
+<script>
+    //Basic Example
+    $("#example-basic").steps({
+        headerTag: "h3",
+        bodyTag: "section",
+        transitionEffect: "slideLeft",
+        autoFocus: true,
+    });
+
+// Basic Example with form
+    var form = $("#example-form");
+    form.validate({
+        errorPlacement: function errorPlacement(error, element) {
+            element.before(error);
         },
-        error: function (xhr) {
-            if (xhr.status === 422) {
-                $('.error-text').text(''); // clear old errors
-                let errors = xhr.responseJSON.errors;
-                $.each(errors, function (key, value) {
-                    console.log(key)
-                    $('#error-' + key).text(value[0]);
-                });
-            }
+        rules: {
+            confirm: {
+                equalTo: "#password",
+            },
+        },
+    });
+    form.children("div").steps({
+        headerTag: "h3",
+        bodyTag: "section",
+        transitionEffect: "slideLeft",
+        onStepChanging: function (event, currentIndex, newIndex) {
+            form.validate().settings.ignore = ":disabled,:hidden";
+            return form.valid();
+        },
+        onFinishing: function (event, currentIndex) {
+            form.validate().settings.ignore = ":disabled";
+            return form.valid();
+        },
+        onFinished: function (event, currentIndex) {
+            alert("Submitted!");
+        },
+    });
 
-            $('#submit_button').html("Save");
-            console.log(data);
-            $('#submit_button').attr('disabled', false);
+// Advance Example
 
-        }
-    }); // ajax end
-}));
+    var advanced_form = $("#example-advanced-form").show();
 
+    advanced_form
+            .steps({
+                headerTag: "h3",
+                bodyTag: "fieldset",
+                transitionEffect: "slideLeft",
+                onStepChanging: function (event, currentIndex, newIndex) {
+                    // Allways allow previous action even if the current form is not valid!
+                    if (currentIndex > newIndex) {
+                        return true;
+                    }
+                    // Forbid next action on "Warning" step if the user is to young
+                    if (newIndex === 3 && Number($("#age-2").val()) < 18) {
+                        return false;
+                    }
+                    // Needed in some cases if the user went back (clean up)
+                    if (currentIndex < newIndex) {
+                        // To remove error styles
+                        advanced_form.find(".body:eq(" + newIndex + ") label.error").remove();
+                        advanced_form.find(".body:eq(" + newIndex + ") .error").removeClass("error");
+                    }
+                    advanced_form.validate().settings.ignore = ":disabled,:hidden";
+                    return advanced_form.valid();
+                },
+                onStepChanged: function (event, currentIndex, priorIndex) {
+                    // Used to skip the "Warning" step if the user is old enough.
+                    if (currentIndex === 2 && Number($("#age-2").val()) >= 18) {
+                        advanced_form.steps("next");
+                    }
+                    // Used to skip the "Warning" step if the user is old enough and wants to the previous step.
+                    if (currentIndex === 2 && priorIndex === 3) {
+                        advanced_form.steps("previous");
+                    }
+                },
+                onFinishing: function (event, currentIndex) {
+                    advanced_form.validate().settings.ignore = ":disabled";
+                    return advanced_form.valid();
+                },
+                onFinished: function (event, currentIndex) {
+                    alert("Submitted!");
+                },
+            })
+            .validate({
+                errorPlacement: function errorPlacement(error, element) {
+                    element.before(error);
+                },
+                rules: {
+                    confirm: {
+                        equalTo: "#password-2",
+                    },
+                },
+            });
+
+// Dynamic Manipulation
+    $("#example-manipulation").steps({
+        headerTag: "h3",
+        bodyTag: "section",
+        enableAllSteps: true,
+        enablePagination: false,
+    });
+
+//Vertical Steps
+
+    $("#example-vertical").steps({
+        headerTag: "h3",
+        bodyTag: "section",
+        transitionEffect: "slideLeft",
+        stepsOrientation: "vertical",
+    });
+
+//Custom design form example
+    $(".tab-wizard").steps({
+        headerTag: "h6",
+        bodyTag: "section",
+        transitionEffect: "fade",
+        titleTemplate: '<span class="step">#index#</span> #title#',
+        labels: {
+            finish: "Submit",
+        },
+        onFinished: function (event, currentIndex) {
+           // alert(1)
+            /*
+             swal(
+             "Form Submitted!",
+             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem erat eleifend ex semper, lobortis purus sed."
+             );
+             */
+        },
+    });
+
+    var form = $(".validation-wizard").show();
+
+    $(".validation-wizard").steps({
+        headerTag: "h6",
+        bodyTag: "section",
+        transitionEffect: "fade",
+        titleTemplate: '<span class="step">#index#</span> #title#',
+        labels: {
+            finish: "Submit",
+        },
+        onStepChanging: function (event, currentIndex, newIndex) {
+            return (
+                    currentIndex > newIndex ||
+                    (!(3 === newIndex && Number($("#age-2").val()) < 18) &&
+                            (currentIndex < newIndex &&
+                                    (form.find(".body:eq(" + newIndex + ") label.error").remove(),
+                                            form.find(".body:eq(" + newIndex + ") .error").removeClass("error")),
+                                    (form.validate().settings.ignore = ":disabled,:hidden"),
+                                    form.valid()))
+                    );
+        },
+        onFinishing: function (event, currentIndex) {
+            return (form.validate().settings.ignore = ":disabled"), form.valid();
+        },
+        onFinished: function (event, currentIndex) {
+
+            var formData = new FormData($('#save_form')[0]);
+
+//            $('#submit_button').attr('disabled', true);
+//            $('#submit_button').html(spinner());
+            //Ajax functionality here
+            $.ajax({
+                url: $('#save_form').attr('action'),
+                type: "post",
+                data: formData,
+                dataType: 'json',
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    console.log(data);
+//                    $('#submit_button').attr('disabled', false);
+//                    $('#submit_button').html("Save");
+
+                    if (data.status == true) {
+                        $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
+                        toastr.success("Record saved Successfully", "");
+                        setTimeout(function () {
+                            window.location.href = "{{url('/vendors')}}";
+                        }, 1000);
+                    } else {
+                        $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
+                        return false;
+
+                    }
+                },
+                error: function (xhr) {
+                    if (xhr.status === 422) {
+                        $('.error-text').text(''); // clear old errors
+                        let errors = xhr.responseJSON.errors;
+                        $.each(errors, function (key, value) {
+                            console.log(key)
+                            $('#error-' + key).text(value[0]);
+                        });
+                    }
+
+//                    $('#submit_button').html("Save");
+//                    console.log(data);
+//                    $('#submit_button').attr('disabled', false);
+
+                }
+            }); // ajax end
+
+            /*    swal(
+             "Form Submitted!",
+             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lorem erat eleifend ex semper, lobortis purus sed."
+             ); */
+        },
+    }),
+            $(".validation-wizard").validate({
+        ignore: "input[type=hidden]",
+        errorClass: "text-danger",
+        successClass: "text-success",
+        highlight: function (element, errorClass) {
+            $(element).removeClass(errorClass);
+        },
+        unhighlight: function (element, errorClass) {
+            $(element).removeClass(errorClass);
+        },
+        errorPlacement: function (error, element) {
+            error.insertAfter(element);
+        },
+        rules: {
+            email: {
+                email: !0,
+            },
+        },
+    });
 </script>
 
 @endsection

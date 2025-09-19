@@ -92,6 +92,7 @@ trait Validation {
 
         return $validator;
     }
+
     public function SubClientSaveValidate($request) {
 
         $data = [
@@ -99,12 +100,29 @@ trait Validation {
             'sub_client_email' => 'required|email'
         ];
 
-        if(empty($request->sub_client_id)){
-             $data['sub_client_password'] = 'required';
+        if (empty($request->sub_client_id)) {
+            $data['sub_client_password'] = 'required';
         }
 
         $validator = Validator::make($request->all(), $data);
 
+        return $validator;
+    }
+
+    public function VendorSaveValidate($request) {
+
+        $data = [
+            'name' => 'required',
+            'email' => 'required|email',
+            'status' => 'required|not_in:0',
+            'spoc_name' => 'required',
+            'spoc_email' => 'required|email'
+        ];
+
+        if (empty($request->edit_id)) {
+            $data['password'] = 'required';
+        }
+        $validator = Validator::make($request->all(), $data);
         return $validator;
     }
 }

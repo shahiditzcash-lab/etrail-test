@@ -13,8 +13,9 @@ use App\Models\UserProfile;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
+use App\Models\UserVerificationType;
 
-//---------- Models ------------- 
+//---------- Models -------------
 
 class VendorsServices {
 
@@ -22,16 +23,19 @@ class VendorsServices {
 
         $id = decrypt_data($request->i);
 
-        $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
+        $results = User::join('users_profile', function ($join) {
+                    $join->on('users.id', '=', 'users_profile.user_id');
                 })
                 ->where('users.id', $id)
                 ->where('users.role', 5)
                 ->orderBy('users.id', 'desc')
                 ->select(
                         'users.*',
-                        'users.pincode as postal_code',
-                        'users_role_master.user_role_name',
+                        'users_profile.spoc_name',
+                        'users_profile.spoc_mobile_number',
+                        'users_profile.spoc_email',
+                        'users_profile.spoc_location',
+                        'users_profile.company_gst'
                 )
                 ->first();
         if (!empty($results)) {
@@ -59,8 +63,8 @@ class VendorsServices {
 
         $search = $request->search;
 
-        $data['results'] = $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
+        $data['results'] = $results = User::join('users_profile', function ($join) {
+                    $join->on('users.id', '=', 'users_profile.user_id');
                 })
                 ->orderBy('users.id', 'desc')
                 ->select(
@@ -71,7 +75,11 @@ class VendorsServices {
                         'users.address',
                         'users.user_type',
                         'users.profile_image',
-                        'users_role_master.user_role_name',
+                        'users_profile.spoc_name',
+                        'users_profile.spoc_mobile_number',
+                        'users_profile.spoc_email',
+                        'users_profile.spoc_location',
+                        'users_profile.company_gst',
                         'users.user_role',
                         'users.user_type',
                         'users.status',
@@ -104,6 +112,7 @@ class VendorsServices {
 
     public function save_user(Request $request) {
 
+
         $edit_id = $request->edit_id;
         $email = $request->email;
         $checkExits = User::where('email', $email)
@@ -123,38 +132,20 @@ class VendorsServices {
             $dataObject->role = 5;
             $dataObject->created_by = getCurrentUser()['id'];
         }
-        $dataObject->username = $request->username;
-        $dataObject->name = ucfirst($request->username);
+
+
+
+        $dataObject->username = ucfirst($request->name);
+        $dataObject->name = ucfirst($request->name);
         $dataObject->email = $request->email;
         $dataObject->mobile = $request->mobile_number;
         $dataObject->gender = $request->gender;
-        $dataObject->country_id = $request->country_id;
-        $dataObject->state_id = $request->state_id;
-        $dataObject->city_id = $request->city_id;
-        $dataObject->pincode = $request->postal_code;
-        $dataObject->user_role = $request->role_id;
         $dataObject->status = $request->status;
-        $dataObject->user_type = !empty($request->user_type) ? json_encode($request->user_type) : '';
+        $dataObject->address = $request->address;
 
         if (!empty($request->password)) {
             $dataObject->password = Hash::make($request->password);
         }
-        if ($request->hasFile('profile_image')) {
-
-            if (!empty($dataObject->profile_image)) {
-                try {
-                    unlink(public_path("uploads/" . $dataObject->profile_image));
-                } catch (\Exception $e) {
-
-                }
-            }
-
-            $file = $request->file('profile_image');
-            $filename = time() . rand(111, 999) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/user_profile'), $filename);
-            $dataObject->profile_image = 'user_profile/' . $filename;
-        }
-
         $dataObject->save();
 
         $user_id = $dataObject->id;
@@ -166,7 +157,25 @@ class VendorsServices {
             $UserProfile->client_id = time() . $user_id;
             $UserProfile->user_id = $user_id;
         }
+        $UserProfile->spoc_name = $request->spoc_name;
+        $UserProfile->spoc_email = $request->spoc_email;
+        $UserProfile->spoc_mobile_number = $request->spoc_mobile_number;
+        $UserProfile->spoc_location = $request->location;
+        $UserProfile->company_gst = $request->gst_no;
         $UserProfile->save();
+
+        $verification_type_id = $request->verification_type_id;
+        $verification_type_price = $request->verification_type_price;
+
+        UserVerificationType::where('user_id',$user_id)->delete();
+        foreach($verification_type_id as $key=>$value){
+            $UserVerificationType = new UserVerificationType();
+            $UserVerificationType->user_id = $user_id;
+            $UserVerificationType->verification_type_id = $value;
+            $UserVerificationType->price = !empty($verification_type_price[$key]) ? $verification_type_price[$key] : 0;
+            $UserVerificationType->status = 1;
+            $UserVerificationType->save();
+        } 
 
         return array('status' => true, 'message' => "Record Saved successfully");
     }
