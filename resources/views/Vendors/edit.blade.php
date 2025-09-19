@@ -349,7 +349,7 @@ document.querySelectorAll("pre.code-view > code").forEach((codeBlock) => {
 
 <script>
 setTimeout(function () {
-    $('.users_nav').addClass('active');
+    $('.vendors_nav').addClass('active');
 }, 200);
 
 var selected_state_id = "{{$state_id}}";
