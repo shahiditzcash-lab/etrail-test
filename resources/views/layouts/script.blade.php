@@ -45,4 +45,11 @@
 
         this.value = value;
     });
+
+    function dateOnlyFormate(data) {
+        
+        const date = new Date(data);
+        d = new Intl.DateTimeFormat('en-GB', {year: "numeric", month: "short", day: "2-digit"}).format(date).split(" ").join("-");
+        return d;
+    }
 </script>

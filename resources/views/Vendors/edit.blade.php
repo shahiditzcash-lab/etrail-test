@@ -59,7 +59,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                 <div class="card-body wizard-content">
                     <h4 class="card-title">Vendor Info</h4>
                     <!--<p class="card-subtitle mb-3"> You can us the validation like what we did </p>-->
-                    <form action="{{url('/vendors/save')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
+                    <form action="{{url('/admin/vendors/save')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
                         @csrf
                         <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
                         <!-- Step 1 -->
@@ -342,6 +342,7 @@ document.querySelectorAll("pre.code-view > code").forEach((codeBlock) => {
     codeBlock.textContent = codeBlock.innerHTML;
 });
 </script>
+
 <script src="{{url('/')}}/assets/libs/jquery-steps/build/jquery.steps.min.js"></script>
 <script src="{{url('/')}}/assets/libs/jquery-validation/dist/jquery.validate.min.js"></script>
 <!--<script src="{{url('/')}}/assets/js/forms/form-wizard.js"></script>-->
@@ -440,7 +441,7 @@ function load_city() {
 
  toastr.success("Record saved Successfully", "");
  setTimeout(function () {
- window.location.href = "{{url('/vendors')}}";
+ window.location.href = "{{url('/admin/vendors')}}";
  }, 1000);
  } else {
 
@@ -645,7 +646,7 @@ function load_city() {
                         $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                         toastr.success("Record saved Successfully", "");
                         setTimeout(function () {
-                            window.location.href = "{{url('/vendors')}}";
+                            window.location.href = "{{url('/admin/vendors')}}";
                         }, 1000);
                     } else {
                         toastr.error(data.message, "");

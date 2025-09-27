@@ -37,7 +37,7 @@
                         </div>
                         <div class="col-xl-1 col-lg-1 col-md-1 col-sm-6 col-6 mb-3">
 
-                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/users/add')}}">+ Add</a>
+                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/admin/users/add')}}">+ Add</a>
 
                         </div>
                     </div>
@@ -143,7 +143,7 @@ $(function () {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
-                var action_url = "{{ url('/users/delete_record') }}";
+                var action_url = "{{ url('/admin/users/delete_record') }}";
                 $.ajax({
                     type: 'POST',
                     url: action_url,
@@ -183,7 +183,7 @@ $(function () {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        var action_url = "{{ url('/users/list') }}";
+        var action_url = "{{ url('/admin/users/list') }}";
         $.ajax({
             type: 'POST',
             url: action_url,

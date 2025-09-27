@@ -5,7 +5,7 @@
 <script src="{{url('/')}}/assets/js/theme/app.init.js"></script>
 <script src="{{url('/')}}/assets/js/theme/theme.js"></script>
 <script src="{{url('/')}}/assets/js/theme/app.min.js"></script>
-<script src="{{url('/')}}/assets/js/theme/sidebarmenu.js"></script>
+<script src="{{url('/')}}/assets/js/theme/sidebarmenu.js?t={{rand(11,99)}}"></script>
 
 <!-- solar icons -->
 <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>

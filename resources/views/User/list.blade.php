@@ -48,7 +48,7 @@ $filePath = public_path('uploads/' . $row->profile_image);
             </a>
             <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="">
                 <li>
-                    <a class="dropdown-item d-flex align-items-center gap-3" href="{{url('/users/edit')}}?i={{$encrypted_id}}">
+                    <a class="dropdown-item d-flex align-items-center gap-3" href="{{url('/admin/users/edit')}}?i={{$encrypted_id}}">
                         <i class="fs-4 ti ti-edit"></i>Edit
                     </a>
                 </li>

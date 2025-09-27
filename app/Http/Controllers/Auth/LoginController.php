@@ -49,6 +49,7 @@ class LoginController extends Controller {
     }
 
     public function index(Request $request) {
+         
         $user = Auth::user(); // NOT Auth::user()
         if (!empty(Auth::user())) {
             return redirect('/dashboard');

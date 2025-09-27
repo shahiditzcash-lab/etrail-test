@@ -9,39 +9,17 @@
 
 <div class="body-wrapper">
     <div class="container-fluid">
-        <!--        <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
-                            <div class="card-body px-4 py-3">
-                                <div class="row align-items-center">
-                                    <div class="col-9">
-                                        <h4 class="fw-semibold mb-8">Datatable Basic</h4>
-                                        <nav aria-label="breadcrumb">
-                                            <ol class="breadcrumb">
-                                                <li class="breadcrumb-item">
-                                                    <a class="text-muted text-decoration-none" href="../main/index.html">Home</a>
-                                                </li>
-                                                <li class="breadcrumb-item" aria-current="page">Datatable Basic</li>
-                                            </ol>
-                                        </nav>
-                                    </div>
-                                    <div class="col-3">
-                                        <div class="text-center mb-n5">
-                                            <img src="{{url('/')}}/assets/images/breadcrumb/ChatBc.png" alt="modernize-img" class="img-fluid mb-n4" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>-->
+
         <div class="datatables">
             <!-- start Zero Configuration -->
             <div class="card">
                 <div class="card-body">
                     <h4 class="card-title">
-                        Category
+                        Case Packages
                         <span style="float: right"><button class="btn btn-primary w-100 btn-sm" id="add_model" data-bs-toggle="modal" data-bs-target="#SaveModal" data-bs-whatever="@mdo">+ Add</button></span>
                     </h4>
                     <p class="card-subtitle mb-3">
-                        Category listing to manage for Products
-
+                        Case Packages to manage for different different plan
                     </p>
 
                     <div class="table-responsive">
@@ -51,7 +29,7 @@
                                 <tr>
                                     <th hidden>Id</th>
                                     <th>Name</th>
-                                    <th>Product Type</th>
+                                    <th>Price</th>
                                     <th>Status</th>
                                     <th>Created At</th>
                                     <th>Action</th>
@@ -71,50 +49,6 @@
 @endsection
 
 @section('popup_models')
-<div class="modal fade" id="SaveModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
-    <div class="modal-dialog modal-dialog-centered " role="document">
-        <div class="modal-content">
-            <form action="{{url('/category/save')}}" method="post" id="save_form" enctype="multipart/form-data">
-                @csrf
-                <input type="hidden" class="form-control" id="edit_id" name="edit_id">
-                <div class="modal-header d-flex align-items-center">
-                    <h4 class="modal-title" id="exampleModalLabel1">
-                        Add Category
-                    </h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-
-                    <div class="mb-3">
-                        <label for="recipient-name" class="mb-2">Product Type:</label>
-                        <select class="form-control select2 " id="product_type_id" name="product_type_id">
-                            <option value="">--Please Select--</option>
-                            @foreach($results as $row)
-                            <option value="{{$row->id}}">{{$row->product_type_name}}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="recipient-name" class="mb-2">Category Name :</label>
-                        <input type="text" class="form-control" id="category_name" name="category_name" placeholder="Enter category name">
-                    </div>
-                    <div class="mb-1">
-                        <center><span id="error_message"></span></center>
-                    </div>
-
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn bg-danger-subtle text-danger " data-bs-dismiss="modal">
-                        Close
-                    </button>
-                    <button type="submit" class="btn btn-success" name="submit_button" id="submit_button">
-                        Save
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 @endsection
 
@@ -133,7 +67,7 @@
 <script>
 
 $(function () {
-    action_url = "{{ url('/category/list') }}";
+    action_url = "{{ url('/admin/masters/case_package/list') }}";
     var table = $('#zero_config1').DataTable({
         processing: true,
         serverSide: true,
@@ -146,11 +80,14 @@ $(function () {
         ],
         columns: [
             {data: 'id', name: 'id', visible: false},
-            {data: 'category_name', name: 'category_name', render: function (data, type, full, meta) {
+            {data: 'case_package_name', name: 'case_package_name', render: function (data, type, full, meta) {
                     return data;
                 }
             },
-            {data: 'product_type_name', name: 'product_type_name', render: function (data, type, full, meta) {
+            {data: 'complete_price', name: 'complete_price', render: function (data, type, full, meta) {
+                    if(!data){
+                        data = 0;
+                    }
                     return data;
                 }
             },
@@ -165,15 +102,19 @@ $(function () {
             },
 
             {data: 'created_at', name: 'created_at', render: function (data, type, full, meta) {
-                    html = "";
-                    return data;
+
+                    return dateOnlyFormate(data);
                 }
             },
             {data: 'created_at', name: 'created_at', render: function (data, type, full, meta) {
                     id = full['id'];
+                    encrypt_id = full['encrypt_id'];
                     category_name = full['category_name'];
                     product_type_id = full['product_type_id'];
-                    html = "<a href='javascript:;' class='btn btn-primary btn-sm edit' data-id='" + id + "' data-product_type_id='" + product_type_id + "' data-name='" + category_name + "'><i class='fas fa-edit'></i></a> &nbsp";
+
+                    edit_url = "{{url('/')}}/admin/masters/case_package/edit/"+encrypt_id;
+
+                    html = "<a href='"+edit_url+"' class='btn btn-primary btn-sm'><i class='fas fa-edit'></i></a> &nbsp";
                     html += "<a href='javascript:;' class='btn btn-danger btn-sm delete_record' data-id='" + id + "'><i class='fas fa-trash'></i></a>";
                     return html;
                 }
@@ -218,7 +159,7 @@ $(function () {
                     }
                 });
                 $.ajax({
-                    url: "{{ url('/category/delete') }}",
+                    url: "{{ url('/admin/category/delete') }}",
                     type: "POST",
                     data: {
                         id: id

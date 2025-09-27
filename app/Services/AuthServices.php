@@ -23,11 +23,18 @@ class AuthServices {
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $redirect_url = url('/dashboard');
+            if (Auth::user()->role == 1) {
+                $redirect_url = url('/admin/dashboard');
+            }
+            if (Auth::user()->role == 3) {
+                $redirect_url = url('/client/dashboard');
+            }
 
             return [
                 'status' => true,
                 'message' => 'Login successful',
-                'redirect_url' => url('/dashboard')
+                'redirect_url' => $redirect_url
             ];
         } else {
             return [

@@ -53,7 +53,7 @@ $status = !empty($results->status) ? $results->status : '';
                         <div class="card-header text-bg-primary">
                             <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif</h4>
                         </div>
-                        <form action="{{url('/users/save')}}" method="post" id="save_form" enctype="multipart/form-data">
+                        <form action="{{url('/admin/users/save')}}" method="post" id="save_form" enctype="multipart/form-data">
                             @csrf
                             <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
                             <div>
@@ -98,7 +98,7 @@ $status = !empty($results->status) ? $results->status : '';
                                                 </small>
                                             </div>
                                         </div>
-                                    
+
                                         <div class="col-md-4">
                                             <div class="mb-3 has-success">
                                                 <label class="form-label">Gender</label>
@@ -353,7 +353,7 @@ $('#save_form').on('submit', (function (e) {
                 $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                   toastr.success("Record saved Successfully", "");
                 setTimeout(function () {
-                    window.location.href = "{{url('/users')}}";
+                    window.location.href = "{{url('/admin/users')}}";
                 }, 1000);
             } else {
                 $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');

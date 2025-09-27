@@ -46,7 +46,14 @@
         </div>
         <div id="main-wrapper">
             <!-- Sidebar Start -->
-            @include('layouts.sidebar')
+
+            @if(Auth::user()->role == 1)
+                @include('layouts.sidebar')
+            @else
+                @include('layouts.sidebar_client')
+            @endif
+
+
             <!--  Sidebar End -->
             @include('layouts.header')
 

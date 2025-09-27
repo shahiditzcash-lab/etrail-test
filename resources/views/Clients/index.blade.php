@@ -139,7 +139,7 @@ $(function () {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
-                var action_url = "{{ url('/clients/delete_record') }}";
+                var action_url = "{{ url('/admin/clients/delete_record') }}";
                 $.ajax({
                     type: 'POST',
                     url: action_url,
@@ -177,7 +177,7 @@ $(function () {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        var action_url = "{{ url('/clients/list') }}";
+        var action_url = "{{ url('/admin/clients/list') }}";
         $.ajax({
             type: 'POST',
             url: action_url,

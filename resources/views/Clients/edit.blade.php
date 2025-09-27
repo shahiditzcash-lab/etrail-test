@@ -146,7 +146,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                             <!-- Tab panes -->
                             <div class="tab-content">
                                 <div class="tab-pane active" id="client_info" role="tabpanel">
-                                    <form action="{{url('/clients/save')}}" method="post" id="save_form" enctype="multipart/form-data">
+                                    <form action="{{url('/admin/clients/save')}}" method="post" id="save_form" enctype="multipart/form-data">
                                         @csrf
                                         <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
                                         <div>
@@ -781,7 +781,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
 <div class="modal fade" id="LocationModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <form action="{{url('/clients/save_location')}}" method="post" id="save_location_form" enctype="multipart/form-data">
+            <form action="{{url('/admin/clients/save_location')}}" method="post" id="save_location_form" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header d-flex align-items-center">
                     <h4 class="modal-title" id="LocationModalLabel">
@@ -828,7 +828,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
 <div class="modal fade" id="LocationEntryModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <form action="{{url('/clients/save_location_entry')}}" method="post" id="save_location_entry_form" enctype="multipart/form-data">
+            <form action="{{url('/admin/clients/save_location_entry')}}" method="post" id="save_location_entry_form" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header d-flex align-items-center">
                     <h4 class="modal-title" id="LocationEntryModalLabel">
@@ -876,7 +876,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
 <div class="modal fade" id="SubClientModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
-            <form action="{{url('/clients/save_sub_client')}}" method="post" id="save_sub_client_form" enctype="multipart/form-data">
+            <form action="{{url('/admin/clients/save_sub_client')}}" method="post" id="save_sub_client_form" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header d-flex align-items-center">
                     <h4 class="modal-title" id="SubClientModalLabel">
@@ -1138,9 +1138,9 @@ $('#save_form').on('submit', (function (e) {
                 toastr.success("Record saved Successfully", "");
                 setTimeout(function () {
                     if(id){
-                        window.location.href = "{{url('/clients')}}";
+                        window.location.href = "{{url('/admin/clients')}}";
                     }else{
-                        window.location.href = "{{url('/clients')}}/edit?i="+data.user_id;
+                        window.location.href = "{{url('/admin/clients')}}/edit?i="+data.user_id;
                     }
                 }, 1000);
             } else {
@@ -1245,7 +1245,7 @@ function location_load() {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    var action_url = "{{ url('/clients/load_locations') }}";
+    var action_url = "{{ url('/admin/clients/load_locations') }}";
     $.ajax({
         type: 'POST',
         url: action_url,
@@ -1344,7 +1344,7 @@ $('body').on('click', '.delete_location', function () {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            var action_url = "{{ url('/clients/delete_location') }}";
+            var action_url = "{{ url('/admin/clients/delete_location') }}";
             $.ajax({
                 type: 'POST',
                 url: action_url,
@@ -1375,7 +1375,7 @@ function load_locations_entry() {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    var action_url = "{{ url('/clients/load_locations_entry') }}";
+    var action_url = "{{ url('/admin/clients/load_locations_entry') }}";
     $.ajax({
         type: 'POST',
         url: action_url,
@@ -1412,7 +1412,7 @@ $('body').on('click', '.delete_location_entry', function () {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            var action_url = "{{ url('/clients/delete_location_entry') }}";
+            var action_url = "{{ url('/admin/clients/delete_location_entry') }}";
             $.ajax({
                 type: 'POST',
                 url: action_url,
@@ -1454,7 +1454,7 @@ $('body').on('click', '.delete_location_entry', function () {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            var action_url = "{{ url('/clients/sub_client_details') }}";
+            var action_url = "{{ url('/admin/clients/sub_client_details') }}";
             $.ajax({
                 type: 'POST',
                 url: action_url,
@@ -1553,7 +1553,7 @@ $('body').on('click', '.delete_location_entry', function () {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        var action_url = "{{ url('/clients/load_sub_client') }}";
+        var action_url = "{{ url('/admin/clients/load_sub_client') }}";
         $.ajax({
             type: 'POST',
             url: action_url,
@@ -1592,7 +1592,7 @@ $('body').on('click', '.delete_sub_client', function () {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            var action_url = "{{ url('/clients/delete_sub_client') }}";
+            var action_url = "{{ url('/admin/clients/delete_sub_client') }}";
             $.ajax({
                 type: 'POST',
                 url: action_url,

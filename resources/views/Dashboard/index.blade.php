@@ -585,7 +585,7 @@ function loadNewCases() {
     $('#NewCases').html(small_spinner());
     $.ajax({
         type: 'POST',
-        url: "{{ url('/dashboard/loadNewCases') }}",
+        url: "{{ url('/admin/dashboard/loadNewCases') }}",
         dataType: "json",
         success: (data) => {
             $('.owl-item.active #NewCases').text(data.total);
@@ -605,7 +605,7 @@ function loadWIPCases() {
     $('#WIPCases').html(small_spinner());
     $.ajax({
         type: 'POST',
-        url: "{{ url('/dashboard/loadWIPCases') }}",
+        url: "{{ url('/admin/dashboard/loadWIPCases') }}",
         dataType: "json",
         success: (data) => {
             $('.owl-item.active #WIPCases').text(data.total);
@@ -626,7 +626,7 @@ function loadInTatCases() {
     $('#InTatCases').html(small_spinner());
     $.ajax({
         type: 'POST',
-        url: "{{ url('/dashboard/loadInTatCases') }}",
+        url: "{{ url('/admin/dashboard/loadInTatCases') }}",
         dataType: "json",
         success: (data) => {
             $('.owl-item.active #InTatCases').text(data.total);
@@ -646,7 +646,7 @@ function loadOutTatCases() {
     $('#OutTatCases').html(small_spinner());
     $.ajax({
         type: 'POST',
-        url: "{{ url('/dashboard/loadOutTatCases') }}",
+        url: "{{ url('/admin/dashboard/loadOutTatCases') }}",
         dataType: "json",
         success: (data) => {
             $('.owl-item.active #OutTatCases').text(data.total);
@@ -668,7 +668,7 @@ function loadCompletedCases() {
     $('#CompletedCases').html(small_spinner());
     $.ajax({
         type: 'POST',
-        url: "{{ url('/dashboard/loadCompletedCases') }}",
+        url: "{{ url('/admin/dashboard/loadCompletedCases') }}",
         dataType: "json",
         success: (data) => {
             $('.owl-item.active #CompletedCases').text(data.total);

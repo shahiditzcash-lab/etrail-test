@@ -21,7 +21,9 @@ class DashboardController extends Controller {
      * @return void
      */
     public function __construct(DashboardServices $DashboardServices) {
-        $this->middleware('auth');
+
+        $this->middleware('admin');
+      
         $this->DashboardServices = $DashboardServices;
     }
 
@@ -31,7 +33,7 @@ class DashboardController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index(Request $request) {
- 
+
         return view('Dashboard.index');
     }
 

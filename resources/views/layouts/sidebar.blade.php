@@ -3,7 +3,7 @@
         <!-- Start Vertical Layout Sidebar -->
         <!-- ---------------------------------- -->
         <div class="brand-logo d-flex align-items-center justify-content-between">
-            <a href="{{url('/')}}" class="text-nowrap logo-img">
+            <a href="{{url('/admin/dashboard')}}" class="text-nowrap logo-img">
                 <img src="{{url('/')}}/assets/images/logos/dark-logo.svg" class="dark-logo" alt="Logo-Dark" width="40px;"  />
                 <img src="{{url('/')}}/assets/images/logos/light-logo.svg" class="light-logo" alt="Logo-light" width="40px;"  />
                 <span style="margin-left: 10px;"><b><i> {{env('APP_NAME')}} </i></b></span>
@@ -27,7 +27,7 @@
                 <!-- Dashboard -->
                 <!-- ---------------------------------- -->
                 <li class="sidebar-item">
-                    <a class="sidebar-link  dashboard_nav" href="{{url('/dashboard')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  dashboard_nav" href="{{url('/')}}/admin/dashboard"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-aperture"></i>
                         </span>
@@ -40,7 +40,7 @@
                 <!-- ---------------------------------- -->
 
                 <li class="sidebar-item">
-                    <a class="sidebar-link  users_nav" href="{{url('/users')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  users_nav" href="{{url('/admin/users')}}"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-aperture"></i>
                         </span>
@@ -48,7 +48,7 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a class="sidebar-link  clients_nav" href="{{url('/clients')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  clients_nav" href="{{url('/admin/clients')}}"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-aperture"></i>
                         </span>
@@ -56,7 +56,7 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a class="sidebar-link  vendors_nav" href="{{url('/vendors')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  vendors_nav" href="{{url('/admin/vendors')}}"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-aperture"></i>
                         </span>
@@ -65,7 +65,9 @@
                 </li>
 
 
-                <li class="sidebar-item" style="display: none;">
+
+
+                <li class="sidebar-item">
                     <a class="sidebar-link has-arrow masters_nav" href="javascript:void(0)"  aria-expanded="false">
                         <span class="d-flex">
                             <i class="ti ti-layout-grid"></i>
@@ -74,14 +76,14 @@
                     </a>
                     <ul aria-expanded="false" class="collapse first-level">
                         <li class="sidebar-item">
-                            <a href="{{url('product_type')}}" class="sidebar-link product_type_nav">
+                            <a href="{{url('admin/masters/case_package')}}" class="sidebar-link product_type_nav">
                                 <div class="round-16 d-flex align-items-center justify-content-center">
                                     <i class="ti ti-circle"></i>
                                 </div>
-                                <span class="hide-menu">Product Type</span>
+                                <span class="hide-menu">Case Package</span>
                             </a>
                         </li>
-                        <li class="sidebar-item">
+<!--                        <li class="sidebar-item">
                             <a href="{{url('category')}}" class="sidebar-link category_master_nav">
                                 <div class="round-16 d-flex align-items-center justify-content-center">
                                     <i class="ti ti-circle"></i>
@@ -104,7 +106,7 @@
                                 </div>
                                 <span class="hide-menu">Customers</span>
                             </a>
-                        </li>
+                        </li>-->
                         <!--                <li class="sidebar-item">
                                           <a href="{{url('/')}}/main/frontend-blogdetailpage.html" class="sidebar-link">
                                             <div class="round-16 d-flex align-items-center justify-content-center">
