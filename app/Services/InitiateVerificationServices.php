@@ -38,7 +38,9 @@ class InitiateVerificationServices {
 
         $data['results'] = $results = User::join('users_profile', function ($join) {
                     $join->on('users.id', '=', 'users_profile.user_id');
-                })->orderBy('users.id', 'desc')
+                })->leftJoin('client_locations','client_locations.id','=','users_profile.locations')
+
+                        ->orderBy('users.id', 'desc')
                 ->select(
                         DB::raw('ROW_NUMBER() OVER (ORDER BY users.id) AS sr_no'),
                         'users.id',
@@ -54,7 +56,7 @@ class InitiateVerificationServices {
                         'users.is_verify_email',
                         'users.status',
                         'users.created_at',
-                        'users_profile.locations',
+                        'client_locations.location_name as locations',
                         'users_profile.date_of_joining',
                         'users_profile.employee_id',
                         'users_profile.department',
