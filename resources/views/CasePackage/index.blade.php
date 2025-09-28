@@ -16,7 +16,9 @@
                 <div class="card-body">
                     <h4 class="card-title">
                         Case Packages
-                        <span style="float: right"><button class="btn btn-primary w-100 btn-sm" id="add_model" data-bs-toggle="modal" data-bs-target="#SaveModal" data-bs-whatever="@mdo">+ Add</button></span>
+<!--                        <span style="float: right">
+                            <button class="btn btn-primary w-100 btn-sm" id="add_model" data-bs-toggle="modal" data-bs-target="#SaveModal" data-bs-whatever="@mdo">+ Add</button>
+                        </span>-->
                     </h4>
                     <p class="card-subtitle mb-3">
                         Case Packages to manage for different different plan
@@ -115,7 +117,7 @@ $(function () {
                     edit_url = "{{url('/')}}/admin/masters/case_package/edit/"+encrypt_id;
 
                     html = "<a href='"+edit_url+"' class='btn btn-primary btn-sm'><i class='fas fa-edit'></i></a> &nbsp";
-                    html += "<a href='javascript:;' class='btn btn-danger btn-sm delete_record' data-id='" + id + "'><i class='fas fa-trash'></i></a>";
+                  //  html += "<a href='javascript:;' class='btn btn-danger btn-sm delete_record' data-id='" + id + "'><i class='fas fa-trash'></i></a>";
                     return html;
                 }
             }
