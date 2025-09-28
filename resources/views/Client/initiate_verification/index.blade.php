@@ -15,13 +15,24 @@
             <div class="card">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                       <div class="col-xl-7 col-lg-7 col-md-7 col-sm-12 col-12">
                             <h4 class="card-title">
                                 Candidate Validation Pending
                             </h4>
                             <p class="card-subtitle mb-3">
                                 <!--Registered Clients listing-->
                             </p>
+                        </div>
+                        <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12 mb-3">
+
+                            <div class="form-group">
+                                <input type="search" class="form-control" id="search" name="search">
+                            </div>
+
+                        </div>
+                        <div class="col-xl-1 col-lg-1 col-md-1 col-sm-6 col-6 mb-3">
+                            <a href="javascript:;"  id="search_button" class="btn btn-primary w-100 btn-sm"    style="margin-top: 5px;">Search</a>
+
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/client/initiate_verification/single_case_collect_document')}}">Single Case Collect Document Through Candidate</a>
@@ -48,11 +59,11 @@
                                     <th>SR.No</th>
                                     <th>Case.Ref.ID</th>
                                     <th>Location</th>
+                                    <th>User Name</th>
                                     <th>Candidate Details</th>
                                     <th>Mobile</th>
-                                    <th>Email</th>
                                     <th>Created Date</th>
-                                    <th>Status</th>
+                                    <th>Is Verified</th>
                                     <th>Action</th>
                                 </tr>
 
@@ -138,7 +149,7 @@ $(function () {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     }
                 });
-                var action_url = "{{ url('/admin/clients/delete_record') }}";
+                var action_url = "{{ url('/client/initiate_verification/delete_record') }}";
                 $.ajax({
                     type: 'POST',
                     url: action_url,
@@ -176,7 +187,7 @@ $(function () {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-        var action_url = "{{ url('/admin/clients/list') }}";
+        var action_url = "{{ url('/client/initiate_verification/list') }}";
         $.ajax({
             type: 'POST',
             url: action_url,

@@ -1,6 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
+<style>
+    .redirect_url{
+        cursor: pointer;
+    }
+</style>
 <div class="body-wrapper">
     <div class="container-fluid">
         <!--  Owl carousel -->
@@ -65,7 +70,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-sm-6 col-xl-3">
+            <div class="col-sm-6 col-xl-3 redirect_url" data-url="{{url('/client/initiate_verification')}}">
                 <div class="card bg-warning-subtle shadow-none">
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center">
@@ -293,6 +298,11 @@ function loadCompletedCases() {
     });
 }
 
+
+$('.redirect_url').on('click',function(){
+   redirect_url = $(this).attr('data-url');
+   window.location.href=redirect_url;
+});
 
 
 </script>

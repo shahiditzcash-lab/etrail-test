@@ -231,6 +231,15 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="mb-3">
+                                                            <label class="form-label">Company Certificate</label>
+                                                            <input  class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
+                                                            <small class="form-control-feedback text-danger" id="error-company_certificate" >
+
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="mb-3">
                                                             <label class="form-label">TAT(In Working Days)</label>
                                                             <input value="{{$Tat}}" type="text" id="tat" name="tat" class="form-control number_allowed_only" placeholder="Ex:XXXX" >
                                                             <small class="form-control-feedback text-danger" id="error-tat" >
@@ -252,6 +261,73 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                                             </small>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-4" id="packages_div">
+                                                        <div class="mb-3">
+                                                            <label for="message-text" class="mb-2">Packages:</label>
+                                                            <select name="case_packages_id[]" id="case_packages_ids" class="select2-with-border form-control"
+                                                                    data-border-color="info" data-border-variation="accent-2" data-text-color="white" multiple="multiple">
+                                                                @foreach($CasePackage as $row)
+
+                                                                <?php
+                                                                $selected = "";
+                                                                if (in_array($row->id, $ClientPackagesSelected)) {
+                                                                    $selected = "selected='selected'";
+                                                                }
+                                                                ?>
+                                                                <option value="{{$row->id}}" {{$selected}}>{{$row->case_package_name}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-8 check_div">
+
+                                                        <div class="mb-3">
+
+                                                            <div class="row">
+                                                                <div class="col-md-6">
+                                                                    <label for="message-text" class="mb-2">Check :</label>
+                                                                    <select name="case_check_id" id="case_check_id" class="select2-with-border form-control"
+                                                                            data-border-color="info" data-border-variation="accent-2" data-text-color="white">
+                                                                        <option value="">--Select Price--</option>
+                                                                        @foreach($CaseCheckMasters as $row)
+                                                                        <option value="{{$row->id}}">{{$row->case_check_name}}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                </div>
+                                                                <div class="col-md-2">
+                                                                    <label for="message-text" class="mb-2">Price : </label>
+                                                                    <input type="text" class="form-control number_allowed_only" id="case_check_price" name="case_check_price">
+                                                                </div>
+                                                                <div class="col-md-2">
+                                                                    <label for="message-text" class="mb-2">Action</label>
+                                                                    <br/>
+                                                                    <a href="javascript:;" id="add_check" class="btn btn-primary btn-sm" >Add Check</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-3 check_div">
+
+                                                        <div class="mb-3">
+                                                            <label for="message-text" class="mb-2" style="margin-bottom: .5rem;font-weight: 600;color: #2a3547;">Check List:</label>
+                                                            <div class="row mt-2" id="load_checks">
+
+                                                                @foreach($ClientChecksSelected as $row)
+                                                                <div class="col-md-2 mb-3 remove_{{$row->id}} ">
+                                                                    {{$row->case_check_name}}
+                                                                </div>
+                                                                <div class="col-md-1  remove_{{$row->id}}">{{$row->prices}}</div>
+                                                                <div class="col-md-1  remove_{{$row->id}} ">
+                                                                    <a href="javascript:;" class="btn btn-primary btn-sm remove_check" data-id="{{$row->id}}">Remove</a>
+                                                                    <input type="hidden" name="case_check_ids[]" value="{{$row->id}}">
+                                                                    <input type="hidden" name="prices[]" value="{{$row->prices}}">
+                                                                </div>
+                                                                @endforeach
+                                                            </div>
+                                                        </div>
+                                                        <hr/>
+                                                    </div>
+
 
                                                     <div class="col-md-4">
                                                         <div class="mb-3">
@@ -267,15 +343,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                                             </small>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-4">
-                                                        <div class="mb-3">
-                                                            <label class="form-label">Company Certificate</label>
-                                                            <input  class="form-control" type="file" name="company_certificate" id="company_certificate" accept="image/png, image/gif, image/jpeg" >
-                                                            <small class="form-control-feedback text-danger" id="error-company_certificate" >
 
-                                                            </small>
-                                                        </div>
-                                                    </div>
                                                     <div class="col-md-4">
                                                         <div class="mb-3">
                                                             <label class="form-label">Company Logo</label>
@@ -942,7 +1010,6 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
                                     <option value="{{$row->id}}">{{$row->case_package_name}}</option>
                                     @endforeach
                                 </select>
-
                             </div>
                         </div>
 
@@ -1137,10 +1204,10 @@ $('#save_form').on('submit', (function (e) {
                 $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                 toastr.success("Record saved Successfully", "");
                 setTimeout(function () {
-                    if(id){
+                    if (id) {
                         window.location.href = "{{url('/admin/clients')}}";
-                    }else{
-                        window.location.href = "{{url('/admin/clients')}}/edit?i="+data.user_id;
+                    } else {
+                        window.location.href = "{{url('/admin/clients')}}/edit?i=" + data.user_id;
                     }
                 }, 1000);
             } else {
@@ -1178,9 +1245,9 @@ $('body').on('click', '.edit_location', function () {
     $('#location_id').val(id);
     $('#location_name').val(name);
     // $('#location_status').val(status);
-    if(id){
+    if (id) {
         $('#LocationModalLabel').html("Edit " + name);
-    }else{
+    } else {
         $('#LocationModalLabel').html("Add");
     }
     $("#location_status").val(status).trigger("change");
@@ -1517,7 +1584,7 @@ $('body').on('click', '.delete_location_entry', function () {
                     $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                     toastr.success("Record saved Successfully", "");
                     $('#SubClientModal').modal('hide');
-                            $('#save_sub_client_form')[0].reset();
+                    $('#save_sub_client_form')[0].reset();
 
                 } else {
                     toastr.error(data.message, "");
@@ -1572,47 +1639,113 @@ $('body').on('click', '.delete_location_entry', function () {
 
 
 
-$('body').on('click', '.delete_sub_client', function () {
-    client_id = "{{$id}}";
-    id = $(this).attr('data-id');
+    $('body').on('click', '.delete_sub_client', function () {
+        client_id = "{{$id}}";
+        id = $(this).attr('data-id');
 
-    Swal.fire({
-        title: "Are you sure?",
-        text: "You won't be able to revert this!",
-        type: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes, delete it!",
-    }).then((result) => {
-        if (result.value) {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.value) {
 
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-            var action_url = "{{ url('/admin/clients/delete_sub_client') }}";
-            $.ajax({
-                type: 'POST',
-                url: action_url,
-                data: {
-                    client_id: client_id,
-                    id: id
-                },
-                dataType: "json",
-                success: (data) => {
-load_sub_client();
-                    toastr.success(data.message);
-                },
-                error: function (data) {
-                    toastr.error("Something went wrong to fetching location data!", "");
-                }
-            });
-        }
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                var action_url = "{{ url('/admin/clients/delete_sub_client') }}";
+                $.ajax({
+                    type: 'POST',
+                    url: action_url,
+                    data: {
+                        client_id: client_id,
+                        id: id
+                    },
+                    dataType: "json",
+                    success: (data) => {
+                        load_sub_client();
+                        toastr.success(data.message);
+                    },
+                    error: function (data) {
+                        toastr.error("Something went wrong to fetching location data!", "");
+                    }
+                });
+            }
+        });
+
     });
 
-});
+    $('body').on('change', '#pricing_type', function () {
+        pricingType();
+    });
+    $('body').on('click', '.remove_check', function () {
+        id = $(this).attr('data-id');
+        $('.remove_' + id).remove();
+    });
+    $('body').on('click', '#add_check', function () {
+        case_check_id = $('#case_check_id').val();
+        case_check_id_text = $('#case_check_id option:selected').text();
+        case_check_price = $('#case_check_price').val();
+
+        if (!case_check_id) {
+            toastr.error("Please select Check Type!", "", {
+                timeOut: 1000, // 1 second
+                extendedTimeOut: 0, // prevent hover delay
+                closeButton: true, // optional: show close button
+                progressBar: true     // optional: show progress bar
+            });
+            return false;
+        }
+        if (!case_check_price) {
+            toastr.error("Please enter price!", "", {
+                timeOut: 1000, // 1 second
+                extendedTimeOut: 0, // prevent hover delay
+                closeButton: true, // optional: show close button
+                progressBar: true     // optional: show progress bar
+            });
+            return false;
+        }
+
+        input_html = ' <input type="hidden" name="case_check_ids[]" value="' + case_check_id + '" /> ';
+        input_html += ' <input type="hidden" name="prices[]" value="' + case_check_price + '" /> ';
+
+        var html = '<div class="col-md-2 mb-3 remove_' + case_check_id + ' ">';
+        html += case_check_id_text;
+        html += '</div>';
+        html += '<div class="col-md-1  remove_' + case_check_id + '">';
+        html += case_check_price;
+        html += '</div>';
+        html += '<div class="col-md-1  remove_' + case_check_id + ' ">';
+        html += '<a href="javascript:;" class="btn btn-primary btn-sm remove_check" data-id="' + case_check_id + '">Remove</a>';
+        html += input_html;
+        html += '</div>';
+
+        $('#load_checks').prepend(html);
+
+
+        case_check_id = $('#case_check_id').val();
+        case_check_id_text = $('#case_check_id option:selected').text();
+        case_check_price = $('#case_check_price').val('');
+
+    });
+    pricingType();
+    function pricingType() {
+        pricing_type = $('#pricing_type').val();
+        console.log(pricing_type);
+        if (pricing_type == 2) {
+            $('#packages_div').hide();
+            $('.check_div').show();
+        } else {
+            $('#packages_div').show();
+            $('.check_div').hide();
+        }
+    }
 
 
 </script>

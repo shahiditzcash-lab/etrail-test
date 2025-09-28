@@ -99,6 +99,36 @@ function getCurrentUser() {
     return $user;
 }
 
+function getCurrentUserProfile() {
+
+    $user_id = Auth::user()->id;
+
+   $user= App\Models\User::join('users_profile','users_profile.user_id','=','users.id')->where('users.id',$user_id)
+            ->select(
+
+                    'users.username',
+                    'users.name',
+                    'users.email',
+                    'users.mobile',
+                    'users.address',
+                    'users.profile_image',
+                    'users.country_id',
+                    'users.state_id',
+                    'users.city_id',
+                    'users.pincode',
+                    'users.user_type',
+                    'users.gender',
+                    'users.role',
+                    'users.created_by',
+                    'users_profile.*',
+                    'users.mobile AS user_profile_mobile',
+                     'users.id'
+                    )
+            ->first();
+
+    return $user;
+}
+
 function LegalIdentity() {
     $results = array(
         1 => 'Ltd',

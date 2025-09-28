@@ -53,14 +53,11 @@ class CasePackageController extends Controller {
         $results = CasePackage::where('id', $id)->orderBy('id', 'desc')->first();
         $data['results'] = $results;
 
-//        $CaseCheckMasters = CaseCheckMasters::where('status', 1)
-//                ->select('id', 'category_name', 'case_check_name', 'status', 'check_code', 'check_icon', 'category_id')
-//                ->orderBy('category_id', 'asc')
-//                ->get();
+        $case_package_id = !empty($results->id) ? $results->id : 0;
 
-        $CaseCheckMasters = CaseCheckMasters::leftJoin('case_package_access', function ($join) {
+        $CaseCheckMasters = CaseCheckMasters::leftJoin('case_package_access', function ($join) use ($case_package_id) {
                     $join->on('case_package_access.case_check_masters_id', '=', 'case_check_masters.id')
-                    ->where('case_package_access.case_package_id', 139);
+                    ->where('case_package_access.case_package_id', $case_package_id);
                 })
                 ->select(
                         'case_check_masters.*',
@@ -151,10 +148,6 @@ class CasePackageController extends Controller {
         $status = $request->status;
         $edit_id = $request->edit_id;
 
-
-
-
-
         $checkExits = CasePackage::where('case_package_name', $case_package_name)
                 ->where(function ($query) use ($edit_id) {
                     if (!empty($edit_id)) {
@@ -178,7 +171,7 @@ class CasePackageController extends Controller {
 
         $dataObject->save();
 
-         $case_check_ids = $request->case_check_ids;
+        $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
 
         $CasePackageAccess = CasePackageAccess::where('case_package_id', $edit_id)->delete();
@@ -197,7 +190,7 @@ class CasePackageController extends Controller {
                 $CasePackageAccess->is_checked = 1;
                 $CasePackageAccess->save();
             }
-        }
+        }  
 
         return array('status' => true, 'message' => "Record Saved successfully");
     }

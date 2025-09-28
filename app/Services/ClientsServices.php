@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\UserProfile;
 use App\Models\ClientLocation;
 use App\Models\ClientLocationEntry;
+use App\Models\ClientChecksPackages;
 use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
@@ -117,8 +118,6 @@ class ClientsServices {
             $dataObject->created_by = getCurrentUser()['id'];
         }
 
-
-
         $dataObject->username = $request->username;
         $dataObject->name = ucfirst($request->company_name);
         $dataObject->email = strtolower($request->email);
@@ -156,6 +155,35 @@ class ClientsServices {
 
         $user_id = $dataObject->id;
 
+
+         if ($request->pricing_type == 1 || $request->pricing_type == 3) {
+             ClientChecksPackages::where('user_id', $user_id)->where('type',1)->delete();
+            if (!empty($request->case_packages_id)) {
+                $case_packages_id = $request->case_packages_id;
+                foreach ($case_packages_id as $key => $value) {
+                    $ClientChecksPackages = new ClientChecksPackages();
+                    $ClientChecksPackages->user_id = $user_id;
+                    $ClientChecksPackages->case_package_id = $value;
+                    $ClientChecksPackages->type = 1;
+                    $ClientChecksPackages->save();
+                }
+            }
+        }
+         if ($request->pricing_type == 2) {
+             $prices = $request->prices;
+             ClientChecksPackages::where('user_id', $user_id)->where('type',2)->delete();
+            if (!empty($request->case_check_ids)) {
+                $case_check_ids = $request->case_check_ids;
+                foreach ($case_check_ids as $key => $value) {
+                    $ClientChecksPackages = new ClientChecksPackages();
+                    $ClientChecksPackages->user_id = $user_id;
+                    $ClientChecksPackages->case_check_masters_id = $value;
+                    $ClientChecksPackages->prices = $prices[$key];
+                    $ClientChecksPackages->type = 2;
+                    $ClientChecksPackages->save();
+                }
+            }
+        } 
         $UserProfile = UserProfile::where('user_id', $user_id)->first();
 
         if (empty($UserProfile)) {
@@ -252,7 +280,7 @@ class ClientsServices {
         // $UserProfile->subclient_details = $request->subclient_details;
         $UserProfile->save();
 
-        return array('status' => true, 'message' => "Record Saved successfully",'user_id'=> encrypt_data($user_id));
+        return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }
 
     public function save_location($request) {
@@ -416,19 +444,16 @@ class ClientsServices {
                 ->first();
 
         $data['locations'] = $locations = SubClientLocations::where('sub_client_id', $results->id)
-                ->where('client_id', $results->created_by)
-                ->orderBy('id', 'desc')
-                ->select('*')
-                ->get()->pluck('client_location_id');
+                        ->where('client_id', $results->created_by)
+                        ->orderBy('id', 'desc')
+                        ->select('*')
+                        ->get()->pluck('client_location_id');
 
         $data['packages'] = $packages = SubClientPackages::where('sub_client_id', $results->id)
-                ->where('client_id', $results->created_by)
-                ->orderBy('id', 'desc')
-                ->select('*')
-                ->get()->pluck('package_id');
-
-
-
+                        ->where('client_id', $results->created_by)
+                        ->orderBy('id', 'desc')
+                        ->select('*')
+                        ->get()->pluck('package_id');
 
         return $data;
     }

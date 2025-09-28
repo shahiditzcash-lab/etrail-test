@@ -15,6 +15,8 @@ use App\Models\UserTypeMaster;
 use App\Models\CasePackage;
 use App\Models\SubClientLocations;
 use App\Models\SubClientPackages;
+use App\Models\CaseCheckMasters;
+use App\Models\ClientChecksPackages;
 //*************Traits****************************
 use \App\Traits\Validation;
 //*************Services****************************
@@ -66,15 +68,36 @@ class ClientsController extends Controller {
         }
 
         $data['CasePackage'] = CasePackage::where('status', 1)->orderBy('case_package_name', 'asc')->get();
+        $data['CaseCheckMasters'] = CaseCheckMasters::orderBy('case_check_name', 'asc')->get();
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
 
+        $ClientPackagesSelected = ClientChecksPackages::where('user_id', $data['results']->id)->where('type', 1)->get()->toArray();
+        $ClientPackagesSelected = !empty($ClientPackagesSelected) ? array_column($ClientPackagesSelected, 'case_package_id') : [];
+        $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+        $ClientChecksSelected = ClientChecksPackages::join('case_check_masters','case_check_masters.id','=','client_checks_packages.case_check_masters_id')
+                ->where('client_checks_packages.user_id', $data['results']->id)->where('client_checks_packages.type', 2)
+/*                ->select(
+                        'case_check_masters.*',
+                        \DB::raw("TRIM(case_check_masters.case_check_name) AS case_check_name"),
+                        'client_checks_packages.*')*/
+                ->select(
+                        'case_check_masters.id as id',
+                        \DB::raw("TRIM(case_check_masters.case_check_name) AS case_check_name"),
+                        'client_checks_packages.prices',
+                        'client_checks_packages.user_id'
+                        )
+                ->get();
+
+        $data['ClientChecksSelected'] = $ClientChecksSelected;
+ 
         return view('Clients.edit', $data);
     }
 
     public function add(Request $request) {
         $data['results'] = [];
 
-          $data['CasePackage'] = CasePackage::where('status', 1)->orderBy('case_package_name', 'asc')->get();
+        $data['CasePackage'] = CasePackage::where('status', 1)->orderBy('case_package_name', 'asc')->get();
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
 
         return view('Clients.edit', $data);
@@ -105,7 +128,6 @@ class ClientsController extends Controller {
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }
-
 
     public function save_location(Request $request) {
 
@@ -173,7 +195,6 @@ class ClientsController extends Controller {
 
         $data = $this->ClientsServices->save_sub_client($request);
 
-
         echo json_encode($data);
     }
 
@@ -198,7 +219,6 @@ class ClientsController extends Controller {
         );
     }
 
-
     public function delete_sub_client(Request $request) {
 
         $id = decrypt_data($request->id);
@@ -207,10 +227,8 @@ class ClientsController extends Controller {
         SubClientPackages::where('sub_client_id', $id)->delete();
         User::where('id', $id)->delete();
 
-
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }
-
 
     public function load_sub_client(Request $request) {
         $data = $this->ClientsServices->load_sub_client($request);
@@ -220,6 +238,7 @@ class ClientsController extends Controller {
             'html' => view('Clients.load_sub_client', $data)->render()
         );
     }
+
     public function sub_client_details(Request $request) {
         $data = $this->ClientsServices->sub_client_details($request);
         return $data;

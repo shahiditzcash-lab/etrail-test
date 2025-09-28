@@ -5,24 +5,31 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+//*************Models****************************
+use App\Models\CasePackage;
+use App\Models\ClientLocation;
+use App\Models\SubClientLocations;
+use App\Models\SubClientPackages;
+use App\Models\CaseCheckMasters;
+use App\Models\ClientChecksPackages;
 //*************Services****************************
-use App\Services\DashboardServices;
+use App\Services\InitiateVerificationServices;
 
 //*************Traits****************************
 
 
 class InitiatedVerificationController extends Controller {
 
-    protected $DashboardServices;
+    protected $InitiateVerificationServices;
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct(DashboardServices $DashboardServices) {
+    public function __construct(InitiateVerificationServices $InitiateVerificationServices) {
         $this->middleware('client');
-        $this->DashboardServices = $DashboardServices;
+        $this->InitiateVerificationServices = $InitiateVerificationServices;
     }
 
     /**
@@ -34,43 +41,39 @@ class InitiatedVerificationController extends Controller {
 
         return view('Client.initiate_verification.index');
     }
+ public function list(Request $request) {
+        $data = $this->InitiateVerificationServices->user_list($request);
+        return array(
+            'current_page' => (int) $request->page_number,
+            'total_records' => (int) $data['total_records'],
+            'html' => view('Client.initiate_verification.list', $data)->render()
+        );
+    }
     public function single_case_collect_document(Request $request) {
-exit;
-        return view('Client.index');
+
+        $data['users'] = $users = getCurrentUserProfile();
+
+        $ClientPackagesSelected = ClientChecksPackages::join('case_package', 'case_package.id', '=', 'client_checks_packages.case_package_id')
+                        ->where('user_id', $users->id)->where('type', 1)->select('case_package.*', 'client_checks_packages.case_package_id')->get();
+
+        $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+        foreach ($ClientPackagesSelected as $row) {
+            $id = $row->id;
+            $row->access = \App\Models\CasePackageAccess::join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                            ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
+                            ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
+        }
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        return view('Client.initiate_verification.edit', $data);
     }
 
-    public function loadNewCases(Request $request) {
+    public function save_single_case_collect_document(Request $request) {
 
-        $results = $this->DashboardServices->NewCases($request);
+        $results = $this->InitiateVerificationServices->save_user($request);
 
         return response()->json($results);
-    }
-
-    public function loadWIPCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadInTatCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadOutTatCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadCompletedCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
     }
 }
