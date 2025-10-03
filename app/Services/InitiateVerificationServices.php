@@ -210,5 +210,7 @@ class InitiateVerificationServices {
         $url = $data['url'];
         // The email sending is done using the to method on the Mail facade
         Mail::to($to)->send(new CandidateRegistered(array('name' => $name, 'email' => $email, 'password' => $password, 'url' => $url)));
+
+        return true;
     }
 }

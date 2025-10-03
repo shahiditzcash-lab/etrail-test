@@ -32,8 +32,13 @@ class GeneralController extends Controller {
                 $user->is_verify_email = 1;
                 $user->email_verified_at = date('Y-m-d H:i:s');
                 $user->save();
+                $data['message'] = "Your account has been verified successfully";
+                $data['message1'] = "";
+                return view('Error.AlreadyVerified',$data);
             }else{
-                return view('Error.AlreadyVerified');
+                $data['message'] = "This account has already been verified.";
+                $data['message1'] = "No further action is required.";
+                return view('Error.AlreadyVerified',$data);
             }
         }else{
 

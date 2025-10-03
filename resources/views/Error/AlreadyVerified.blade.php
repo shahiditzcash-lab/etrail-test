@@ -60,7 +60,7 @@
                     <img alt="logo" src="{{url('/')}}/assets/single_page/logo2.svg" class="light-element theme-logo">
                 </a>
             </div>
-            <h4 class="error-title">This account has already been verified.<br/>No further action is required.</h4>
+            <h4 class="error-title">{{$message}}<br/>{{$message1}}.</h4>
             <p class="error-text">Thank you for visiting us.</p>
 <!--            <p class="text">We are currently working on making some improvements <br/> to give you better user experience.</p>-->
             <!--<p class="text">Please visit us again shortly.</p>-->
