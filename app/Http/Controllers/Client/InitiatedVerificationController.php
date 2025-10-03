@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+
 //*************Models****************************
 use App\Models\CasePackage;
 use App\Models\ClientLocation;
@@ -38,7 +39,6 @@ class InitiatedVerificationController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index(Request $request) {
-
         return view('Client.initiate_verification.index');
     }
 
@@ -81,7 +81,6 @@ class InitiatedVerificationController extends Controller {
 
         return response()->json($results);
     }
-
 
     public function single_case_collect_with_document_upload(Request $request) {
 

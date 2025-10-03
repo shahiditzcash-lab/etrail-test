@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 use Auth;
 use DB;
+use Mail;
+//*************Mail****************************
+use App\Mail\CandidateRegistered;
 // ------------ Model ------------------
 use App\Models\User;
 use App\Models\UserProfile;
@@ -75,7 +78,6 @@ class InitiateVerificationServices {
                         ;
                     }
                 })
-
                 ->where('users.created_by', getCurrentUser()['id'])
                 ->where('users.role', 6)
                 ->offset($offset)  // starting point (e.g. 0 for first page)
@@ -110,7 +112,7 @@ class InitiateVerificationServices {
             $dataObject = new User();
             $dataObject->role = 6;
             $dataObject->created_by = getCurrentUser()['id'];
-            $dataObject->password = $password;
+            $dataObject->password = Hash::make($request->password);
             $dataObject->email_verified_at = null;
         }
         $dataObject->name = ucfirst($request->candidate_name);
@@ -130,6 +132,15 @@ class InitiateVerificationServices {
         $dataObject = User::find($user_id);
         $dataObject->username = $username;
         $dataObject->save();
+        if (empty($edit_id)) {
+            $mailRequest = array(
+                'name' => ucfirst($request->candidate_name),
+                'email' => strtolower($email),
+                'password' => $password,
+                'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+            );
+            $this->sendCandidateMail($mailRequest);
+        }
 
         $UserProfile = UserProfile::where('user_id', $user_id)->first();
 
@@ -147,8 +158,6 @@ class InitiateVerificationServices {
         $UserProfile->designation = $dataObject->designation;
         $UserProfile->remark = $request->remark;
         $UserProfile->status = 1;
-
-
 
         if ($request->single_case_with_upload_document == 1) {
             if (!empty($_FILES['document_upload']['name'])) {
@@ -184,14 +193,22 @@ class InitiateVerificationServices {
                     move_uploaded_file($temp, $pathto);
                 }
                 $UserProfile->document_upload = "uploads/initiate_verification_document_upload/" . $filename;
-
             }
             $UserProfile->initiate_verification_type = 2; // 2 : Single Initiate Document Verification
-        }else{
+        } else {
             $UserProfile->initiate_verification_type = 1; // 1 : Single Initiate Verification
         }
         $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
+    }
+
+    function sendCandidateMail($data) {
+        $email = $to = $data['email'];
+        $name = $data['name'];
+        $password = $data['password'];
+        $url = $data['url'];
+        // The email sending is done using the to method on the Mail facade
+        Mail::to($to)->send(new CandidateRegistered(array('name' => $name, 'email' => $email, 'password' => $password, 'url' => $url)));
     }
 }

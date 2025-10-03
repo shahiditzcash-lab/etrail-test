@@ -62,9 +62,10 @@
                                     <th>User Name</th>
                                     <th>Candidate Details</th>
                                     <th>Mobile</th>
-                                    <th>Created Date</th>
+
                                     <th>Is Verified</th>
                                     <th>Initiate Type</th>
+                                     <th>Created Date</th>
                                     <th>Action</th>
                                 </tr>
 

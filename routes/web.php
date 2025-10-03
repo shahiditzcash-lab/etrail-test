@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController as LoginController;
+use App\Http\Controllers\GeneralController as GeneralController;
 use App\Http\Controllers\MasterController as MasterController;
 use App\Http\Controllers\Masters\CasePackageController as CasePackageController;
 use App\Http\Controllers\HomeController as HomeController;
@@ -36,6 +37,8 @@ use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVeri
  */
 Route::get('/', [LoginController::class, 'index'])->name('index');
 Route::get('/login', [LoginController::class, 'index'])->name('index');
+
+Route::get('/account/verify/{id}', [GeneralController::class, 'account_verify'])->name('account_verify');
 
 Route::post('/loginPost', [LoginController::class, 'loginPost'])->name('loginPost');
 

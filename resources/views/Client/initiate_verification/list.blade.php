@@ -27,7 +27,6 @@ $filePath = public_path('uploads/' . $row->profile_image);
     </th>
 
     <th>{{$row->mobile}}</th>
-    <th>{{IndiaDateStandardFormat($row->created_at)}}</th>
     <th>
         @if($row->is_verify_email == 1)
         <span class="badge bg-success-subtle text-success">Yes</span>
@@ -44,6 +43,8 @@ $filePath = public_path('uploads/' . $row->profile_image);
         <span class="badge bg-info-subtle text-info">Single Case Document</span>
         @endif
     </th>
+    <th>{{IndiaDateStandardFormat($row->created_at)}}</th>
+
     <th>
         <div class="dropdown dropstart" hidden>
             <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
@@ -65,5 +66,6 @@ $filePath = public_path('uploads/' . $row->profile_image);
     </th>
 </tr>
 <?php $i++;
-; ?>
+;
+?>
 @endforeach
