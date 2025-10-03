@@ -5,6 +5,11 @@
 <link rel="stylesheet" href="{{url('/')}}/assets/libs/select2/dist/css/select2.min.css">
 
 <link rel="stylesheet" href="{{url('/')}}/assets/libs/sweetalert2/dist/sweetalert2.min.css">
+
+<!--<link rel="stylesheet" href="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.css">-->
+
+
+
 <style>
     .select2-container--default .select2-selection--single .select2-selection__arrow b {
         border-color: #888 transparent transparent transparent;
@@ -65,6 +70,8 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
 
                         <input type='hidden' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
 
+                        <input type='hidden' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
+
                         <!-- Step 1 -->
                         <h6>Pricing Info</h6>
                         <section>
@@ -118,6 +125,8 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                         </div>
                                     </div>
                                 </div>
+
+
                                 @endforeach
 
                             </div>
@@ -172,6 +181,16 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                         </select>
                                     </div>
                                 </div>
+                                @if($single_case_with_upload_document == 1)
+                                <div class="col-md-4 ">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="name">Document Upload :
+                                        </label>
+                                        <input type="file" id="document_upload" name="document_upload" class="form-control"  >
+
+                                    </div>
+                                </div>
+                                @endif
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label" for="name">Date Of Joining :
@@ -217,9 +236,9 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         <h6>Confirmation</h6>
                         <section>
                             <div class="row">
-                                <div class="col-md-12  mb-2">
-                                    <h5>Education</h5>
-                                </div>
+                                <!--                                <div class="col-md-12  mb-2">
+                                                                    <h5>Confirmation</h5>
+                                                                </div>-->
                                 <div class="row">
                                     <div class="col-md-6 ">
                                         <div class="card">
@@ -230,33 +249,10 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                 </div>
                                                 <h4 class="fw-bolder mb-1">Candidate</h4>
                                                 <ul class="list-unstyled mt-2 candidate_preview" >
-                                                    <!--                                                    <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Name : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Mobile : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Email : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Department : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Designation : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Remark : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Employee Id : <span class="text-dark">Driving License</span>
-                                                                                                        </li>
-                                                                                                        <li class="d-flex align-items-center gap-2 py-2">
-                                                                                                            Locaion : <span class="text-dark">Driving License</span>
-                                                                                                        </li>-->
+
                                                 </ul>
 
-                                                <a class="btn btn-primary fw-bolder py-6 w-100 text-capitalize mt-3 choose_plan" data-id="15">Choose Oasis Package</a>
+                                                <!--<a class="btn btn-primary fw-bolder py-6 w-100 text-capitalize mt-3 choose_plan" data-id="15">Choose Oasis Package</a>-->
                                             </div>
                                         </div>
                                     </div>
@@ -318,7 +314,7 @@ document.querySelectorAll("pre.code-view > code").forEach((codeBlock) => {
 
 <script src="{{url('/')}}/assets/libs/jquery-steps/build/jquery.steps.min.js"></script>
 <script src="{{url('/')}}/assets/libs/jquery-validation/dist/jquery.validate.min.js"></script>
-<!--<script src="{{url('/')}}/assets/js/forms/form-wizard.js"></script>-->
+<!--<script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>-->
 
 
 <script>
@@ -550,7 +546,20 @@ $('body').on('click', '.pricing_type', function () {
                     return false;
                 }
             }
-            console.log(currentIndex)
+
+            if (newIndex == 2) {
+
+                $('.choose_plan').hide();
+
+            } else {
+                setTimeout(function () {
+                    $('.choose_plan').show();
+                }, 1000);
+
+            }
+
+
+            console.log("Next : " + currentIndex + " " + newIndex)
             if (currentIndex == 1) {
                 candidate_title = $('#candidate_title').val();
                 candidate_name = $('#candidate_name').val();
@@ -577,6 +586,8 @@ $('body').on('click', '.pricing_type', function () {
 
 
             }
+
+
             return (
                     currentIndex > newIndex ||
                     (!(3 === newIndex && Number($("#age-2").val()) < 18) &&

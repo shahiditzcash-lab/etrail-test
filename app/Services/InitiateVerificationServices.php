@@ -38,9 +38,8 @@ class InitiateVerificationServices {
 
         $data['results'] = $results = User::join('users_profile', function ($join) {
                     $join->on('users.id', '=', 'users_profile.user_id');
-                })->leftJoin('client_locations','client_locations.id','=','users_profile.locations')
-
-                        ->orderBy('users.id', 'desc')
+                })->leftJoin('client_locations', 'client_locations.id', '=', 'users_profile.locations')
+                ->orderBy('users.id', 'desc')
                 ->select(
                         DB::raw('ROW_NUMBER() OVER (ORDER BY users.id) AS sr_no'),
                         'users.id',
@@ -72,7 +71,7 @@ class InitiateVerificationServices {
                         ->orWhere('users_profile.employee_id', 'like', '%' . $search . '%')
                         ->orWhere('users_profile.department', 'like', '%' . $search . '%')
                         ->orWhere('users_profile.designation', 'like', '%' . $search . '%')
-                                ;
+                        ;
                     }
                 })
                 ->where('users.role', 6)
@@ -87,11 +86,9 @@ class InitiateVerificationServices {
 
     public function save_user(Request $request) {
 
-
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
         $password = rand(1111111, 99999999);
-
 
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {
@@ -122,22 +119,6 @@ class InitiateVerificationServices {
         $dataObject->status = 1;
         $dataObject->user_type = '';
 
-
-//        if ($request->hasFile('company_logo')) {
-//
-//            if (!empty($dataObject->profile_image)) {
-//                try {
-//                    unlink(public_path("uploads/" . $dataObject->profile_image));
-//                } catch (\Exception $e) {
-//
-//                }
-//            }
-//            $file = $request->file('company_logo');
-//            $filename = time() . rand(111, 999) . '.' . $file->getClientOriginalExtension();
-//            $file->move(public_path('uploads/user_profile'), $filename);
-//            $dataObject->profile_image = 'user_profile/' . $filename;
-//        }
-
         $dataObject->save();
 
         $user_id = $dataObject->id;
@@ -146,7 +127,6 @@ class InitiateVerificationServices {
         $dataObject = User::find($user_id);
         $dataObject->username = $username;
         $dataObject->save();
-
 
         $UserProfile = UserProfile::where('user_id', $user_id)->first();
 
@@ -163,9 +143,46 @@ class InitiateVerificationServices {
         $UserProfile->department = $request->department;
         $UserProfile->designation = $dataObject->designation;
         $UserProfile->remark = $request->remark;
-
         $UserProfile->status = 1;
-         $UserProfile->save();
+
+        if ($request->single_case_with_upload_document == 1) {
+            if (!empty($_FILES['document_upload']['name'])) {
+                // Delete old file if exists
+                if (!empty($check_exists->document_upload)) {
+                    try {
+                        $oldFile = public_path() . "/" . $check_exists->document_upload;
+                        if (file_exists($oldFile)) {
+                            unlink($oldFile);
+                        }
+                    } catch (Exception $e) {
+                        error_log("File delete error: " . $e->getMessage());
+                    }
+                }
+
+                // Upload logic
+                $path = $_FILES['document_upload']['name'];
+                $temp = $_FILES['document_upload']['tmp_name'];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $maxFileSize = 6 * 1024 * 1024; // 3MB
+
+                if ($_FILES['document_upload']['size'] > $maxFileSize) {
+                    echo json_encode(['status' => false, 'message' => "Error: File size should not be more than 3 MB."]);
+                    exit;
+                }
+
+                $filename = "single_case_" . $user_id . "." . $ext;
+                $pathto = public_path() . "/uploads/initiate_verification_document_upload/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $UserProfile->document_upload = "uploads/initiate_verification_document_upload/" . $filename;
+            }
+        }
+
+        $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }

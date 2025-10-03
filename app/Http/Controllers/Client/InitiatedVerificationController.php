@@ -41,7 +41,8 @@ class InitiatedVerificationController extends Controller {
 
         return view('Client.initiate_verification.index');
     }
- public function list(Request $request) {
+
+    public function list(Request $request) {
         $data = $this->InitiateVerificationServices->user_list($request);
         return array(
             'current_page' => (int) $request->page_number,
@@ -49,6 +50,7 @@ class InitiatedVerificationController extends Controller {
             'html' => view('Client.initiate_verification.list', $data)->render()
         );
     }
+
     public function single_case_collect_document(Request $request) {
 
         $data['users'] = $users = getCurrentUserProfile();
@@ -67,6 +69,9 @@ class InitiatedVerificationController extends Controller {
 
         $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['single_case_with_upload_document'] = 0;
         return view('Client.initiate_verification.edit', $data);
     }
 
@@ -75,5 +80,30 @@ class InitiatedVerificationController extends Controller {
         $results = $this->InitiateVerificationServices->save_user($request);
 
         return response()->json($results);
+    }
+
+
+    public function single_case_collect_with_document_upload(Request $request) {
+
+        $data['users'] = $users = getCurrentUserProfile();
+
+        $ClientPackagesSelected = ClientChecksPackages::join('case_package', 'case_package.id', '=', 'client_checks_packages.case_package_id')
+                        ->where('user_id', $users->id)->where('type', 1)->select('case_package.*', 'client_checks_packages.case_package_id')->get();
+
+        $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+        foreach ($ClientPackagesSelected as $row) {
+            $id = $row->id;
+            $row->access = \App\Models\CasePackageAccess::join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                            ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
+                            ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
+        }
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['single_case_with_upload_document'] = 1;
+        return view('Client.initiate_verification.edit', $data);
     }
 }

@@ -38,15 +38,15 @@
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/client/initiate_verification/single_case_collect_document')}}">Single Case Collect Document Through Candidate</a>
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
-                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/clients/add')}}">Single Case Do It Your Self</a>
+                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/client/initiate_verification/single_case_collect_with_document_upload')}}">Single Case Do It Your Self</a>
 
                         </div>
-                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
+<!--                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/clients/add')}}">Multiple Case Collect Document Through Candidate</a>
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/clients/add')}}">Multiple Case Do It Your Self</a>
-                        </div>
+                        </div>-->
                     </div>
 
 

@@ -143,7 +143,10 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::get('/', [InitiatedVerificationController::class, 'index'])->name('initiate_varification.index');
         Route::post('/list', [InitiatedVerificationController::class, 'list'])->name('initiate_varification.list');
         Route::get('/single_case_collect_document', [InitiatedVerificationController::class, 'single_case_collect_document'])->name('initiate_varification.single_case_collect_document');
+        Route::get('/single_case_collect_with_document_upload', [InitiatedVerificationController::class, 'single_case_collect_with_document_upload'])->name('initiate_varification.single_case_collect_with_document_upload');
+
         Route::post('save_single_case_collect_document', [InitiatedVerificationController::class, 'save_single_case_collect_document'])->name('initiate_varification.save_single_case_collect_document');
+
 
     });
 });

@@ -103,9 +103,8 @@ function getCurrentUserProfile() {
 
     $user_id = Auth::user()->id;
 
-   $user= App\Models\User::join('users_profile','users_profile.user_id','=','users.id')->where('users.id',$user_id)
+    $user = App\Models\User::join('users_profile', 'users_profile.user_id', '=', 'users.id')->where('users.id', $user_id)
             ->select(
-
                     'users.username',
                     'users.name',
                     'users.email',
@@ -122,8 +121,8 @@ function getCurrentUserProfile() {
                     'users.created_by',
                     'users_profile.*',
                     'users.mobile AS user_profile_mobile',
-                     'users.id'
-                    )
+                    'users.id'
+            )
             ->first();
 
     return $user;
@@ -166,4 +165,37 @@ function ModeVerification() {
         2 => 'Written'
     );
     return $results;
+}
+
+function compressImage($sourcePath, $destinationPath, $extension, $quality = 20) {
+    // Check if the file is an image
+    $check = getimagesize($sourcePath);
+    if ($check === false) {
+        return false; // Not an image
+    }
+
+    // Allowed extensions
+    $allowedExt = ['jpg', 'jpeg', 'png'];
+    if (!in_array(strtolower($extension), $allowedExt)) {
+        return false; // Invalid extension
+    }
+
+    // Create image resource based on extension
+    switch (strtolower($extension)) {
+        case 'png':
+            $image = imagecreatefrompng($sourcePath);
+            break;
+        case 'jpg':
+        case 'jpeg':
+            $image = imagecreatefromjpeg($sourcePath);
+            break;
+    }
+
+    // Save as JPEG with given quality
+    imagejpeg($image, $destinationPath, $quality);
+
+    // Free memory
+    imagedestroy($image);
+
+    return true;
 }
