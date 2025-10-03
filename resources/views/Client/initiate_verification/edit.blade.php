@@ -83,8 +83,8 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                         </label>
                                         <div class="mt-3">
                                             <input type="hidden" name="pricing_type" id="pricing_type" value="{{$users->pricing_type}}">
-
-                                            @if($users->pricing_type == 1 || $users->pricing_type == 2 || $users->pricing_type == 4)
+ 
+                                            @if($users->pricing_type == 1 ||   $users->pricing_type == 4)
                                             <input type="radio" class="btn-check pricing_type" name="pricing_type" id="pricing_type_package" value="1" autocomplete="off">
                                             <label class="btn btn-outline-primary " for="pricing_type_package">Package</label>
                                             @endif

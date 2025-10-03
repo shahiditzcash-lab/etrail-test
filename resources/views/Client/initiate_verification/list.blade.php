@@ -37,6 +37,14 @@ $filePath = public_path('uploads/' . $row->profile_image);
         @endif
     </th>
     <th>
+        @if($row->initiate_verification_type == 1)
+        <span class="badge bg-success-subtle text-success">Single Case</span>
+        @endif
+        @if($row->initiate_verification_type == 2)
+        <span class="badge bg-info-subtle text-info">Single Case Document</span>
+        @endif
+    </th>
+    <th>
         <div class="dropdown dropstart" hidden>
             <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="ti ti-dots-vertical fs-6"></i>

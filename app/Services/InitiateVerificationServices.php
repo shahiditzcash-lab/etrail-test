@@ -61,6 +61,7 @@ class InitiateVerificationServices {
                         'users_profile.department',
                         'users_profile.designation',
                         'users_profile.remark',
+                        'users_profile.initiate_verification_type',
                 )->where(function ($query) use ($search) {
                     if (!empty($search)) {
                         $query->where('users.username', 'like', '%' . $search . '%')
@@ -74,6 +75,8 @@ class InitiateVerificationServices {
                         ;
                     }
                 })
+
+                ->where('users.created_by', getCurrentUser()['id'])
                 ->where('users.role', 6)
                 ->offset($offset)  // starting point (e.g. 0 for first page)
                 ->limit($limit)   // number of records
@@ -145,6 +148,8 @@ class InitiateVerificationServices {
         $UserProfile->remark = $request->remark;
         $UserProfile->status = 1;
 
+
+
         if ($request->single_case_with_upload_document == 1) {
             if (!empty($_FILES['document_upload']['name'])) {
                 // Delete old file if exists
@@ -179,9 +184,12 @@ class InitiateVerificationServices {
                     move_uploaded_file($temp, $pathto);
                 }
                 $UserProfile->document_upload = "uploads/initiate_verification_document_upload/" . $filename;
-            }
-        }
 
+            }
+            $UserProfile->initiate_verification_type = 2; // 2 : Single Initiate Document Verification
+        }else{
+            $UserProfile->initiate_verification_type = 1; // 1 : Single Initiate Verification
+        }
         $UserProfile->save();
 
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
