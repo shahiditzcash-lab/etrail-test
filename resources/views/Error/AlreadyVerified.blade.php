@@ -21,6 +21,14 @@
     <!-- END GLOBAL MANDATORY STYLES -->
 
     <style>
+        .maintanence .error-title {
+    margin-top: 65px;
+    color: #3b3f5c;
+    font-weight: 600;
+    font-size: 28px !important;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
         body.dark .theme-logo.dark-element {
             display: inline-block;
         }
@@ -47,12 +55,12 @@
     <div class="container-fluid maintanence-content">
         <div class="">
             <div class="maintanence-hero-img">
-                <a href="./index.html">
+                <a href="{{url('/')}}">
                     <img alt="logo" src="{{url('/')}}/assets/single_page/logo.svg" class="dark-element theme-logo">
                     <img alt="logo" src="{{url('/')}}/assets/single_page/logo2.svg" class="light-element theme-logo">
                 </a>
             </div>
-            <h1 class="error-title">You are already verified your account</h1>
+            <h4 class="error-title">This account has already been verified.<br/>No further action is required.</h4>
             <p class="error-text">Thank you for visiting us.</p>
 <!--            <p class="text">We are currently working on making some improvements <br/> to give you better user experience.</p>-->
             <!--<p class="text">Please visit us again shortly.</p>-->
