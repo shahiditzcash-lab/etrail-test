@@ -83,7 +83,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                         </label>
                                         <div class="mt-3">
                                             <input type="hidden" name="pricing_type" id="pricing_type" value="{{$users->pricing_type}}">
- 
+
                                             @if($users->pricing_type == 1 ||   $users->pricing_type == 4)
                                             <input type="radio" class="btn-check pricing_type" name="pricing_type" id="pricing_type_package" value="1" autocomplete="off">
                                             <label class="btn btn-outline-primary " for="pricing_type_package">Package</label>
@@ -538,7 +538,6 @@ $('body').on('click', '.pricing_type', function () {
             finish: "Submit",
         },
         onStepChanging: function (event, currentIndex, newIndex) {
-
             if (currentIndex == 0) {
                 pricing_plan_id = $('#pricing_plan_id').val();
                 if (!pricing_plan_id) {
@@ -546,19 +545,13 @@ $('body').on('click', '.pricing_type', function () {
                     return false;
                 }
             }
-
             if (newIndex == 2) {
-
                 $('.choose_plan').hide();
-
             } else {
                 setTimeout(function () {
                     $('.choose_plan').show();
                 }, 1000);
-
             }
-
-
             console.log("Next : " + currentIndex + " " + newIndex)
             if (currentIndex == 1) {
                 candidate_title = $('#candidate_title').val();
@@ -583,11 +576,7 @@ $('body').on('click', '.pricing_type', function () {
                 candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Employee Id : <span class="text-dark">' + employee_id + '</span></li>';
                 candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">locations : <span class="text-dark">' + locations + '</span></li>';
                 $('.candidate_preview').html(candidate_preview);
-
-
             }
-
-
             return (
                     currentIndex > newIndex ||
                     (!(3 === newIndex && Number($("#age-2").val()) < 18) &&
@@ -602,12 +591,16 @@ $('body').on('click', '.pricing_type', function () {
             return (form.validate().settings.ignore = ":disabled"), form.valid();
         },
         onFinished: function (event, currentIndex) {
-
             var formData = new FormData($('#save_form')[0]);
 
-//            $('#submit_button').attr('disabled', true);
-//            $('#submit_button').html(spinner());
-            //Ajax functionality here
+            var $submitBtn = $('a[href="#finish"]'); // target the finish button
+
+            // Disable button + show loader
+            $submitBtn.prop('disabled', true).css({
+                'pointer-events': 'none',
+                'opacity': '0.6'
+            }).html('<i class="fa fa-spinner fa-spin"></i> Submitting...');
+
             $.ajax({
                 url: $('#save_form').attr('action'),
                 type: "post",
@@ -617,9 +610,6 @@ $('body').on('click', '.pricing_type', function () {
                 processData: false,
                 success: function (data) {
                     console.log(data);
-                    //                    $('#submit_button').attr('disabled', false);
-                    //                    $('#submit_button').html("Save");
-
                     if (data.status == true) {
                         $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
                         toastr.success("Record saved Successfully", "");
@@ -630,7 +620,6 @@ $('body').on('click', '.pricing_type', function () {
                         toastr.error(data.message, "");
                         $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
                         return false;
-
                     }
                 },
                 error: function (xhr) {
@@ -640,19 +629,17 @@ $('body').on('click', '.pricing_type', function () {
                         $.each(errors, function (key, value) {
                             console.log(key)
                             toastr.error(value[0], "");
-                            //$('#error-' + key).text(value[0]);
                         });
-
-
                     }
-
-                    //                    $('#submit_button').html("Save");
-                    //                    console.log(data);
-                    //                    $('#submit_button').attr('disabled', false);
-
+                },
+                complete: function () {
+                    // Re-enable button + reset label
+                    $submitBtn.prop('disabled', false).css({
+                        'pointer-events': 'auto',
+                        'opacity': '1'
+                    }).html('Submit');
                 }
             }); // ajax end
-
         },
     }),
             $(".validation-wizard").validate({
