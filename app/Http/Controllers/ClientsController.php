@@ -75,22 +75,22 @@ class ClientsController extends Controller {
         $ClientPackagesSelected = !empty($ClientPackagesSelected) ? array_column($ClientPackagesSelected, 'case_package_id') : [];
         $data['ClientPackagesSelected'] = $ClientPackagesSelected;
 
-        $ClientChecksSelected = ClientChecksPackages::join('case_check_masters','case_check_masters.id','=','client_checks_packages.case_check_masters_id')
+        $ClientChecksSelected = ClientChecksPackages::join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
                 ->where('client_checks_packages.user_id', $data['results']->id)->where('client_checks_packages.type', 2)
-/*                ->select(
-                        'case_check_masters.*',
-                        \DB::raw("TRIM(case_check_masters.case_check_name) AS case_check_name"),
-                        'client_checks_packages.*')*/
+                /*                ->select(
+                  'case_check_masters.*',
+                  \DB::raw("TRIM(case_check_masters.case_check_name) AS case_check_name"),
+                  'client_checks_packages.*') */
                 ->select(
                         'case_check_masters.id as id',
                         \DB::raw("TRIM(case_check_masters.case_check_name) AS case_check_name"),
                         'client_checks_packages.prices',
                         'client_checks_packages.user_id'
-                        )
+                )
                 ->get();
 
         $data['ClientChecksSelected'] = $ClientChecksSelected;
- 
+
         return view('Clients.edit', $data);
     }
 
@@ -98,7 +98,10 @@ class ClientsController extends Controller {
         $data['results'] = [];
 
         $data['CasePackage'] = CasePackage::where('status', 1)->orderBy('case_package_name', 'asc')->get();
+        $data['CaseCheckMasters'] = CaseCheckMasters::orderBy('case_check_name', 'asc')->get();
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
+        $data['ClientChecksSelected'] = [];
+        $data['ClientPackagesSelected'] = [];
 
         return view('Clients.edit', $data);
     }

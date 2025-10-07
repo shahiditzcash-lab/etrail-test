@@ -26,6 +26,12 @@
     .select2-selection__arrow{
         display: none;
     }
+
+    .highlight-card {
+        border: 1px solid #3b82f6; /* blue highlight */
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        transition: all 0.3s ease;
+    }
 </style>
 
 @endsection
@@ -62,7 +68,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
             <!-- start Zero Configuration -->
             <div class="card">
                 <div class="card-body wizard-content">
-                    <h4 class="card-title">Vendor Info</h4>
+                    <h4 class="card-title">Single Case Candidate Form</h4>
                     <!--<p class="card-subtitle mb-3"> You can us the validation like what we did </p>-->
                     <form action="{{url('/client/initiate_verification/save_single_case_collect_document')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
                         @csrf
@@ -96,13 +102,13 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                     </div>
                                 </div>
                             </div>
-                            <div class="row mt-3">
+                            <div class="row mt-3" id="pricing_type_div">
                                 @foreach($ClientPackagesSelected as $row)
                                 <?php
                                 $case_package_name = ucfirst($row->case_package_name);
                                 $id = $row->id;
                                 ?>
-                                <div class="col-sm-6 col-lg-4 choose_plan_{{$id}}">
+                                <div class="col-sm-6 col-lg-4 choose_plan_{{$id}} box_choose_plan" >
                                     <div class="card">
                                         <div class="card-body">
                                           <!--<span class="fw-bolder text-uppercase fs-2 d-block mb-7">Silver</span>-->
@@ -317,6 +323,7 @@ document.querySelectorAll("pre.code-view > code").forEach((codeBlock) => {
 <!--<script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>-->
 
 
+
 <script>
 setTimeout(function () {
     $('.vendors_nav').addClass('active');
@@ -324,6 +331,7 @@ setTimeout(function () {
 
 var selected_state_id = "{{$state_id}}";
 var selected_city_id = "{{$city_id}}";
+var pricing_type = "{{$users->pricing_type}}";
 
 $('body').on('change', '#country_id', function () {
     load_state();
@@ -390,8 +398,40 @@ $('body').on('click', '.pricing_type', function () {
     let selectedType = $(this).val();
     $('#pricing_type').val(selectedType);
 
+console.log(selectedType);
+
+    if (selectedType == 2) {
+        load_check(selectedType);
+    }
 
 });
+    if (pricing_type == 2) {
+        load_check(pricing_type);
+    }
+
+
+function load_check(selectedType){
+     $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var action_url = "{{ url('/client/initiate_verification/single_case_collect_document/check') }}";
+        $.ajax({
+            type: 'POST',
+            url: action_url,
+            data: {
+                selectedType: selectedType
+            },
+            dataType: "json",
+            success: (data) => {
+              $('#pricing_type_div').html(data.html);
+            },
+            error: function (data) {
+
+            }
+        });
+}
 </script>
 <script>
     //Basic Example
@@ -538,13 +578,13 @@ $('body').on('click', '.pricing_type', function () {
             finish: "Submit",
         },
         onStepChanging: function (event, currentIndex, newIndex) {
-            if (currentIndex == 0) {
+            /*if (currentIndex == 0) {
                 pricing_plan_id = $('#pricing_plan_id').val();
                 if (!pricing_plan_id) {
                     toastr.error("Please select at least one Plan!", "");
                     return false;
                 }
-            }
+            }*/
             if (newIndex == 2) {
                 $('.choose_plan').hide();
             } else {
@@ -670,6 +710,14 @@ $('body').on('click', '.pricing_type', function () {
         pricing_html = $('.choose_plan_' + pricing_plan_id).html();
 
         $('.plan_preview').html(pricing_html);
+
+
+        $('.box_choose_plan').removeClass('highlight-card');
+        $('.choose_plan_' + pricing_plan_id).addClass('highlight-card');
+
+//
+
+
 
     });
 

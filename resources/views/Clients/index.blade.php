@@ -37,7 +37,7 @@
                         </div>
                         <div class="col-xl-1 col-lg-1 col-md-1 col-sm-6 col-6 mb-3">
 
-                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/clients/add')}}">+ Add</a>
+                            <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/admin/clients/add')}}">+ Add</a>
 
                         </div>
                     </div>

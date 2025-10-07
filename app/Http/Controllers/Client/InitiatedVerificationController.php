@@ -75,6 +75,7 @@ class InitiatedVerificationController extends Controller {
         return view('Client.initiate_verification.edit', $data);
     }
 
+
     public function save_single_case_collect_document(Request $request) {
 
         $results = $this->InitiateVerificationServices->save_user($request);
@@ -105,4 +106,41 @@ class InitiatedVerificationController extends Controller {
         $data['single_case_with_upload_document'] = 1;
         return view('Client.initiate_verification.edit', $data);
     }
+
+
+    public function check_pricing_type(Request $request){
+
+        $data = [];
+
+         return array(
+            'html' => view('Client.initiate_verification.check.list', $data)->render()
+        );
+    }
+
+
+
+      public function multiple_case_collect_document(Request $request) {
+
+        $data['users'] = $users = getCurrentUserProfile();
+
+        $ClientPackagesSelected = ClientChecksPackages::join('case_package', 'case_package.id', '=', 'client_checks_packages.case_package_id')
+                        ->where('user_id', $users->id)->where('type', 1)->select('case_package.*', 'client_checks_packages.case_package_id')->get();
+
+        $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+        foreach ($ClientPackagesSelected as $row) {
+            $id = $row->id;
+            $row->access = \App\Models\CasePackageAccess::join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                            ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
+                            ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
+        }
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['single_case_with_upload_document'] = 0;
+        return view('Client.initiate_verification.bulk_edit', $data);
+    }
+
 }

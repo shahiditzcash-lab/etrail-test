@@ -37,6 +37,40 @@ class CasePackageController extends Controller {
         return view('CasePackage.index', $data);
     }
 
+    public function add(Request $request) {
+
+
+        $user_id = Auth::user()->id;
+        $company_id = Auth::user()->company_id;
+
+//        if (empty($request->id)) {
+//            return redirect('/');
+//        }
+//        $id = decrypt_data($request->id);
+//        if (empty($id)) {
+//            return redirect('/');
+//        }
+        $results = CasePackage::orderBy('id', 'desc')->first();
+        $data['results'] = [];
+
+        $case_package_id = !empty($results->id) ? $results->id : 0;
+
+        $CaseCheckMasters = CaseCheckMasters::select(
+                        'case_check_masters.*',
+                        DB::raw('0 as price'),
+                        DB::raw('0 as is_checked')
+                )->orderByDesc('price')->get();
+
+        $grouped = [];
+        foreach ($CaseCheckMasters as $item) {
+            $catId = $item['category_name'];
+            $grouped[$catId][] = $item;
+        }
+
+        $data['CaseCheckMasters'] = $grouped;
+        return view('CasePackage.edit', $data);
+    }
+
     public function edit(Request $request) {
 
 
@@ -138,15 +172,14 @@ class CasePackageController extends Controller {
 
     public function save(Request $request) {
 
-
-
-
         $user_id = Auth::user()->id;
         $company_id = Auth::user()->company_id;
         $complete_price = $request->complete_price;
         $case_package_name = $request->case_package_name;
         $status = $request->status;
         $edit_id = $request->edit_id;
+
+
 
         $checkExits = CasePackage::where('case_package_name', $case_package_name)
                 ->where(function ($query) use ($edit_id) {
@@ -174,15 +207,12 @@ class CasePackageController extends Controller {
         $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
 
+        $edit_id = $dataObject->id;
+
         $CasePackageAccess = CasePackageAccess::where('case_package_id', $edit_id)->delete();
 
         foreach ($case_check_ids as $key => $value) {
             if (!empty($value)) {
-                $dataObject = array(
-                    'case_package_id' => $edit_id,
-                    'case_check_masters_id' => $value,
-                    'price' => $completed_price[$value],
-                );
                 $CasePackageAccess = new CasePackageAccess();
                 $CasePackageAccess->case_package_id = $edit_id;
                 $CasePackageAccess->case_check_masters_id = $value;
@@ -190,7 +220,7 @@ class CasePackageController extends Controller {
                 $CasePackageAccess->is_checked = 1;
                 $CasePackageAccess->save();
             }
-        }  
+        }
 
         return array('status' => true, 'message' => "Record Saved successfully");
     }
@@ -201,7 +231,8 @@ class CasePackageController extends Controller {
         $company_id = Auth::user()->company_id;
         $id = $request->id;
 
-        CategoryMasters::where('user_id', $user_id)->where('company_id', $company_id)->where('id', $id)->delete();
+        CasePackage::where('id', $id)->delete();
+        CasePackageAccess::where('case_package_id', $id)->delete();
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
     }

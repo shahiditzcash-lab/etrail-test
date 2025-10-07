@@ -13,11 +13,8 @@ use App\Http\Controllers\ClientsController as ClientsController;
 use App\Http\Controllers\Masters\ProductTypesController;
 use App\Http\Controllers\Masters\CategoryController;
 use App\Http\Controllers\Masters\ProductsController;
-
-
 use App\Http\Controllers\Client\DashboardController as DashboardClientController;
 use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVerificationController;
-
 
 /*
   |--------------------------------------------------------------------------
@@ -100,8 +97,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
         Route::get('/case_package', [CasePackageController::class, 'index'])->name('master.case_package');
         Route::get('/case_package/list', [CasePackageController::class, 'list'])->name('master.case_package');
+        Route::get('/case_package/add', [CasePackageController::class, 'add'])->name('master.case_package.add');
         Route::get('/case_package/edit/{id}', [CasePackageController::class, 'edit'])->name('master.case_package.edit');
         Route::post('/case_package/save', [CasePackageController::class, 'save'])->name('master.case_package.save');
+        Route::post('/case_package/delete', [CasePackageController::class, 'delete'])->name('master.case_package.delete');
     });
 
     Route::get('product_type', [ProductTypesController::class, 'index'])->name('masters.product_type');
@@ -128,7 +127,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 Route::group(['prefix' => 'masters'], function () {
     Route::post('/getState', [MasterController::class, 'getState'])->name('master.getState');
     Route::post('/getCity', [MasterController::class, 'getCity'])->name('master.getCity');
-
 });
 
 // Admin Routes
@@ -146,11 +144,13 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::get('/', [InitiatedVerificationController::class, 'index'])->name('initiate_varification.index');
         Route::post('/list', [InitiatedVerificationController::class, 'list'])->name('initiate_varification.list');
         Route::get('/single_case_collect_document', [InitiatedVerificationController::class, 'single_case_collect_document'])->name('initiate_varification.single_case_collect_document');
+
         Route::get('/single_case_collect_with_document_upload', [InitiatedVerificationController::class, 'single_case_collect_with_document_upload'])->name('initiate_varification.single_case_collect_with_document_upload');
 
+        Route::post('single_case_collect_document/check', [InitiatedVerificationController::class, 'check_pricing_type'])->name('initiate_varification.save_single_case_collect_document.check');
         Route::post('save_single_case_collect_document', [InitiatedVerificationController::class, 'save_single_case_collect_document'])->name('initiate_varification.save_single_case_collect_document');
 
-
+        Route::get('/multiple_case_collect_document', [InitiatedVerificationController::class, 'multiple_case_collect_document'])->name('initiate_varification.multiple_case_collect_document');
     });
 });
 
