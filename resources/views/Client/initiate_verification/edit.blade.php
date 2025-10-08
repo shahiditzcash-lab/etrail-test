@@ -143,6 +143,9 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         <h6>Basic Details</h6>
                         <section>
                             <div class="row">
+                                <div class="col-md-12 mb-2">
+                                    <h5>General Info</h5>
+                                </div>
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label" for="name">User Title : <span class="text-danger">*</span>
@@ -197,6 +200,13 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                     </div>
                                 </div>
                                 @endif
+                            </div>
+                            <hr/>
+                            <div class="row">
+                                <div class="col-md-12 mb-2">
+
+                                    <h5>Optional Info </h5>
+                                </div>
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label" for="name">Date Of Joining :
