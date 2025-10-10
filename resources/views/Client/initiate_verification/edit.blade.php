@@ -74,7 +74,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         @csrf
                         <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
 
-                        <input type=' ' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
+                        <input type='hidden' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
 
                         <input type='hidden' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
 
