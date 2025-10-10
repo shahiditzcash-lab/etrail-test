@@ -70,13 +70,13 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                 <div class="card-body wizard-content">
                     <h4 class="card-title">Multiple Case Candidate Form</h4>
                     <!--<p class="card-subtitle mb-3"> You can us the validation like what we did </p>-->
-                    <form action="{{url('/client/initiate_verification/save_single_case_collect_document')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
+                    <form action="{{url('/client/initiate_verification/save_multiple_case_collect_document')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
                         @csrf
                         <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
 
                         <input type='hidden' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
 
-                        <input type='hidden' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
+                        <input type='hidden' name="multiple_case_with_upload_document" id="multiple_case_with_upload_document" value="{{$multiple_case_with_upload_document}}" />
 
                         <!-- Step 1 -->
                         <h6>Pricing Info</h6>
@@ -143,6 +143,27 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         <h6>Basic Details</h6>
                         <section>
                             <div class="row">
+                                <div class="col-md-3 ">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="name">Download Sample CSV:
+                                        </label>
+                                        <br/>
+                                        <a href="{{url('/')}}/uploads/sample_file/candidate_upload_sample.csv" class="btn btn-sm btn-primary ">Download Sample CSV</a>
+
+
+                                    </div>
+                                </div>
+                                <div class="col-md-4 ">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="name">Upload Bulk Candidate CSV:
+                                            <a  data-toggle="tooltip" id="customTooltip" data-placement="top" data-bs-original-title="" title="">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <input type="file" id="upload_bulk_candidate" name="upload_bulk_candidate" class="form-control"   accept=".csv" >
+
+                                    </div>
+                                </div>
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label" for="name">Location : <span class="text-danger">*</span>
@@ -156,26 +177,11 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                         </select>
                                     </div>
                                 </div>
-
-                                <div class="col-md-4 ">
+                                <div class="col-md-1 ">
                                     <div class="mb-3">
-                                        <label class="form-label" for="name">Upload Bulk Candidate CSV:
-
-                                            <a  data-toggle="tooltip" id="customTooltip" data-placement="top" data-bs-original-title="" title="">
-                                                <i class="fas fa-info-circle"></i>
-                                            </a>
+                                        <label class="form-label" for="name">Upload:
                                         </label>
-                                        <input type="file" id="upload_bulk_candidate" name="upload_bulk_candidate" class="form-control"  required>
-
-                                    </div>
-                                </div>
-                                <div class="col-md-4 ">
-                                    <div class="mb-3">
-                                        <label class="form-label" for="name">Download Sample CSV:
-                                        </label>
-                                        <br/>
-                                        <a href="{{url('/')}}/uploads/sample_file/candidate_upload_sample.csv" class="btn btn-sm btn-primary ">Download Sample CSV</a>
-
+                                        <a href="javascript:;" class="btn btn-sm btn-success" id="upload_button">Upload</a>
 
                                     </div>
                                 </div>
@@ -190,26 +196,13 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                     <p class="card-subtitle">Registered Candidate history</p>
                                                 </div>
                                                 <div class="dropdown">
-                                                    <button class="btn btn-light" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                        <i class="flag-icon flag-icon-us me-1" title="us"></i> Status <i class="ti ti-chevron-down ms-1"></i>
-                                                    </button>
-                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                                                        <li>
-                                                            <a class="dropdown-item" href="javascript:void(0)">
-                                                                <i class="flag-icon flag-icon-us me-1" title="us"></i> Error
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="dropdown-item" href="javascript:void(0)">
-                                                                <i class="flag-icon flag-icon-in me-1" title="in" id="in"></i> Success
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="dropdown-item" href="javascript:void(0)">
-                                                                <i class="flag-icon flag-icon-fr me-1" title="fr" id="fr"></i> InValid Data
-                                                            </a>
-                                                        </li>
-                                                    </ul>
+                                                    <select class="form-control" name="candidate_status" id="candidate_status">
+                                                        <option value="">--All--</option>
+                                                        <option value="0">Active</option>
+                                                        <option value="1">Error</option>
+                                                        <option value="2">Validation Error</option>
+                                                        <option value="3">Already Exits</option>
+                                                    </select>
                                                 </div>
                                             </div>
                                             <div class="card mt-4 mb-0 shadow-none">
@@ -230,23 +223,8 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                                 <th>Status</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody class="text-dark ">
-                                                            <tr>
+                                                        <tbody class="text-dark " id="load_bulk_upload_candidate">
 
-                                                                <td>
-                                                                   Mr. Mitesh
-                                                                </td>
-                                                                <td>Bipinbhai</td>
-                                                                <td>987465635454</td>
-                                                                <td>mit@d.com</td>
-                                                                <td>545646455</td>
-                                                                <td>Developer</td>
-                                                                <td>IT</td>
-                                                                <td>01/Oct/2025</td>
-                                                                <td>Loream ipsom</td>
-                                                                <td><span class="badge bg-primary-subtle text-success">Active</span></td>
-
-                                                            </tr>
 
                                                         </tbody>
                                                     </table>
@@ -258,7 +236,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                             </div>
                             <div class="row">
 
-                                @if($single_case_with_upload_document == 1)
+                                @if($multiple_case_with_upload_document == 1)
                                 <div class="col-md-4 ">
                                     <div class="mb-3">
                                         <label class="form-label" for="name">Document Upload :
@@ -279,21 +257,8 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                                     <h5>Confirmation</h5>
                                                                 </div>-->
                                 <div class="row">
-                                    <div class="col-md-6 ">
-                                        <div class="card">
-                                            <div class="card-body">
-                                              <!--<span class="fw-bolder text-uppercase fs-2 d-block mb-7">Silver</span>-->
-                                                <div class="my-1">
-                                                    <center>  <img src="{{url('/')}}/uploads/pricing/silver.png" alt="modernize-img" class="img-fluid" width="80" height="80"></center>
-                                                </div>
-                                                <h4 class="fw-bolder mb-1">Candidate</h4>
-                                                <ul class="list-unstyled mt-2 candidate_preview" >
+                                    <div class="col-md-3">
 
-                                                </ul>
-
-                                                <!--<a class="btn btn-primary fw-bolder py-6 w-100 text-capitalize mt-3 choose_plan" data-id="15">Choose Oasis Package</a>-->
-                                            </div>
-                                        </div>
                                     </div>
                                     <div class="col-md-6 plan_preview">
 
@@ -362,70 +327,7 @@ setTimeout(function () {
     $('.vendors_nav').addClass('active');
 }, 200);
 
-var selected_state_id = "{{$state_id}}";
-var selected_city_id = "{{$city_id}}";
 var pricing_type = "{{$users->pricing_type}}";
-
-$('body').on('change', '#country_id', function () {
-    load_state();
-});
-setTimeout(function () {
-    load_state();
-}, 1000);
-function load_state() {
-    country_id = $('#country_id').val();
-
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    var action_url = "{{ url('/masters/getState') }}";
-    $.ajax({
-        type: 'POST',
-        url: action_url,
-        data: {
-            country_id: country_id,
-            selected_state_id: selected_state_id
-        },
-        dataType: "json",
-        success: (data) => {
-            $('#state_id').html(data.html);
-            load_city();
-        },
-        error: function (data) {
-
-        }
-    });
-}
-$('body').on('change', '#state_id', function () {
-    load_city();
-});
-function load_city() {
-    state_id = $('#state_id').val();
-
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    var action_url = "{{ url('/masters/getCity') }}";
-    $.ajax({
-        type: 'POST',
-        url: action_url,
-        data: {
-            state_id: state_id,
-            selected_city_id: selected_city_id
-        },
-        dataType: "json",
-        success: (data) => {
-            $('#city_id').html(data.html);
-        },
-        error: function (data) {
-
-        }
-    });
-}
 
 $('body').on('click', '.pricing_type', function () {
     let selectedType = $(this).val();
@@ -438,6 +340,74 @@ $('body').on('click', '.pricing_type', function () {
     }
 
 });
+$('body').on('click', '#upload_button', function () {
+
+    var document_name = $(this).attr('data-id');
+    var locations = $('#locations').val();
+
+    var formData = new FormData();
+    formData.append("upload_bulk_candidate", $('#upload_bulk_candidate')[0].files[0]);
+    formData.append('locations', locations);
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    $.ajax({
+        type: 'POST',
+        url: "{{url('/')}}" + '/client/initiate_verification/multiple_case_collect_document/upload_candidate_csv',
+        data: formData,
+        cache: false,
+        contentType: false,
+        processData: false,
+        success: (data) => {
+            data = $.parseJSON(data);
+            console.log(data);
+            if (data.status == true) {
+                toastr.success(data.message, "");
+                getBulkTemporaryUploadUser();
+            } else {
+                toastr.error(data.message, "");
+            }
+//                setTimeout(function () {
+//                    window.location.reload()
+//                }, 2000);
+        },
+        error: function (data) {
+
+        }
+    });
+
+});
+$('body').on('change', '#candidate_status', function () {
+    getBulkTemporaryUploadUser();
+})
+
+getBulkTemporaryUploadUser();
+function getBulkTemporaryUploadUser() {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/client/initiate_verification/multiple_case_collect_document/get_candidate_csv_record') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            candidate_status: $('#candidate_status option:selected').val()
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#load_bulk_upload_candidate').html(data.html);
+        },
+        error: function (data) {
+
+        }
+    });
+}
+
 if (pricing_type == 2) {
     load_check(pricing_type);
 }
@@ -611,13 +581,13 @@ function load_check(selectedType) {
             finish: "Submit",
         },
         onStepChanging: function (event, currentIndex, newIndex) {
-            /*if (currentIndex == 0) {
-             pricing_plan_id = $('#pricing_plan_id').val();
-             if (!pricing_plan_id) {
-             toastr.error("Please select at least one Plan!", "");
-             return false;
-             }
-             }*/
+            if (currentIndex == 0) {
+                pricing_plan_id = $('#pricing_plan_id').val();
+                if (!pricing_plan_id) {
+                    toastr.error("Please select at least one Plan!", "");
+                    return false;
+                }
+            }
             if (newIndex == 2) {
                 $('.choose_plan').hide();
             } else {
@@ -626,30 +596,7 @@ function load_check(selectedType) {
                 }, 1000);
             }
             console.log("Next : " + currentIndex + " " + newIndex)
-            if (currentIndex == 1) {
-                candidate_title = $('#candidate_title').val();
-                candidate_name = $('#candidate_name').val();
-                candidate_mobile_number = $('#candidate_mobile_number').val();
-                candidate_email = $('#candidate_email').val();
-                locations = $('#locations option:selected').text();
-                date_of_joining = $('#date_of_joining').val();
-                department = $('#department').val();
-                designation = $('#designation').val();
-                remark = $('#remark').val();
-                employee_id = $('#employee_id').val();
 
-                var candidate_preview = '';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Name : <span class="text-dark">' + candidate_title + " " + candidate_name + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Mobile : <span class="text-dark">' + candidate_mobile_number + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Email : <span class="text-dark">' + candidate_email + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Date Of Joining : <span class="text-dark">' + date_of_joining + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Department : <span class="text-dark">' + department + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Designation : <span class="text-dark">' + designation + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Remark : <span class="text-dark">' + remark + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">Employee Id : <span class="text-dark">' + employee_id + '</span></li>';
-                candidate_preview += '<li class="d-flex align-items-center gap-2 py-2">locations : <span class="text-dark">' + locations + '</span></li>';
-                $('.candidate_preview').html(candidate_preview);
-            }
             return (
                     currentIndex > newIndex ||
                     (!(3 === newIndex && Number($("#age-2").val()) < 18) &&

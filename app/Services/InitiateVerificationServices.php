@@ -22,6 +22,8 @@ use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
 use App\Models\SubClientLocations;
 use App\Models\SubClientPackages;
+use App\Models\TemporaryCandidate;
+use App\Models\InitiateCheck;
 
 //---------- Models -------------
 
@@ -203,13 +205,308 @@ class InitiateVerificationServices {
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }
 
+    public function upload_candidate_csv_record(Request $request) {
+        if (empty($request->locations)) {
+            return array('status' => false, 'message' => "Please select Locations");
+        }
+
+        // Upload logic
+        $path = $_FILES['upload_bulk_candidate']['name'];
+        $temp = $_FILES['upload_bulk_candidate']['tmp_name'];
+        $ext = pathinfo($path, PATHINFO_EXTENSION);
+        $filename = "bulk_candidate_csv_" . time() . rand(11, 99) . "." . $ext;
+        $pathto = public_path() . "/uploads/csv/" . $filename;
+
+        // Use common function for compression
+        if (!compressImage($temp, $pathto, $ext, 20)) {
+            // If compression fails, just move the file
+            move_uploaded_file($temp, $pathto);
+        }
+
+        $csv_file_path = "uploads/csv/" . $filename;
+
+        $file = $pathto;
+
+        $delimiter = ',';
+
+        $header = null;
+        $data = array();
+
+        TemporaryCandidate::where('client_user_id', getCurrentUser()['id'])->delete();
+
+        if (($handle = fopen($file, 'r')) !== false) {
+            while (($row = fgetcsv($handle, 1000, $delimiter)) !== false) {
+                if (!$header) {
+                    $header = $row;
+                } else {
+                    $data[] = $row;
+                    $email = trim($row[5]);
+
+                    $date_of_joining = trim($row[9]);
+                    if (!empty($date_of_joining)) {
+                        $date_of_joining = date('Y-m-d', strtotime($date_of_joining));
+                    }
+
+
+                    $TemporaryCandidate = new TemporaryCandidate();
+                    $TemporaryCandidate->client_user_id = getCurrentUser()['id'];
+                    $TemporaryCandidate->candidate_title = trim($row[1]);
+                    $TemporaryCandidate->candidate_name = trim($row[2]);
+                    $TemporaryCandidate->candidate_father_name = trim($row[3]);
+                    $TemporaryCandidate->candidate_mobile_number = trim($row[4]);
+                    $TemporaryCandidate->candidate_email = $email;
+                    $TemporaryCandidate->client_reference = trim($row[6]);
+                    $TemporaryCandidate->designation = trim($row[7]);
+                    $TemporaryCandidate->department = trim($row[8]);
+                    $TemporaryCandidate->date_of_joining = $date_of_joining;
+                    $TemporaryCandidate->remark = trim($row[10]);
+                    $TemporaryCandidate->upload_status = (filter_var($email, FILTER_VALIDATE_EMAIL)) ? 0 : 2;
+                    $TemporaryCandidate->save();
+                }
+            }
+            fclose($handle);
+        }
+        return array('status' => true, 'message' => "CSV import successfully");
+    }
+
+    public function get_candidate_csv_record_list(Request $request) {
+
+
+        $candidate_status = $request->candidate_status;
+
+        $results = TemporaryCandidate::leftjoin('users', 'users.email', '=', 'temporary_candidate.candidate_email')->where('temporary_candidate.client_user_id', getCurrentUser()['id'])
+                ->where(function ($query) use ($candidate_status) {
+                    if ($candidate_status != '') {
+                        $query->where('temporary_candidate.upload_status', 'like', $candidate_status);
+                    }
+                })
+                ->select('temporary_candidate.*', 'users.email as already')
+                ->get();
+
+        foreach ($results as $row) {
+            if (!empty($row->already)) {
+                $Temporary = TemporaryCandidate::find($row->id);
+                $Temporary->upload_status = 3;
+                $Temporary->save();
+
+                $row->upload_status = $Temporary->upload_status;
+            }
+        }
+
+        return array('status' => true, 'message' => "Record fetched successfully", 'results' => $results);
+    }
+
+    public function save_multiple_case_collect_document(Request $request) {
+
+        $CLIENT_USER_ID = getCurrentUser()['id'];
+
+        $getCandidateObject = TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('upload_status', 0)->get();
+        foreach ($getCandidateObject as $row) {
+            $email = strtolower($row->candidate_email);
+            $password = rand(1111111, 99999999);
+            $password = "11111111";
+            $checkExits = User::where('email', $email)
+                    ->count();
+            if ($checkExits >= 1) {
+                return false;
+            }
+
+            $dataObject = new User();
+            $dataObject->role = 6;
+            $dataObject->created_by = $CLIENT_USER_ID;
+            $dataObject->password = Hash::make($password);
+            $dataObject->email_verified_at = null;
+
+            $dataObject->name = ucfirst($row->candidate_name);
+            $dataObject->candidate_title = $row->candidate_title;
+            $dataObject->email = strtolower($email);
+            $dataObject->mobile = $row->candidate_mobile_number;
+
+            $dataObject->user_role = 6;
+            $dataObject->status = 1;
+            $dataObject->user_type = '';
+
+            $dataObject->save();
+
+            $user_id = $dataObject->id;
+
+            $username = "RM" . $user_id . "Etrail";
+            $dataObject = User::find($user_id);
+            $dataObject->username = $username;
+            $dataObject->save();
+
+            if (!empty($user_id)) {
+                $mailRequest = array(
+                    'name' => ucfirst($row->candidate_name),
+                    'email' => strtolower($email),
+                    'password' => $password,
+                    'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+                );
+                $this->sendCandidateMail($mailRequest);
+            }
+
+            $UserProfile = UserProfile::where('user_id', $user_id)->first();
+
+            if (empty($UserProfile)) {
+                $UserProfile = new UserProfile();
+                $UserProfile->client_id = time() . $user_id;
+                $UserProfile->user_id = $user_id;
+            }
+            $UserProfile->pricing_plan_id = $request->pricing_plan_id;
+            $UserProfile->pricing_type = $request->pricing_type;
+            $UserProfile->locations = $request->locations;
+            $UserProfile->date_of_joining = $row->date_of_joining;
+            $UserProfile->employee_id = $row->client_reference;
+            $UserProfile->department = $row->department;
+            $UserProfile->designation = $row->designation;
+            $UserProfile->remark = $row->remark;
+            $UserProfile->status = 1;
+            $UserProfile->save();
+        }
+
+        return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
+    }
+
+    public function save_check_user(Request $request) {
+         $CLIENT_USER_ID = getCurrentUser()['id'];
+        $edit_id = $request->edit_id;
+        $email = strtolower($request->candidate_email);
+        $password = rand(1111111, 99999999);
+
+        $case_check_ids = $request->case_check_ids;
+        $completed_price = $request->completed_price;
+
+        $checkExits = User::where('email', $email)
+                ->where(function ($query) use ($edit_id) {
+                    if (!empty($edit_id)) {
+                        $query->where('id', '!=', $edit_id);
+                    }
+                })
+                ->count();
+        if ($checkExits >= 1) {
+            return array('status' => false, 'message' => "The Email you entered already exists");
+        }
+
+        if (!empty($edit_id)) {
+            $dataObject = User::find($edit_id);
+        } else {
+            $dataObject = new User();
+            $dataObject->role = 6;
+            $dataObject->created_by = getCurrentUser()['id'];
+            $dataObject->password = Hash::make($request->password);
+            $dataObject->email_verified_at = null;
+        }
+        $dataObject->name = ucfirst($request->candidate_name);
+        $dataObject->candidate_title = $request->candidate_title;
+        $dataObject->email = strtolower($email);
+        $dataObject->mobile = $request->candidate_mobile_number;
+
+        $dataObject->user_role = 0;
+        $dataObject->status = 1;
+        $dataObject->user_type = '';
+
+        $dataObject->save();
+
+        $user_id = $dataObject->id;
+
+        $username = "RM" . $user_id . "Etrail";
+        $dataObject = User::find($user_id);
+        $dataObject->username = $username;
+        $dataObject->save();
+        if (empty($edit_id)) {
+            $mailRequest = array(
+                'name' => ucfirst($request->candidate_name),
+                'email' => strtolower($email),
+                'password' => $password,
+                'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+            );
+            $this->sendCandidateMail($mailRequest);
+        }
+
+        $UserProfile = UserProfile::where('user_id', $user_id)->first();
+
+        if (empty($UserProfile)) {
+            $UserProfile = new UserProfile();
+            $UserProfile->client_id = time() . $user_id;
+            $UserProfile->user_id = $user_id;
+        }
+        $UserProfile->pricing_plan_id = !empty($request->pricing_plan_id) ? $request->pricing_plan_id : 0;
+        $UserProfile->pricing_type = $request->pricing_type;
+        $UserProfile->locations = $request->locations;
+        $UserProfile->date_of_joining = $request->date_of_joining;
+        $UserProfile->employee_id = $request->employee_id;
+        $UserProfile->department = $request->department;
+        $UserProfile->designation = $dataObject->designation;
+        $UserProfile->remark = $request->remark;
+        $UserProfile->status = 1;
+
+        if ($request->single_case_with_upload_document == 1) {
+            if (!empty($_FILES['document_upload']['name'])) {
+                // Delete old file if exists
+                if (!empty($check_exists->document_upload)) {
+                    try {
+                        $oldFile = public_path() . "/" . $check_exists->document_upload;
+                        if (file_exists($oldFile)) {
+                            unlink($oldFile);
+                        }
+                    } catch (Exception $e) {
+                        error_log("File delete error: " . $e->getMessage());
+                    }
+                }
+
+                // Upload logic
+                $path = $_FILES['document_upload']['name'];
+                $temp = $_FILES['document_upload']['tmp_name'];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $maxFileSize = 6 * 1024 * 1024; // 3MB
+
+                if ($_FILES['document_upload']['size'] > $maxFileSize) {
+                    echo json_encode(['status' => false, 'message' => "Error: File size should not be more than 3 MB."]);
+                    exit;
+                }
+
+                $filename = "single_case_" . $user_id . "." . $ext;
+                $pathto = public_path() . "/uploads/initiate_verification_document_upload/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $UserProfile->document_upload = "uploads/initiate_verification_document_upload/" . $filename;
+            }
+            $UserProfile->initiate_verification_type = 2; // 2 : Single Initiate Document Verification
+        } else {
+            $UserProfile->initiate_verification_type = 1; // 1 : Single Initiate Verification
+        }
+        $UserProfile->save();
+
+
+
+        InitiateCheck::where('user_id', $user_id)->delete();
+        foreach ($case_check_ids as $key => $id) {
+            $InitiateCheck = new InitiateCheck();
+            $InitiateCheck->user_id = $user_id;
+            $InitiateCheck->created_by = $CLIENT_USER_ID ;
+            $InitiateCheck->case_check_ids = $id;
+            $InitiateCheck->price = $completed_price[$id];
+            $InitiateCheck->is_case_with_upload_document = $request->single_case_with_upload_document;
+            $InitiateCheck->pricing_type = $request->pricing_type;
+            $InitiateCheck->save();
+        }
+
+
+
+        return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
+    }
+
     function sendCandidateMail($data) {
         $email = $to = $data['email'];
         $name = $data['name'];
         $password = $data['password'];
         $url = $data['url'];
         // The email sending is done using the to method on the Mail facade
-        Mail::to($to)->send(new CandidateRegistered(array('name' => $name, 'email' => $email, 'password' => $password, 'url' => $url)));
+        //   Mail::to($to)->send(new CandidateRegistered(array('name' => $name, 'email' => $email, 'password' => $password, 'url' => $url)));
 
         return true;
     }

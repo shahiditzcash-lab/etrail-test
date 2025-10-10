@@ -74,7 +74,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         @csrf
                         <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
 
-                        <input type='hidden' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
+                        <input type=' ' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
 
                         <input type='hidden' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
 
@@ -408,39 +408,44 @@ $('body').on('click', '.pricing_type', function () {
     let selectedType = $(this).val();
     $('#pricing_type').val(selectedType);
 
-console.log(selectedType);
+    console.log(selectedType);
 
     if (selectedType == 2) {
         load_check(selectedType);
+        $('#pricing_plan_id').removeAttr('required');
+    }
+
+    if(selectedType == 2){
+       $('#pricing_plan_id').attr('required');
     }
 
 });
-    if (pricing_type == 2) {
-        load_check(pricing_type);
-    }
+if (pricing_type == 2) {
+    load_check(pricing_type);
+}
 
 
-function load_check(selectedType){
-     $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        var action_url = "{{ url('/client/initiate_verification/single_case_collect_document/check') }}";
-        $.ajax({
-            type: 'POST',
-            url: action_url,
-            data: {
-                selectedType: selectedType
-            },
-            dataType: "json",
-            success: (data) => {
-              $('#pricing_type_div').html(data.html);
-            },
-            error: function (data) {
+function load_check(selectedType) {
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/client/initiate_verification/single_case_collect_document/check') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            selectedType: selectedType
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#pricing_type_div').html(data.html);
+        },
+        error: function (data) {
 
-            }
-        });
+        }
+    });
 }
 </script>
 <script>
@@ -588,13 +593,15 @@ function load_check(selectedType){
             finish: "Submit",
         },
         onStepChanging: function (event, currentIndex, newIndex) {
-            /*if (currentIndex == 0) {
-                pricing_plan_id = $('#pricing_plan_id').val();
-                if (!pricing_plan_id) {
-                    toastr.error("Please select at least one Plan!", "");
-                    return false;
+            if (currentIndex == 0) {
+                if (pricing_type == 1) {
+                    pricing_plan_id = $('#pricing_plan_id').val();
+                    if (!pricing_plan_id) {
+                        toastr.error("Please select at least one Plan!", "");
+                        return false;
+                    }
                 }
-            }*/
+            }
             if (newIndex == 2) {
                 $('.choose_plan').hide();
             } else {

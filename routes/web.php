@@ -151,6 +151,9 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('save_single_case_collect_document', [InitiatedVerificationController::class, 'save_single_case_collect_document'])->name('initiate_varification.save_single_case_collect_document');
 
         Route::get('/multiple_case_collect_document', [InitiatedVerificationController::class, 'multiple_case_collect_document'])->name('initiate_varification.multiple_case_collect_document');
+        Route::post('/multiple_case_collect_document/upload_candidate_csv', [InitiatedVerificationController::class, 'upload_candidate_csv'])->name('initiate_varification.upload_candidate_csv');
+        Route::post('/multiple_case_collect_document/get_candidate_csv_record', [InitiatedVerificationController::class, 'get_candidate_csv_record'])->name('initiate_varification.get_candidate_csv_record');
+        Route::post('/save_multiple_case_collect_document', [InitiatedVerificationController::class, 'save_multiple_case_collect_document'])->name('initiate_varification.save_multiple_case_collect_document');
     });
 });
 

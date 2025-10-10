@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Client;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
-
 //*************Models****************************
 use App\Models\CasePackage;
 use App\Models\ClientLocation;
@@ -69,16 +68,26 @@ class InitiatedVerificationController extends Controller {
 
         $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
-        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+        // $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
         $data['single_case_with_upload_document'] = 0;
         return view('Client.initiate_verification.edit', $data);
     }
 
-
     public function save_single_case_collect_document(Request $request) {
 
-        $results = $this->InitiateVerificationServices->save_user($request);
+
+           
+        if ($request->pricing_type == 1) {
+            $results = $this->InitiateVerificationServices->save_user($request);
+        }
+        if ($request->pricing_type == 2) {
+            $results = $this->InitiateVerificationServices->save_check_user($request);
+        }
+
+
+
+
 
         return response()->json($results);
     }
@@ -107,19 +116,35 @@ class InitiatedVerificationController extends Controller {
         return view('Client.initiate_verification.edit', $data);
     }
 
+    public function check_pricing_type(Request $request) {
 
-    public function check_pricing_type(Request $request){
+        $CLIENT_USER_ID = getCurrentUser()['id'];
 
-        $data = [];
+        $CaseCheckMasters = ClientChecksPackages::
+                join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
+                ->where('client_checks_packages.user_id', $CLIENT_USER_ID)->where('type', 2)
+                ->select('client_checks_packages.*',
+                        'case_check_masters.category_name',
+                        'case_check_masters.case_check_name',
+                        'case_check_masters.check_code',
+                        'case_check_masters.category_id',
+                )
+                ->get();
 
-         return array(
+        $grouped = [];
+        foreach ($CaseCheckMasters as $item) {
+            $catId = $item['category_name'];
+            $grouped[$catId][] = $item;
+        }
+
+        $data['CaseCheckMasters'] = $grouped;
+
+        return array(
             'html' => view('Client.initiate_verification.check.list', $data)->render()
         );
     }
 
-
-
-      public function multiple_case_collect_document(Request $request) {
+    public function multiple_case_collect_document(Request $request) {
 
         $data['users'] = $users = getCurrentUserProfile();
 
@@ -137,10 +162,33 @@ class InitiatedVerificationController extends Controller {
 
         $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
-        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+        //$data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
-        $data['single_case_with_upload_document'] = 0;
+        $data['multiple_case_with_upload_document'] = 0;
         return view('Client.initiate_verification.bulk_edit', $data);
     }
 
+    public function upload_candidate_csv(Request $request) {
+
+        $data['users'] = $users = getCurrentUserProfile();
+        $data = $this->InitiateVerificationServices->upload_candidate_csv_record($request);
+        echo json_encode($data);
+    }
+
+    public function get_candidate_csv_record(Request $request) {
+
+        $data['users'] = $users = getCurrentUserProfile();
+        $data = $this->InitiateVerificationServices->get_candidate_csv_record_list($request);
+
+        return array(
+            'html' => view('Client.initiate_verification.temporary_candidate_list', $data)->render()
+        );
+    }
+
+    public function save_multiple_case_collect_document(Request $request) {
+
+        $results = $this->InitiateVerificationServices->save_multiple_case_collect_document($request);
+
+        return response()->json($results);
+    }
 }
