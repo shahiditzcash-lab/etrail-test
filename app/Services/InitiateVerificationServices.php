@@ -242,31 +242,117 @@ class InitiateVerificationServices {
                     $data[] = $row;
                     $email = trim($row[5]);
 
-                    $date_of_joining = trim($row[9]);
-                    if (!empty($date_of_joining)) {
-                        $date_of_joining = date('Y-m-d', strtotime($date_of_joining));
+                    $checkExitsCandidate = TemporaryCandidate::where('candidate_email', $email)->first();
+
+                    if (empty($checkExitsCandidate)) {
+                        $date_of_joining = trim($row[9]);
+                        if (!empty($date_of_joining)) {
+                            $date_of_joining = date('Y-m-d', strtotime($date_of_joining));
+                        }
+                        $TemporaryCandidate = new TemporaryCandidate();
+                        $TemporaryCandidate->client_user_id = getCurrentUser()['id'];
+                        $TemporaryCandidate->candidate_title = trim($row[1]);
+                        $TemporaryCandidate->candidate_name = trim($row[2]);
+                        $TemporaryCandidate->candidate_father_name = trim($row[3]);
+                        $TemporaryCandidate->candidate_mobile_number = trim($row[4]);
+                        $TemporaryCandidate->candidate_email = $email;
+                        $TemporaryCandidate->client_reference = trim($row[6]);
+                        $TemporaryCandidate->designation = trim($row[7]);
+                        $TemporaryCandidate->department = trim($row[8]);
+                        $TemporaryCandidate->date_of_joining = $date_of_joining;
+                        $TemporaryCandidate->remark = trim($row[10]);
+                        $TemporaryCandidate->upload_status = (filter_var($email, FILTER_VALIDATE_EMAIL)) ? 0 : 2;
+                        $TemporaryCandidate->save();
                     }
-
-
-                    $TemporaryCandidate = new TemporaryCandidate();
-                    $TemporaryCandidate->client_user_id = getCurrentUser()['id'];
-                    $TemporaryCandidate->candidate_title = trim($row[1]);
-                    $TemporaryCandidate->candidate_name = trim($row[2]);
-                    $TemporaryCandidate->candidate_father_name = trim($row[3]);
-                    $TemporaryCandidate->candidate_mobile_number = trim($row[4]);
-                    $TemporaryCandidate->candidate_email = $email;
-                    $TemporaryCandidate->client_reference = trim($row[6]);
-                    $TemporaryCandidate->designation = trim($row[7]);
-                    $TemporaryCandidate->department = trim($row[8]);
-                    $TemporaryCandidate->date_of_joining = $date_of_joining;
-                    $TemporaryCandidate->remark = trim($row[10]);
-                    $TemporaryCandidate->upload_status = (filter_var($email, FILTER_VALIDATE_EMAIL)) ? 0 : 2;
-                    $TemporaryCandidate->save();
                 }
             }
             fclose($handle);
         }
         return array('status' => true, 'message' => "CSV import successfully");
+    }
+
+    public function save_candidate(Request $request) {
+
+        $edit_id = decrypt($request->candidate_id);
+        $candidate_title = $request->candidate_title;
+        $candidate_name = $request->candidate_name;
+        $candidate_father_name = $request->candidate_father_name;
+        $candidate_mobile_number = $request->candidate_mobile_number;
+        $candidate_email = trim($request->candidate_email);
+        $client_reference = $request->client_reference;
+        $designation = $request->designation;
+        $department = $request->department;
+        $date_of_joining = $request->date_of_joining;
+        $remark = $request->remark;
+
+        $checkExits = TemporaryCandidate::where('candidate_email', $candidate_email)
+                        ->where(function ($query) use ($edit_id) {
+                            if (!empty($edit_id)) {
+                                $query->where('temporary_candidate.id', '!=', $edit_id);
+                            }
+                        })->count();
+        if (!empty($checkExits)) {
+            return array('status' => false, 'message' => "Email Address already exits!");
+        }
+        $checkExits = User::where('email', $candidate_email)->count();
+        if (!empty($checkExits)) {
+            return array('status' => false, 'message' => "Email Address already exits!");
+        }
+
+        if (filter_var($candidate_email, FILTER_VALIDATE_EMAIL)) {
+
+        } else {
+            return array('status' => false, 'message' => "Email Address is invalid!");
+        }
+
+        $TemporaryCandidate = TemporaryCandidate::find($edit_id);
+
+        $TemporaryCandidate->candidate_title = trim($candidate_title);
+        $TemporaryCandidate->candidate_name = trim($candidate_name);
+        $TemporaryCandidate->candidate_father_name = trim($candidate_father_name);
+        $TemporaryCandidate->candidate_mobile_number = trim($candidate_mobile_number);
+        $TemporaryCandidate->candidate_email = $candidate_email;
+        $TemporaryCandidate->client_reference = trim($client_reference);
+        $TemporaryCandidate->designation = trim($designation);
+        $TemporaryCandidate->department = trim($department);
+        $TemporaryCandidate->date_of_joining = $date_of_joining;
+        $TemporaryCandidate->remark = trim($remark);
+        $TemporaryCandidate->upload_status = 0;
+        $TemporaryCandidate->save();
+
+        /*
+          $date_of_joining = trim($row[9]);
+          if (!empty($date_of_joining)) {
+          $date_of_joining = date('Y-m-d', strtotime($date_of_joining));
+          }
+          $TemporaryCandidate = new TemporaryCandidate::find($edit_id);
+          $TemporaryCandidate->client_user_id = getCurrentUser()['id'];
+          $TemporaryCandidate->candidate_title = trim($row[1]);
+          $TemporaryCandidate->candidate_name = trim($row[2]);
+          $TemporaryCandidate->candidate_father_name = trim($row[3]);
+          $TemporaryCandidate->candidate_mobile_number = trim($row[4]);
+          $TemporaryCandidate->candidate_email = $email;
+          $TemporaryCandidate->client_reference = trim($row[6]);
+          $TemporaryCandidate->designation = trim($row[7]);
+          $TemporaryCandidate->department = trim($row[8]);
+          $TemporaryCandidate->date_of_joining = $date_of_joining;
+          $TemporaryCandidate->remark = trim($row[10]);
+          $TemporaryCandidate->upload_status = (filter_var($email, FILTER_VALIDATE_EMAIL)) ? 0 : 2;
+          $TemporaryCandidate->save();
+
+
+
+          fclose($handle);
+         */
+        return array('status' => true, 'message' => "CSV import successfully");
+    }
+
+    public function get_candidate_details(Request $request) {
+
+        $id = decrypt($request->id);
+        $checkExitsCandidate = TemporaryCandidate::where('id', $id)->first();
+        $checkExitsCandidate->edit_id = encrypt($id);
+        return array('status' => true, 'message' => "Fetch record successfully!", 'data' => $checkExitsCandidate);
     }
 
     public function get_candidate_csv_record_list(Request $request) {
@@ -303,7 +389,7 @@ class InitiateVerificationServices {
         $getCandidateObject = TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('upload_status', 0)->get();
         foreach ($getCandidateObject as $row) {
             $email = strtolower($row->candidate_email);
-            $password = rand(1111111, 99999999);
+            $password = rand(11111111, 99999999);
             $password = "11111111";
             $checkExits = User::where('email', $email)
                     ->count();
@@ -368,7 +454,7 @@ class InitiateVerificationServices {
     }
 
     public function save_check_user(Request $request) {
-         $CLIENT_USER_ID = getCurrentUser()['id'];
+        $CLIENT_USER_ID = getCurrentUser()['id'];
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
         $password = rand(1111111, 99999999);
@@ -481,13 +567,11 @@ class InitiateVerificationServices {
         }
         $UserProfile->save();
 
-
-
         InitiateCheck::where('user_id', $user_id)->delete();
         foreach ($case_check_ids as $key => $id) {
             $InitiateCheck = new InitiateCheck();
             $InitiateCheck->user_id = $user_id;
-            $InitiateCheck->created_by = $CLIENT_USER_ID ;
+            $InitiateCheck->created_by = $CLIENT_USER_ID;
             $InitiateCheck->case_check_ids = $id;
             $InitiateCheck->price = $completed_price[$id];
             $InitiateCheck->is_case_with_upload_document = $request->single_case_with_upload_document;

@@ -1,17 +1,41 @@
 @if(count($results) >=1)
 @foreach($results as $row)
-<tr>
-    <td>
-        {{$row->candidate_title}} {{$row->candidate_name}}
+
+<?php
+
+$id = $row->id;
+
+$class_color = '';
+?>
+@if($row->upload_status == 0)
+<?php $class_color = 'badge bg-success-subtle text-success'; ?>
+@endif
+@if($row->upload_status == 1)
+<?php $class_color = 'badge bg-danger-subtle text-danger'; ?>
+@endif
+@if($row->upload_status == 2)
+<?php $class_color = 'badge bg-warning-subtle text-warning'; ?>
+
+@endif
+@if($row->upload_status == 3)
+<?php $class_color = 'badge bg-warning-subtle text-warning'; ?>
+@endif
+<tr >
+    <td >
+        <span class="{{$class_color}}">{{$row->candidate_title}} {{$row->candidate_name}}</span>
     </td>
-    <td>{{$row->candidate_father_name}}</td>
-    <td>{{$row->candidate_mobile_number}}</td>
-    <td>{{$row->candidate_email}}</td>
+    <td>
+        <span class="{{$class_color}}">    {{$row->candidate_father_name}}</span></span>
+    </td>
+    <td><span class="{{$class_color}}">    {{$row->candidate_mobile_number}}</span></td>
+    <td>
+        <span class="{{$class_color}}">    {{$row->candidate_email}}</span>
+    </td>
     <td></td>
-    <td>{{$row->designation}}</td>
-    <td>{{$row->department}}</td>
-    <td>{{$row->date_of_joining}}</td>
-    <td>{{$row->remark}}</td>
+    <td><span class="{{$class_color}}">    {{$row->designation}}</span></td>
+    <td><span class="{{$class_color}}">    {{$row->department}}</span></td>
+    <td><span class="{{$class_color}}">    {{$row->date_of_joining}}</span></td>
+    <td><span class="{{$class_color}}">    {{$row->remark}}</span></td>
 
     <td>
         @if($row->upload_status == 0)
@@ -27,13 +51,33 @@
         <span class="badge bg-danger-subtle text-danger">Already Exits</span>
         @endif
     </td>
+    <td>
+        <div class="dropdown dropstart">
+            <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="ti ti-dots-vertical fs-6"></i>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+                <li>
+                    <a data-id="{{encrypt($id)}}" class="edit_candidate dropdown-item d-flex align-items-center gap-3" href="javascript:void(0)">
+                        <i class="fs-4 ti ti-edit"></i>Edit
+                    </a>
+                </li>
+                <li>
+                    <a data-id="{{encrypt($id)}}" class="delete_candidate dropdown-item d-flex align-items-center gap-3" href="javascript:void(0)">
+                        <i class="fs-4 ti ti-trash"></i>Delete
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </td>
 </tr>
 @endforeach
 
 @else
 <tr>
     <td colspan="10">
-        <center><h6>There is no record found!</h6></center>
-    </td>
+<center><h6>There is no record found!</h6></center>
+</td>
 </tr>
 @endif

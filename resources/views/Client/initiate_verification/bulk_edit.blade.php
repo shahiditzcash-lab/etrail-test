@@ -206,8 +206,9 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                 </div>
                                             </div>
                                             <div class="card mt-4 mb-0 shadow-none">
-                                                <div class="table-responsive">
-                                                    <table class="table mb-0 align-middle text-nowrap">
+                                                <div class="table-responsive" style="overflow-x: auto;
+                                                     overflow-y: auto;">
+                                                    <table class="table mb-0 align-middle text-nowrap" id="candidate_datatable">
                                                         <thead>
                                                             <tr>
 
@@ -221,6 +222,7 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                                                 <th>Date Of Joining</th>
                                                                 <th>Remark</th>
                                                                 <th>Status</th>
+                                                                <th>Action</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="text-dark " id="load_bulk_upload_candidate">
@@ -281,6 +283,81 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
 @endsection
 
 @section('popup_models')
+
+<div id="editCandidateModel" class="modal fade" tabindex="-1" aria-labelledby="bs-example-modal-md" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <form action="{{url('/client/initiate_verification/save_candidate')}}" method="post" id="save_candidate_form" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header d-flex align-items-center">
+                    <h4 class="modal-title" id="myModalLabel">
+                        Edit Candidate
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" class="form-control" name="candidate_id" id="candidate_id">
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Title</label>
+
+                            <input type="text" class="form-control" name="candidate_title" id="candidate_title" placeholder="Title" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Name</label>
+                            <input type="text" class="form-control" name="candidate_name" id="candidate_name" placeholder="Name" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Father Name</label>
+                            <input type="text" class="form-control" name="candidate_father_name" id="candidate_father_name" placeholder="Father Name" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Mobile Number</label>
+                            <input type="text" class="form-control" name="candidate_mobile_number" id="candidate_mobile_number" placeholder="Mobile Number" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Email</label>
+                            <input type="text" class="form-control" name="candidate_email" id="candidate_email" placeholder="Email" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Reference</label>
+                            <input type="text" class="form-control" name="client_reference" id="client_reference" placeholder="Reference" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Designation</label>
+                            <input type="text" class="form-control" name="designation" id="designation" placeholder="Designation" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Department</label>
+                            <input type="text" class="form-control" name="department" id="department" placeholder="Department" required="">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label" for="validationDefault01">Date Of Joining</label>
+                            <input type="date" class="form-control" name="date_of_joining" id="date_of_joining" placeholder="Date Of Joining" required="">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label" for="validationDefault01">Remark</label>
+                            <textarea class="form-control" name="remark" id="remark" placeholder="Remark"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn bg-danger-subtle text-danger  waves-effect" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn btn-success " id="submit_button">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
 
 @endsection
 
@@ -370,9 +447,6 @@ $('body').on('click', '#upload_button', function () {
             } else {
                 toastr.error(data.message, "");
             }
-//                setTimeout(function () {
-//                    window.location.reload()
-//                }, 2000);
         },
         error: function (data) {
 
@@ -435,6 +509,112 @@ function load_check(selectedType) {
         }
     });
 }
+
+$('body').on('click', '.edit_candidate', function () {
+    id = $(this).attr('data-id');
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/client/initiate_verification/get_candidate_details') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            id: id
+        },
+        dataType: "json",
+        success: (data) => {
+
+            $('#editCandidateModel').modal('show');
+
+            $('#candidate_id').val(data.data.edit_id);
+            $('#candidate_title').val(data.data.candidate_title);
+            $('#candidate_name').val(data.data.candidate_name);
+            $('#candidate_father_name').val(data.data.candidate_father_name);
+            $('#candidate_mobile_number').val(data.data.candidate_mobile_number);
+            $('#candidate_email').val(data.data.candidate_email);
+            $('#client_reference').val(data.data.client_reference);
+
+            $('#designation').val(data.data.designation);
+            $('#department').val(data.data.department);
+            $('#date_of_joining').val(data.data.date_of_joining);
+            $('#remark').val(data.data.remark);
+
+
+
+        },
+        error: function (data) {
+
+        }
+    });
+});
+
+
+
+$('#save_candidate_form').on('submit', (function (e) {
+    e.preventDefault();
+
+
+    var formData = new FormData($('#save_candidate_form')[0]);
+
+    $('.form-control-feedback').text('');
+    var id = $('#edit_id').val();
+
+    $('#submit_button').attr('disabled', true);
+    $('#submit_button').html(spinner());
+    //Ajax functionality here
+    $.ajax({
+        url: $(this).attr('action'),
+        type: "post",
+        data: formData,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+        success: function (data) {
+            console.log(data);
+            $('#submit_button').attr('disabled', false);
+            $('#submit_button').html("Save");
+
+            if (data.status == true) {
+                $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
+                toastr.success("Record saved Successfully", "");
+                getBulkTemporaryUploadUser();
+                setTimeout(function () {
+                      $('#editCandidateModel').modal('hide');
+                }, 500);
+            } else {
+                toastr.error(data.message, "");
+//                $('#error_message').html('<center><span class="text-danger">' + data.message + '</span></center>');
+                return false;
+
+            }
+        },
+        error: function (xhr) {
+            if (xhr.status === 422) {
+                $('.error-text').text(''); // clear old errors
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function (key, value) {
+                    console.log(key)
+                    $('#error-' + key).text(value[0]);
+                });
+            }
+
+            $('#submit_button').html("Save");
+            console.log(data);
+            $('#submit_button').attr('disabled', false);
+
+        }
+    }); // ajax end
+}));
+
+
+/*
+
+ **/
+
+
 </script>
 <script>
     //Basic Example
@@ -582,10 +762,12 @@ function load_check(selectedType) {
         },
         onStepChanging: function (event, currentIndex, newIndex) {
             if (currentIndex == 0) {
-                pricing_plan_id = $('#pricing_plan_id').val();
-                if (!pricing_plan_id) {
-                    toastr.error("Please select at least one Plan!", "");
-                    return false;
+                if (pricing_type == 1) {
+                    pricing_plan_id = $('#pricing_plan_id').val();
+                    if (!pricing_plan_id) {
+                        toastr.error("Please select at least one Plan!", "");
+                        return false;
+                    }
                 }
             }
             if (newIndex == 2) {
