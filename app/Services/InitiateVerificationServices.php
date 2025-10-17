@@ -457,6 +457,16 @@ class InitiateVerificationServices {
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }
 
+    public function delete_temporary_candidate(Request $request) {
+
+        $CLIENT_USER_ID = getCurrentUser()['id'];
+        $id = decrypt($request->id);
+
+        TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('id', $id)->delete();
+
+        return array('status' => true, 'message' => "Record Deleted successfully");
+    }
+
     public function save_check_user(Request $request) {
         $CLIENT_USER_ID = getCurrentUser()['id'];
         $edit_id = $request->edit_id;
@@ -583,9 +593,6 @@ class InitiateVerificationServices {
             $InitiateCheck->pricing_type = $request->pricing_type;
             $InitiateCheck->save();
         }
-
-
-
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }
 

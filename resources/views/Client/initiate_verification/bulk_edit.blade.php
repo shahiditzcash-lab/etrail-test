@@ -875,24 +875,13 @@ $('#save_candidate_form').on('submit', (function (e) {
             }
         }
     });
-
-
     $('body').on('click', '.choose_plan', function () {
         var pricing_plan_id = $(this).attr('data-id');
         $('#pricing_plan_id').val(pricing_plan_id);
-
         pricing_html = $('.choose_plan_' + pricing_plan_id).html();
-
         $('.plan_preview').html(pricing_html);
-
-
         $('.box_choose_plan').removeClass('highlight-card');
         $('.choose_plan_' + pricing_plan_id).addClass('highlight-card');
-
-//
-
-
-
     });
 
     $(document).ready(function () {
@@ -906,6 +895,46 @@ $('#save_candidate_form').on('submit', (function (e) {
                 </div>`
         });
     });
+
+
+    $('body').on('click', '.delete_candidate', function () {
+        var id = $(this).attr('data-id');
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!",
+        }).then((result) => {
+            if (result.value) {
+
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+                var action_url = "{{ url('/client/initiate_verification/delete_temporary_candidate') }}";
+                $.ajax({
+                    type: 'POST',
+                    url: action_url,
+                    data: {
+                        id: id
+                    },
+                    dataType: "json",
+                    success: (data) => {
+                        toastr.success(data.message, "");
+                        getBulkTemporaryUploadUser();
+                    },
+                    error: function (data) {
+
+                    }
+                });
+            }
+        });
+    });
+
 </script>
 
 

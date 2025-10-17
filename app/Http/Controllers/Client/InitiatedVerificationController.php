@@ -205,4 +205,10 @@ class InitiatedVerificationController extends Controller {
 
         return response()->json($results);
     }
+    public function delete_temporary_candidate(Request $request) {
+
+        $results = $this->InitiateVerificationServices->delete_temporary_candidate($request);
+
+        return response()->json($results);
+    }
 }

@@ -157,6 +157,7 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
 
         Route::post('/get_candidate_details', [InitiatedVerificationController::class, 'get_candidate_details'])->name('initiate_varification.get_candidate_details');
         Route::post('/save_candidate', [InitiatedVerificationController::class, 'save_candidate'])->name('initiate_varification.save_candidate');
+        Route::post('/delete_temporary_candidate', [InitiatedVerificationController::class, 'delete_temporary_candidate'])->name('initiate_varification.delete_temporary_candidate');
     });
 });
 
