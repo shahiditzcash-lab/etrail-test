@@ -77,7 +77,7 @@ class InitiatedVerificationController extends Controller {
     public function save_single_case_collect_document(Request $request) {
 
 
-           
+
         if ($request->pricing_type == 1) {
             $results = $this->InitiateVerificationServices->save_user($request);
         }
@@ -188,6 +188,20 @@ class InitiatedVerificationController extends Controller {
     public function save_multiple_case_collect_document(Request $request) {
 
         $results = $this->InitiateVerificationServices->save_multiple_case_collect_document($request);
+
+        return response()->json($results);
+    }
+
+    public function get_candidate_details(Request $request) {
+
+        $results = $this->InitiateVerificationServices->get_candidate_details($request);
+
+        return response()->json($results);
+    }
+
+    public function save_candidate(Request $request) {
+
+        $results = $this->InitiateVerificationServices->save_candidate($request);
 
         return response()->json($results);
     }
