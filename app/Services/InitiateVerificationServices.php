@@ -461,7 +461,7 @@ class InitiateVerificationServices {
                 $InitiateCheck->created_by = $CLIENT_USER_ID;
                 $InitiateCheck->case_check_ids = $id;
                 $InitiateCheck->price = $completed_price[$id];
-                $InitiateCheck->is_case_with_upload_document = !empty($request->multiple_case_with_upload_document) ? multiple_case_with_upload_document : 0;
+                $InitiateCheck->is_case_with_upload_document = !empty($request->multiple_case_with_upload_document) ? 2 : 3; // 2:Only Upload without Document, 3 Document Upload
                 $InitiateCheck->pricing_type = $request->pricing_type;
                 $InitiateCheck->save();
             }
