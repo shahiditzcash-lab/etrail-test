@@ -1,3 +1,5 @@
+<?php $is_error = 0; ?>
+
 @if(count($results) >=1)
 @foreach($results as $row)
 
@@ -12,13 +14,16 @@ $class_color = '';
 @endif
 @if($row->upload_status == 1)
 <?php $class_color = 'badge bg-danger-subtle text-danger'; ?>
+<?php $is_error = 1 ; ?>
 @endif
 @if($row->upload_status == 2)
 <?php $class_color = 'badge bg-warning-subtle text-warning'; ?>
+<?php $is_error = 1 ; ?>
 
 @endif
 @if($row->upload_status == 3)
 <?php $class_color = 'badge bg-warning-subtle text-warning'; ?>
+<?php $is_error = 1 ; ?>
 @endif
 <tr >
     <td >
@@ -70,10 +75,11 @@ $class_color = '';
                 </li>
             </ul>
         </div>
+        <input type="hidden" name="is_error" class="is_error" value="{{$is_error}}">
+
     </td>
 </tr>
 @endforeach
-
 @else
 <tr>
     <td colspan="10">
@@ -81,3 +87,4 @@ $class_color = '';
 </td>
 </tr>
 @endif
+

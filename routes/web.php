@@ -34,6 +34,7 @@ use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVeri
  */
 Route::get('/', [LoginController::class, 'index'])->name('index');
 Route::get('/login', [LoginController::class, 'index'])->name('index');
+Route::get('/candidate/login', [LoginController::class, 'index'])->name('index');
 
 Route::get('/account/verify/{id}', [GeneralController::class, 'account_verify'])->name('account_verify');
 

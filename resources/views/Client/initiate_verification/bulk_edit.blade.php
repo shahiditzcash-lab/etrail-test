@@ -254,23 +254,15 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                         <!-- Step 3 -->
                         <h6>Confirmation</h6>
                         <section>
+
                             <div class="row">
-                                <!--                                <div class="col-md-12  mb-2">
-                                                                    <h5>Confirmation</h5>
-                                                                </div>-->
-                                <div class="row">
-                                    <div class="col-md-3">
+                                <div class="col-md-3">
 
-                                    </div>
-                                    <div class="col-md-6 plan_preview">
-
-                                    </div>
                                 </div>
-
-
-
+                                <div class="col-md-6 plan_preview">
+                                    <center><h4>After submittion form, Mail with register link will be send to your candidate email!</h4></center>
+                                </div>
                             </div>
-
                         </section>
 
                     </form>
@@ -582,7 +574,7 @@ $('#save_candidate_form').on('submit', (function (e) {
                 toastr.success("Record saved Successfully", "");
                 getBulkTemporaryUploadUser();
                 setTimeout(function () {
-                      $('#editCandidateModel').modal('hide');
+                    $('#editCandidateModel').modal('hide');
                 }, 500);
             } else {
                 toastr.error(data.message, "");
@@ -769,9 +761,29 @@ $('#save_candidate_form').on('submit', (function (e) {
                         return false;
                     }
                 }
+                if (pricing_type == 2) {
+                    $('#pricing_plan_id').removeAttr('required');
+                }
             }
+
+
+
             if (newIndex == 2) {
                 $('.choose_plan').hide();
+
+                var is_error = 0;
+                $('.is_error').each(function () {
+                    var individualValue = $(this).val();
+                    if (individualValue == 1) {
+                        is_error = 1;
+                    }
+                });
+                if (is_error == 1) {
+                    toastr.error("Please resolve all error in candidate list then after next!", "");
+                    return false;
+                }
+
+
             } else {
                 setTimeout(function () {
                     $('.choose_plan').show();

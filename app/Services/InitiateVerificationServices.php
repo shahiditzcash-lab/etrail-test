@@ -387,6 +387,7 @@ class InitiateVerificationServices {
         $CLIENT_USER_ID = getCurrentUser()['id'];
 
         $getCandidateObject = TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('upload_status', 0)->get();
+
         foreach ($getCandidateObject as $row) {
             $email = strtolower($row->candidate_email);
             $password = rand(11111111, 99999999);
@@ -424,6 +425,7 @@ class InitiateVerificationServices {
             if (!empty($user_id)) {
                 $mailRequest = array(
                     'name' => ucfirst($row->candidate_name),
+                    'username' => $username,
                     'email' => strtolower($email),
                     'password' => $password,
                     'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
@@ -438,7 +440,7 @@ class InitiateVerificationServices {
                 $UserProfile->client_id = time() . $user_id;
                 $UserProfile->user_id = $user_id;
             }
-            $UserProfile->pricing_plan_id = $request->pricing_plan_id;
+            $UserProfile->pricing_plan_id = !empty($request->pricing_plan_id) ? $request->pricing_plan_id : 0;
             $UserProfile->pricing_type = $request->pricing_type;
             $UserProfile->locations = $request->locations;
             $UserProfile->date_of_joining = $row->date_of_joining;
@@ -449,6 +451,8 @@ class InitiateVerificationServices {
             $UserProfile->status = 1;
             $UserProfile->save();
         }
+
+        TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->delete();
 
         return array('status' => true, 'message' => "Record Saved successfully", 'user_id' => encrypt_data($user_id));
     }
@@ -502,6 +506,7 @@ class InitiateVerificationServices {
         if (empty($edit_id)) {
             $mailRequest = array(
                 'name' => ucfirst($request->candidate_name),
+                'username' => $username,
                 'email' => strtolower($email),
                 'password' => $password,
                 'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
@@ -587,10 +592,20 @@ class InitiateVerificationServices {
     function sendCandidateMail($data) {
         $email = $to = $data['email'];
         $name = $data['name'];
+        $username = $data['username'];
         $password = $data['password'];
         $url = $data['url'];
         // The email sending is done using the to method on the Mail facade
-        //   Mail::to($to)->send(new CandidateRegistered(array('name' => $name, 'email' => $email, 'password' => $password, 'url' => $url)));
+        Mail::to($to)->send(new CandidateRegistered(
+                        array(
+                    'name' => $name,
+                    'username' => $username,
+                    'email' => $email,
+                    'password' => $password,
+                    'url' => $url
+                        )
+                )
+        );
 
         return true;
     }
