@@ -388,6 +388,9 @@ class InitiateVerificationServices {
 
         $getCandidateObject = TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('upload_status', 0)->get();
 
+        $case_check_ids = $request->case_check_ids;
+        $completed_price = $request->completed_price;
+
         foreach ($getCandidateObject as $row) {
             $email = strtolower($row->candidate_email);
             $password = rand(11111111, 99999999);
@@ -450,6 +453,18 @@ class InitiateVerificationServices {
             $UserProfile->remark = $row->remark;
             $UserProfile->status = 1;
             $UserProfile->save();
+
+            InitiateCheck::where('user_id', $user_id)->delete();
+            foreach ($case_check_ids as $key => $id) {
+                $InitiateCheck = new InitiateCheck();
+                $InitiateCheck->user_id = $user_id;
+                $InitiateCheck->created_by = $CLIENT_USER_ID;
+                $InitiateCheck->case_check_ids = $id;
+                $InitiateCheck->price = $completed_price[$id];
+                $InitiateCheck->is_case_with_upload_document = !empty($request->multiple_case_with_upload_document) ? multiple_case_with_upload_document : 0;
+                $InitiateCheck->pricing_type = $request->pricing_type;
+                $InitiateCheck->save();
+            }
         }
 
         TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->delete();
