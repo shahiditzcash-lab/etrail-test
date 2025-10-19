@@ -57,6 +57,15 @@ class LoginController extends Controller {
             return view('auth/login');
         }
     }
+    public function candidate_login(Request $request) {
+
+        $user = Auth::user(); // NOT Auth::user()
+        if (!empty(Auth::user())) {
+            return redirect('/dashboard');
+        } else {
+            return view('auth/candidate_login');
+        }
+    }
 
     public function loginPost(Request $request) {
 
@@ -72,6 +81,27 @@ class LoginController extends Controller {
         }
 
         $results = $this->AuthServices->checkLoginRole($validator, $request);
+        return response()->json($results);
+    }
+    
+    public function candidateLoginPost(Request $request) {
+
+        
+        
+        $username = $request->username;
+        $password = $request->password;
+        
+        
+        $validator = $this->candidateLoginValidate($request);
+
+        if ($validator->fails()) {
+            return response()->json([
+                        'status' => 'error',
+                        'errors' => $validator->errors()
+                            ], 400);
+        }
+
+        $results = $this->AuthServices->checkCandidateLoginRole($validator, $request);
         return response()->json($results);
     }
 

@@ -11,7 +11,7 @@
 
 
         <!-- Favicon icon-->
-        <link rel="shortcut icon" type="image/png" href="{{url('/')}}/assets/images/logos/favicon.png" onload="this.onload = null;this.rel = 'stylesheet'" />
+        <!--<link rel="shortcut icon" type="image/png" href="{{url('/')}}/assets/images/logos/favicon.png" onload="this.onload = null;this.rel = 'stylesheet'" />-->
 
         <!-- Core Css -->
         <link rel="stylesheet" href="{{url('/')}}/assets/css/styles.css" onload="this.onload = null;this.rel = 'stylesheet'"/>
@@ -46,11 +46,15 @@
         </div>
         <div id="main-wrapper">
             <!-- Sidebar Start -->
-
-            @if(Auth::user()->role == 1)
+ 
+            @if(Auth::user()->role == 1) <!-- Admin -->
                 @include('layouts.sidebar')
-            @else
+            @elseif(Auth::user()->role == 3) <!-- Client -->
                 @include('layouts.sidebar_client')
+            @elseif(Auth::user()->role == 6) <!-- Candidate -->
+                @include('layouts.sidebar_candidate')
+            @else  
+                @include('layouts.sidebar')
             @endif
 
 

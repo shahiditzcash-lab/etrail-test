@@ -6,6 +6,15 @@ use App\Http\Controllers\GeneralController as GeneralController;
 use App\Http\Controllers\MasterController as MasterController;
 use App\Http\Controllers\Masters\CasePackageController as CasePackageController;
 use App\Http\Controllers\HomeController as HomeController;
+
+use App\Http\Controllers\Candidate\DashboardController as CandidateDashboardController;
+use App\Http\Controllers\Candidate\FormController as CandidateFormController;
+use App\Http\Controllers\Candidate\AadharPanController as AadharPanController;
+use App\Http\Controllers\Candidate\PermanentAddressController as PermanentAddressController;
+use App\Http\Controllers\Candidate\PresentAddressController as PresentAddressController;
+use App\Http\Controllers\Candidate\EductionController as EductionController;
+use App\Http\Controllers\Candidate\EmploymentController as EmploymentController;
+
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
 use App\Http\Controllers\VendorsController as VendorsController;
@@ -34,11 +43,12 @@ use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVeri
  */
 Route::get('/', [LoginController::class, 'index'])->name('index');
 Route::get('/login', [LoginController::class, 'index'])->name('index');
-Route::get('/candidate/login', [LoginController::class, 'index'])->name('index');
+Route::get('/candidate/login', [LoginController::class, 'candidate_login'])->name('candidate_login');
 
 Route::get('/account/verify/{id}', [GeneralController::class, 'account_verify'])->name('account_verify');
 
 Route::post('/loginPost', [LoginController::class, 'loginPost'])->name('loginPost');
+Route::post('/candidateLoginPost', [LoginController::class, 'candidateLoginPost'])->name('candidateLoginPost');
 
 Auth::routes();
 
@@ -159,5 +169,15 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('/save_candidate', [InitiatedVerificationController::class, 'save_candidate'])->name('initiate_varification.save_candidate');
         Route::post('/delete_temporary_candidate', [InitiatedVerificationController::class, 'delete_temporary_candidate'])->name('initiate_varification.delete_temporary_candidate');
     });
+});
+
+Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function () {
+    Route::get('/', [CandidateDashboardController::class, 'index'])->name('candidate.dashboard');
+    Route::get('/form/personal_info', [CandidateFormController::class, 'index'])->name('personal_info');
+    Route::get('/form/national_id_verification', [AadharPanController::class, 'index'])->name('national_id_verification');
+    Route::get('/form/permanent_address', [PermanentAddressController::class, 'index'])->name('permanent_address');
+    Route::get('/form/present_address', [PresentAddressController::class, 'index'])->name('present_address');
+    Route::get('/form/education', [EductionController::class, 'index'])->name('education');
+    Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
 });
 

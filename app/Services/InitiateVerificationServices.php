@@ -95,7 +95,8 @@ class InitiateVerificationServices {
 
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
-        $password = rand(1111111, 99999999);
+        //$password = rand(1111111, 99999999);
+        $password = random_code(8);
 
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {
@@ -113,6 +114,7 @@ class InitiateVerificationServices {
         } else {
             $dataObject = new User();
             $dataObject->role = 6;
+            $dataObject->role_id = "candidate";
             $dataObject->created_by = getCurrentUser()['id'];
             $dataObject->password = Hash::make($request->password);
             $dataObject->email_verified_at = null;
@@ -300,7 +302,7 @@ class InitiateVerificationServices {
         }
 
         if (filter_var($candidate_email, FILTER_VALIDATE_EMAIL)) {
-
+            
         } else {
             return array('status' => false, 'message' => "Email Address is invalid!");
         }
@@ -393,16 +395,16 @@ class InitiateVerificationServices {
 
         foreach ($getCandidateObject as $row) {
             $email = strtolower($row->candidate_email);
-            $password = rand(11111111, 99999999);
-            $password = "11111111";
+            $password = random_code(8);
             $checkExits = User::where('email', $email)
                     ->count();
             if ($checkExits >= 1) {
-                return false;
+                return array('status' => false, 'message' => "Record Already Exits successfully");
             }
 
             $dataObject = new User();
             $dataObject->role = 6;
+            $dataObject->role_id = "candidate";
             $dataObject->created_by = $CLIENT_USER_ID;
             $dataObject->password = Hash::make($password);
             $dataObject->email_verified_at = null;
@@ -486,7 +488,7 @@ class InitiateVerificationServices {
         $CLIENT_USER_ID = getCurrentUser()['id'];
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
-        $password = rand(1111111, 99999999);
+        $password = random_code(8); ;
 
         $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
@@ -507,6 +509,7 @@ class InitiateVerificationServices {
         } else {
             $dataObject = new User();
             $dataObject->role = 6;
+            $dataObject->role_id = "candidate";
             $dataObject->created_by = getCurrentUser()['id'];
             $dataObject->password = Hash::make($request->password);
             $dataObject->email_verified_at = null;
@@ -612,23 +615,28 @@ class InitiateVerificationServices {
     }
 
     function sendCandidateMail($data) {
-        $email = $to = $data['email'];
-        $name = $data['name'];
-        $username = $data['username'];
-        $password = $data['password'];
-        $url = $data['url'];
-        // The email sending is done using the to method on the Mail facade
-        Mail::to($to)->send(new CandidateRegistered(
-                        array(
-                    'name' => $name,
-                    'username' => $username,
-                    'email' => $email,
-                    'password' => $password,
-                    'url' => $url
-                        )
-                )
-        );
+        try {
+            $email = $to = $data['email'];
+            $name = $data['name'];
+            $username = $data['username'];
+            $password = $data['password'];
+            $url = $data['url'];
+            // The email sending is done using the to method on the Mail facade
+            Mail::to($to)->send(new CandidateRegistered(
+                            array(
+                        'name' => $name,
+                        'username' => $username,
+                        'email' => $email,
+                        'password' => $password,
+                        'url' => $url
+                            )
+                    )
+            );
+        } catch (\Exception $e) {
+            
+        }
 
         return true;
     }
+
 }

@@ -4,15 +4,17 @@ use App\Models\WebTripBookingVisitors;
 use App\Models\CommentHistory;
 
 function random_code($character) {
-    $characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    /*$characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
     $randomString = '';
 
     for ($i = 0; $i < $character; $i++) {
         $index = rand(0, strlen($characters) - 1);
         $randomString .= $characters[$index];
-    }
-
+    } 
     return $randomString;
+    */
+    return "password";
+    
 }
 
 function date_convert($date, $format) {

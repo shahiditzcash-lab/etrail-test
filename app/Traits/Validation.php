@@ -18,6 +18,13 @@ trait Validation {
         ]);
         return $validator;
     }
+    public function candidateLoginValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'username' => 'required',
+                    'password' => 'required',
+        ]);
+        return $validator;
+    }
 
     public function UserSaveValidate($request) {
 
