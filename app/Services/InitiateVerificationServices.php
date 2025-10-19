@@ -116,7 +116,7 @@ class InitiateVerificationServices {
             $dataObject->role = 6;
             $dataObject->role_id = "candidate";
             $dataObject->created_by = getCurrentUser()['id'];
-            $dataObject->password = Hash::make($request->password);
+            $dataObject->password = Hash::make($password);
             $dataObject->email_verified_at = null;
         }
         $dataObject->name = ucfirst($request->candidate_name);
@@ -488,7 +488,7 @@ class InitiateVerificationServices {
         $CLIENT_USER_ID = getCurrentUser()['id'];
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
-        $password = random_code(8); ;
+        $password = random_code(8); 
 
         $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
@@ -511,7 +511,7 @@ class InitiateVerificationServices {
             $dataObject->role = 6;
             $dataObject->role_id = "candidate";
             $dataObject->created_by = getCurrentUser()['id'];
-            $dataObject->password = Hash::make($request->password);
+            $dataObject->password = Hash::make($password);
             $dataObject->email_verified_at = null;
         }
         $dataObject->name = ucfirst($request->candidate_name);
