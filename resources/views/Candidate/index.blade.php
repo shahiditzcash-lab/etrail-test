@@ -21,7 +21,7 @@
                     </div>
                     <div>
                         <h3 class="fw-semibold">{{Auth::user()->candidate_title}} {{Auth::user()->name}}
-                         </h3>
+                        </h3>
                         <span>Cheers, and happy activities - {{date('M d,Y',strtotime(Auth::user()->created_at))}}</span>
                     </div>
                 </div>
@@ -47,6 +47,7 @@
 @endsection
 
 
+
 @section('js')
 <script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
 <script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
@@ -58,6 +59,7 @@
 setTimeout(function () {
     $('.dashboard_nav').addClass('active');
 }, 20);
+
 
 loadNewCases();
 function loadNewCases() {

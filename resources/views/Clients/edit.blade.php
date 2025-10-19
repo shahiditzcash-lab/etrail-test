@@ -846,6 +846,7 @@ $chro_hr_designation = !empty($results->chro_hr_designation) ? $results->chro_hr
 @endsection
 
 @section('popup_models')
+
 <div class="modal fade" id="LocationModal" tabindex="-1" aria-labelledby="exampleModalLabel1">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

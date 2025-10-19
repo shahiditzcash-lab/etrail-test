@@ -21,7 +21,7 @@
                     </div>
                     <div>
                         <h3 class="fw-semibold">{{Auth::user()->candidate_title}} {{Auth::user()->name}}
-                         </h3>
+                        </h3>
                         <span>Cheers, and happy activities - {{date('M d,Y',strtotime(Auth::user()->created_at))}}</span>
                     </div>
                 </div>
@@ -47,6 +47,102 @@
 @endsection
 
 
+@section('popup_models')
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-md">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="myLargeModalLabel">
+                    Authorized Background Process
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6 style="color:gray;">
+                    Please note that AuthBridge will be conducting your employment background verification on behalf of your employer. Given below is the Authorization letter, where you need to sign to authorize for your background verification. You have right to deny and not sign the Authorization letter if you do not want to allow for verification. You are also required to go through our Privacy Policy.
+                </h6>
+                <ul class="nav nav-pills flex-column flex-sm-row mt-4" role="tablist">
+                    <li class="nav-item flex-sm-fill text-sm-center">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#navpill-11" role="tab">
+                            <span>Type Signature</span>
+                        </a>
+                    </li>
+                    <li class="nav-item flex-sm-fill text-sm-center">
+                        <a class="nav-link" data-bs-toggle="tab" href="#navpill-22" role="tab">
+                            <span>Draw Signature</span>
+                        </a>
+                    </li>
+                    <li class="nav-item flex-sm-fill text-sm-center">
+                        <a class="nav-link" data-bs-toggle="tab" href="#navpill-33" role="tab">
+                            <span>Upload Signature</span>
+                        </a>
+                    </li>
+                </ul>
+                <!-- Tab panes -->
+                <div class="tab-content border mt-2">
+                    <div class="tab-pane active p-3" id="navpill-11" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label for="recipient-name" class="">Your Name:</label>
+                                    <input type="text" class="form-control mt-2" id="location_name" name="location_name" required>
+                                    <small class="form-control-feedback text-danger" id="error-location_name" >
+                                    </small>
+
+                                </div>  
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Virtual Signature</label>
+                                    <textarea id="billing_company_address" name="billing_company_address" class="form-control" ></textarea>
+                                    <small class="form-control-feedback text-danger" id="error-billing_company_address">
+
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane p-3" id="navpill-22" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p>
+                                    Raw denim you probably haven't heard of them jean
+                                    shorts Austin. Nesciunt tofu stumptown aliqua,
+                                    retro synth master cleanse. Mustache cliche
+                                    tempor, williamsburg carles vegan helvetica.
+                                </p>
+                            </div>
+                            <div class="col-md-4">
+                                <img src="../assets/images/blog/blog-img1.jpg" alt="modernize-img" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane p-3" id="navpill-33" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <img src="../assets/images/blog/blog-img3.jpg" alt="modernize-img" class="img-fluid">
+                            </div>
+                            <div class="col-md-8">
+                                <p>
+                                    Raw denim you probably haven't heard of them jean
+                                    shorts Austin. Nesciunt tofu stumptown aliqua,
+                                    retro synth master cleanse. Mustache cliche
+                                    tempor, williamsburg carles vegan helvetica.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn bg-danger-subtle text-danger  waves-effect text-start" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
 @section('js')
 <script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
 <script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
@@ -58,7 +154,9 @@
 setTimeout(function () {
     $('.dashboard_nav').addClass('active');
 }, 20);
-
+setTimeout(function () {
+    $('#staticBackdrop').modal('show');
+}, 2000);
 loadNewCases();
 function loadNewCases() {
     $.ajaxSetup({
