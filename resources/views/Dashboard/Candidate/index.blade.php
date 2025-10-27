@@ -1,10 +1,61 @@
 @extends('layouts.app')
 
 @section('content')
+
+
+<link rel="stylesheet" href="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.css">
+
+
 <style>
     .redirect_url{
         cursor: pointer;
     }
+    .dropzone .dz-preview.dz-error .dz-error-message{
+        display:none !important;
+    }
+    .dropzone .dz-preview .dz-success-mark svg, .dropzone .dz-preview .dz-error-mark svg
+    {
+        display:none !important;
+        width: 54px;
+        height: 54px;
+    }
+    .signature-preview {
+        border: 1px solid #ccc;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Brush Script MT', cursive;
+        font-size: 24px;
+        background-color: #fafafa;
+        border-radius: 5px;
+        font-family: cursive; /* Specifies the desired font family */
+        font-weight: bold; /* Makes the text bold */
+    }
+
+    .modal-footer {
+        display: contents;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        padding: calc(var(--bs-modal-padding) - var(--bs-modal-footer-gap) * .5);
+        background-color: var(--bs-modal-footer-bg);
+        border-top: var(--bs-modal-footer-border-width) solid var(--bs-modal-footer-border-color);
+        border-bottom-right-radius: var(--bs-modal-inner-border-radius);
+        border-bottom-left-radius: var(--bs-modal-inner-border-radius);
+
+    }
+
+    #signature-pad {
+        border: 1px solid #ccc;
+        width: 100%;
+        height: 180px;
+        border-radius: 5px;
+        cursor: crosshair;
+        background: #fafafa;
+    }
+
 </style>
 <div class="body-wrapper">
     <div class="container-fluid">
@@ -85,58 +136,52 @@
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <label for="recipient-name" class="">Your Name:</label>
-                                    <input type="text" class="form-control mt-2" id="location_name" name="location_name" required>
-                                    <small class="form-control-feedback text-danger" id="error-location_name" >
-                                    </small>
-
+                                    <input type="text" class="form-control mt-2" id="type_signature_name" name="type_signature_name" required>
+                                    <small class="form-control-feedback text-danger" id="error-type_signature_name" >
+                                    </small> 
                                 </div>  
                             </div>
+
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <label class="form-label">Virtual Signature</label>
-                                    <textarea id="billing_company_address" name="billing_company_address" class="form-control" ></textarea>
-                                    <small class="form-control-feedback text-danger" id="error-billing_company_address">
+                                    <!--<span id="virtual_signature_name" name="virtual_signature_name" class="form-control"></span>-->
+                                    <div class="signature-preview" id="signature">Signature Preview</div>
 
+                                    <small class="form-control-feedback text-danger" id="error-virtual_signature_name"> 
                                     </small>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="tab-pane p-3" id="navpill-22" role="tabpanel">
-                        <div class="row">
-                            <div class="col-md-8">
-                                <p>
-                                    Raw denim you probably haven't heard of them jean
-                                    shorts Austin. Nesciunt tofu stumptown aliqua,
-                                    retro synth master cleanse. Mustache cliche
-                                    tempor, williamsburg carles vegan helvetica.
-                                </p>
-                            </div>
-                            <div class="col-md-4">
-                                <img src="../assets/images/blog/blog-img1.jpg" alt="modernize-img" class="img-fluid">
+                        <div class="signature-container">
+                            <div class="row" id="draw-content">
+                                <div class="col-md-12" >
+                                    <canvas id="signature-pad"></canvas>
+                                </div>
+                                <div class="col-md-12">
+                                    <button class="btn clear-btn" id="clear-signature">Clear</button> 
+                                </div>
                             </div>
                         </div>
                     </div>
                     <div class="tab-pane p-3" id="navpill-33" role="tabpanel">
                         <div class="row">
-                            <div class="col-md-4">
-                                <img src="../assets/images/blog/blog-img3.jpg" alt="modernize-img" class="img-fluid">
-                            </div>
-                            <div class="col-md-8">
-                                <p>
-                                    Raw denim you probably haven't heard of them jean
-                                    shorts Austin. Nesciunt tofu stumptown aliqua,
-                                    retro synth master cleanse. Mustache cliche
-                                    tempor, williamsburg carles vegan helvetica.
-                                </p>
+                            <div class="col-md-12">
+                                <form action="#" class="dropzone">
+                                    <div class="fallback">
+                                        <input name="file" type="file" />
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn bg-danger-subtle text-danger  waves-effect text-start" data-bs-dismiss="modal">
-                    Close
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" style="margin-bottom: 14px;margin-left: 11px;margin-right: 11px;">
+                    Accept & Continue
                 </button>
             </div>
         </div>
@@ -144,10 +189,10 @@
 </div>
 @endsection
 @section('js')
-<script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
-<script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
 
-<!--<script src="{{url('/')}}/assets/js/dashboards/dashboard.js"></script>-->
+
+<script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>
+
 @endsection
 @section('scripts')
 <script>
@@ -156,184 +201,88 @@ setTimeout(function () {
 }, 20);
 setTimeout(function () {
     $('#staticBackdrop').modal('show');
-}, 2000);
-loadNewCases();
-function loadNewCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#NewCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadNewCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #NewCases').text(data.total);
-        },
-        error: function () {
-            $('#NewCases').text('Error');
-        }
-    });
-}
-loadWIPCases();
-function loadWIPCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#WIPCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadWIPCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #WIPCases').text(data.total);
-        },
-        error: function () {
-            $('#WIPCases').text('Error');
-        }
-    });
-}
-
-loadInTatCases();
-function loadInTatCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#InTatCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadInTatCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #InTatCases').text(data.total);
-        },
-        error: function () {
-            $('#InTatCases').text('Error');
-        }
-    });
-}
-loadOutTatCases();
-function loadOutTatCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#OutTatCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadOutTatCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #OutTatCases').text(data.total);
-        },
-        error: function () {
-            $('#OutTatCases').text('Error');
-        }
-    });
-}
-
-
-loadCompletedCases();
-function loadCompletedCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#CompletedCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadCompletedCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #CompletedCases').text(data.total);
-        },
-        error: function () {
-            $('#CompletedCases').text('Error');
-        }
-    });
-}
-
+}, 1000);
 
 $('.redirect_url').on('click', function () {
     redirect_url = $(this).attr('data-url');
     window.location.href = redirect_url;
 });
 
+$('body').on('keyup', '#type_signature_name', function () {
 
+    var signature = $(this).val();
+    $('#virtual_signature_name').val(signature);
+
+
+    let name = $(this).val().trim();
+    if (name !== '') {
+        $('#signature').text(name);
+    } else {
+        $('#signature').text('Signature Preview');
+    }
+});
 </script>
+
+
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var investments = {
-            series: [
-                {
-                    name: "BTC",
-                    data: [3500, 1000, 4000, 2500, 3500, 1500, 2500, 1900, 3500, 2000, 4500],
-                },
-                {
-                    name: "ETH",
-                    data: [3000, 2100, 3500, 1000, 2000, 1000, 5000, 2000, 1100, 2500, 3300],
-                },
-            ],
-            chart: {
-                fontFamily: "inherit",
-                foreColor: "#adb0bb",
-                height: 325,
-                type: "line",
-                toolbar: {
-                    show: false,
-                },
-            },
-            legend: {
-                show: false,
-            },
-            stroke: {
-                width: 4,
-                curve: "smooth",
-            },
-            grid: {
-                borderColor: "transparent",
-            },
-            colors: ["var(--bs-primary)", "var(--bs-secondary)"],
-            fill: {
-                type: "gradient",
-                gradient: {
-                    shade: "dark",
-                    gradientToColors: ["#6993ff"],
-                    shadeIntensity: 1,
-                    type: "horizontal",
-                    opacityFrom: 1,
-                    opacityTo: 1,
-                    stops: [0, 100, 100, 100],
-                },
-            },
-            markers: {
-                size: 0,
-            },
-            xaxis: {
-                type: 'category',
-                categories: [
-                    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "July", "Aug", "Sept", "Oct", "Nov"
-                ],
-                axisBorder: {
-                    show: false
-                },
-                axisTicks: {
-                    show: false,
-                }
-            },
-            tooltip: {
-                theme: "dark",
-            },
-        };
-        new ApexCharts(document.querySelector("#investments"), investments).render();
+    $(document).ready(function () {
+        // Set current date
+
+
+        // Canvas setup
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        function getPos(event) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top
+            };
+        }
+
+        $(canvas).on('mousedown touchstart', function (e) {
+            drawing = true;
+            const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        });
+
+        $(canvas).on('mousemove touchmove', function (e) {
+            if (!drawing)
+                return;
+            const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = 2;
+            ctx.lineCap = "round";
+            ctx.stroke();
+        });
+
+        $(canvas).on('mouseup mouseleave touchend', function () {
+            drawing = false;
+        });
+
+        // Clear button
+        $('#clear-signature').click(function () {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        // Accept button
+        $('#acceptBtn').click(function () {
+            const dataURL = canvas.toDataURL();
+            if (dataURL === canvas.toDataURL('image/png', 0)) {
+                alert('Please draw your signature before continuing.');
+            } else {
+                alert('Signature captured successfully!');
+                console.log(dataURL); // base64 image data
+            }
+        });
     });
 </script>
+
 @endsection
