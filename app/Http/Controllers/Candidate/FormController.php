@@ -30,7 +30,11 @@ class FormController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index(Request $request) { 
+    public function index(Request $request) {
         return view('Candidate.personal_info');
-    } 
+    }
+
+    public function personal_info_save(Request $request) {
+
+    }
 }

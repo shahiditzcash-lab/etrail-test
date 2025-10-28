@@ -83,11 +83,11 @@
                         <h5 class="card-title text-primary">Dear {{Auth::user()->candidate_title}}&nbsp;{{Auth::user()->name}}&nbsp;&nbsp;&nbsp;! 🎉</h5>
                         <p class="mt-3">We are committed to ensuring a smooth and efficient verification process for you.</p>
                         <p>Please make sure to fill in all the necessary details accurately and upload the required documents promptly.</p>
-                        <p>If you have any questions or need assistance, feel free to contact our support team.</p> 
+                        <p>If you have any questions or need assistance, feel free to contact our support team.</p>
                         <a href="{{url('/')}}/candidate/form/personal_info"><button class="btn btn-primary">Click  here to start fill out form! 🚀</button></a>
                     </div>
                 </div>
-            </div>  
+            </div>
 
         </div>
         <!--  Row 1 -->
@@ -106,8 +106,9 @@
                 <h4 class="modal-title" id="myLargeModalLabel">
                     Authorized Background Process
                 </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <!--<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
             </div>
+
             <div class="modal-body">
                 <h6 style="color:gray;">
                     Please note that AuthBridge will be conducting your employment background verification on behalf of your employer. Given below is the Authorization letter, where you need to sign to authorize for your background verification. You have right to deny and not sign the Authorization letter if you do not want to allow for verification. You are also required to go through our Privacy Policy.
@@ -130,16 +131,17 @@
                     </li>
                 </ul>
                 <!-- Tab panes -->
+
                 <div class="tab-content border mt-2">
                     <div class="tab-pane active p-3" id="navpill-11" role="tabpanel">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <label for="recipient-name" class="">Your Name:</label>
-                                    <input type="text" class="form-control mt-2" id="type_signature_name" name="type_signature_name" required>
+                                    <input type="text" class="form-control mt-2" id="type_signature_name" name="type_signature_name" required value="{{$userProfile->signature_type}}">
                                     <small class="form-control-feedback text-danger" id="error-type_signature_name" >
-                                    </small> 
-                                </div>  
+                                    </small>
+                                </div>
                             </div>
 
                             <div class="col-md-12">
@@ -148,7 +150,7 @@
                                     <!--<span id="virtual_signature_name" name="virtual_signature_name" class="form-control"></span>-->
                                     <div class="signature-preview" id="signature">Signature Preview</div>
 
-                                    <small class="form-control-feedback text-danger" id="error-virtual_signature_name"> 
+                                    <small class="form-control-feedback text-danger" id="error-virtual_signature_name">
                                     </small>
                                 </div>
                             </div>
@@ -160,30 +162,34 @@
                                 <div class="col-md-12" >
                                     <canvas id="signature-pad"></canvas>
                                 </div>
-                                <div class="col-md-12">
-                                    <button class="btn clear-btn" id="clear-signature">Clear</button> 
-                                </div>
+<!--                                <div class="col-md-12">
+                                    <button class="btn clear-btn" id="clear-signature">Clear</button>
+                                </div>-->
                             </div>
                         </div>
                     </div>
                     <div class="tab-pane p-3" id="navpill-33" role="tabpanel">
                         <div class="row">
                             <div class="col-md-12">
-                                <form action="#" class="dropzone">
+                                <meta name="csrf-token" content="{{ csrf_token() }}">
+
+                                <div class="dropzone"  >
+
                                     <div class="fallback">
-                                        <input name="file" type="file" />
+                                        <input name="signature_file" type="file" id="signature_file" />
                                     </div>
-                                </form>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" style="margin-bottom: 14px;margin-left: 11px;margin-right: 11px;">
+                <button type="button" class="btn btn-primary" id="accept_and_continuee"   style="margin-bottom: 14px;margin-left: 11px;margin-right: 11px;">
                     Accept & Continue
                 </button>
             </div>
+
         </div>
     </div>
 </div>
@@ -192,35 +198,51 @@
 
 
 <script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>
+<script src="{{url('/')}}/assets/js/plugins/toastr-init.js"></script>
+<script src="{{url('/')}}/assets/libs/sweetalert2/dist/sweetalert2.min.js"></script>
+<script src="{{url('/')}}/assets/js/forms/sweet-alert.init.js"></script>
 
 @endsection
 @section('scripts')
+
+
+
+@if(!empty($userProfile->signature_type) && !empty($userProfile->signature_file))
+
+@else
 <script>
 setTimeout(function () {
-    $('.dashboard_nav').addClass('active');
-}, 20);
-setTimeout(function () {
     $('#staticBackdrop').modal('show');
-}, 1000);
-
-$('.redirect_url').on('click', function () {
-    redirect_url = $(this).attr('data-url');
-    window.location.href = redirect_url;
-});
-
-$('body').on('keyup', '#type_signature_name', function () {
-
-    var signature = $(this).val();
-    $('#virtual_signature_name').val(signature);
+}, 500);
+</script>
+@endif
+<script>
+    setTimeout(function () {
+        $('.dashboard_nav').addClass('active');
+    }, 20);
 
 
-    let name = $(this).val().trim();
-    if (name !== '') {
-        $('#signature').text(name);
-    } else {
-        $('#signature').text('Signature Preview');
+    $('.redirect_url').on('click', function () {
+        redirect_url = $(this).attr('data-url');
+        window.location.href = redirect_url;
+    });
+
+    $('body').on('keyup', '#type_signature_name', function () {
+        signature_name()
+    });
+    signature_name()
+    function signature_name() {
+        var signature = $('#type_signature_name').val();
+        $('#virtual_signature_name').val(signature);
+
+
+        let name = $('#type_signature_name').val().trim();
+        if (name !== '') {
+            $('#signature').text(name);
+        } else {
+            $('#signature').text('Signature Preview');
+        }
     }
-});
 </script>
 
 
@@ -283,6 +305,70 @@ $('body').on('keyup', '#type_signature_name', function () {
             }
         });
     });
+
+</script>
+
+
+<script>
+    $('body').on('click', '#accept_and_continuee', function () {
+        type_signature_name = $('#type_signature_name').val();
+        signature_file = $('#signature_file').val();
+
+        if (!type_signature_name) {
+            toastr.error("Please Enter Signature Type", "");
+            return false;
+        }
+        if (!signature_file) {
+            toastr.error("Please upload Signature", "");
+            return false;
+        }
+
+        var fileInput = $('#signature_file')[0];
+
+
+        var formData = new FormData();
+
+        if ($('#signature_file').val()) {
+            var file = fileInput.files[0]; // ✅ Get the file object
+            formData.append("signature_file", file); // ✅ Append file to FormData
+
+        }
+        formData.append('type_signature_name', type_signature_name);
+
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        $.ajax({
+            type: 'POST',
+            url: "{{url('/')}}/candidate/save_signature",
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+            success: (data) => {
+
+                if (data.status == true) {
+                    toastr.success(data.message, "");
+
+                } else {
+                    toastr.error(data.message, "");
+                    return false;
+                }
+                setTimeout(function () {
+                    window.location.reload()
+                }, 1000);
+            },
+            error: function (data) {
+
+            }
+        });
+
+    });
+
+
 </script>
 
 @endsection

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Candidate;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+//*************Model****************************
+use App\Models\UserProfile;
 //*************Services****************************
 use App\Services\DashboardServices;
 
@@ -32,41 +34,49 @@ class DashboardController extends Controller {
      */
     public function index(Request $request) {
 
-        return view('Dashboard.Candidate.index');
+        $data['userProfile'] = getCurrentUserProfile();
+
+        return view('Dashboard.Candidate.index',$data);
     }
 
-    public function loadNewCases(Request $request) {
+    public function save_signature(Request $request) {
 
-        $results = $this->DashboardServices->NewCases($request);
-
-        return response()->json($results);
+          $results = $this->DashboardServices->SaveSignature($request);
+           return response()->json($results);
     }
 
-    public function loadWIPCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadInTatCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadOutTatCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
-
-    public function loadCompletedCases() {
-
-        echo json_encode(array('status' => true, 'total' => 0));
-        die();
-        //return view('Dashboard.index');
-    }
+//    public function loadNewCases(Request $request) {
+//
+//        $results = $this->DashboardServices->NewCases($request);
+//
+//        return response()->json($results);
+//    }
+//
+//    public function loadWIPCases() {
+//
+//        echo json_encode(array('status' => true, 'total' => 0));
+//        die();
+//        //return view('Dashboard.index');
+//    }
+//
+//    public function loadInTatCases() {
+//
+//        echo json_encode(array('status' => true, 'total' => 0));
+//        die();
+//        //return view('Dashboard.index');
+//    }
+//
+//    public function loadOutTatCases() {
+//
+//        echo json_encode(array('status' => true, 'total' => 0));
+//        die();
+//        //return view('Dashboard.index');
+//    }
+//
+//    public function loadCompletedCases() {
+//
+//        echo json_encode(array('status' => true, 'total' => 0));
+//        die();
+//        //return view('Dashboard.index');
+//    }
 }

@@ -179,5 +179,11 @@ Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function ()
     Route::get('/form/present_address', [PresentAddressController::class, 'index'])->name('present_address');
     Route::get('/form/education', [EductionController::class, 'index'])->name('education');
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
+
+
+    Route::post('/save_signature', [CandidateDashboardController::class, 'save_signature'])->name('save_signature');
+    Route::post('/personal_info_save', [CandidateFormController::class, 'personal_info_save'])->name('personal_info_save');
+
+
 });
 

@@ -16,14 +16,15 @@
                         <div class="card-header text-bg-primary">
                             <h4 class="text-white"> Personal Info </h4>
                         </div>
-                        <form action="{{url('/')}}/candidate/save" method="post" id="save_form" enctype="multipart/form-data">
+                        <form action="{{url('/')}}/candidate/personal_info_save" method="post" id="save_form" enctype="multipart/form-data">
+                               @csrf
                             <div>
                                 <div class="card-body">
                                     <!--<h4 class="card-title">Person Info</h4>-->
                                     <div class="row pt-3">
                                         <div class="col-md-4">
                                             <div class="mb-3">
-                                                <label class="form-label" for="name">Title : <span class="text-danger">*</span>
+                                                <label class="form-label" for="name">Title   <span class="text-danger">*</span>
                                                 </label>
                                                 <select class="form-control" name="candidate_title" id="candidate_title" aria-invalid="false">
                                                     <option value="Mr.">Mr.</option>
@@ -52,7 +53,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="mb-3">
-                                                <label class="form-label">Email</label>
+                                                <label class="form-label">Email <span class="text-danger">*</span></label>
                                                 <input type="text" id="email" name="email" class="form-control" placeholder="Email">
                                                 <small class="form-control-feedback text-danger" id="error-email">
 
@@ -63,19 +64,19 @@
                                         <div class="col-md-4">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Date of Birth</label>
-                                                <input type="date" id="birthday" name="birthday" class="form-control" placeholder="Ex:XXXXXXXXX"> 
+                                                <input type="date" id="birthday" name="birthday" class="form-control" placeholder="Ex:XXXXXXXXX">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Mobile Number</label>
-                                                <input type="date" id="mobile_number" name="mobile_number" class="form-control" placeholder="Ex:XXXXXXXXX"> 
+                                                <input type="date" id="mobile_number" name="mobile_number" class="form-control" placeholder="Ex:XXXXXXXXX">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Alternative Mobile Number</label>
-                                                <input type="date" id="alernative_mobile" name="alernative_mobile" class="form-control" placeholder="Ex:XXXXXXXXX"> 
+                                                <input type="date" id="alernative_mobile" name="alernative_mobile" class="form-control" placeholder="Ex:XXXXXXXXX">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -86,7 +87,7 @@
                                                     <option value="1">Male</option>
                                                     <option value="2" selected="selected">Female</option>
                                                 </select>
-                                                <small class="form-control-feedback text-danger" id="error-gender"> 
+                                                <small class="form-control-feedback text-danger" id="error-gender">
                                                 </small>
                                             </div>
                                         </div>
@@ -94,13 +95,13 @@
                                             <div class="mb-3">
                                                 <label class="form-label">Profile Image</label>
                                                 <input class="form-control" type="file" name="profile_image" id="profile_image" accept="image/png, image/gif, image/jpeg">
-                                                <small class="form-control-feedback text-danger" id="error-profile_image"> 
+                                                <small class="form-control-feedback text-danger" id="error-profile_image">
                                                 </small>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div>
-                                                <img id="previewImage" src="" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;display:none;"> 
+                                                <img id="previewImage" src="" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;display:none;">
                                             </div>
                                         </div>
                                         <div class="col-md-12">
@@ -109,7 +110,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-actions"> 
+                                <div class="form-actions">
                                     <div class="card-body border-top" style="float:right;">
                                         <button type="submit" class="btn btn-primary" id="submit_button" name="submit_button">
                                             Save
@@ -157,117 +158,50 @@ $('#profile_image').on('change', function() {
     }
 });
 
-/*
-loadNewCases();
-function loadNewCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#NewCases').html(small_spinner());
+
+$('#save_form').on('submit', (function (e) {
+    e.preventDefault();
+
+
+
+    var id = $('#edit_id').val();
+    var formData = new FormData(this);
+    $('#submit_button').attr('disabled', true);
+    $('#submit_button').html(spinner());
+    //Ajax functionality here
     $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadNewCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #NewCases').text(data.total);
+        url: $(this).attr('action'),
+        type: "post",
+        data: formData,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+        success: function (data) {
+            console.log(data);
+            $('#submit_button').attr('disabled', false);
+            $('#submit_button').html("Save");
+            if (data.status == false) {
+                toastr.error(data.message, "");
+                return false;
+            } else {
+                toastr.success("Record Saved Successfully", "");
+
+                setTimeout(function(){
+                    window.location.href="{{url('/products')}}";
+                },2000);
+
+
+            }
         },
-        error: function () {
-            $('#NewCases').text('Error');
-        }
-    });
-}
-loadWIPCases();
-function loadWIPCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#WIPCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadWIPCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #WIPCases').text(data.total);
-        },
-        error: function () {
-            $('#WIPCases').text('Error');
-        }
-    });
-}
+        error: function (data) {
+            // disabled_false_button('#submit_button');
+            $('#submit_button').html("Save");
+            console.log(data);
+             toastr.error("Something went wrong!", "");
+            $('#submit_button').attr('disabled', false);
 
-loadInTatCases();
-function loadInTatCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
-    });
-    $('#InTatCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadInTatCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #InTatCases').text(data.total);
-        },
-        error: function () {
-            $('#InTatCases').text('Error');
-        }
-    });
-}
-loadOutTatCases();
-function loadOutTatCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#OutTatCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadOutTatCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #OutTatCases').text(data.total);
-        },
-        error: function () {
-            $('#OutTatCases').text('Error');
-        }
-    });
-}
-
-
-loadCompletedCases();
-function loadCompletedCases() {
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-    $('#CompletedCases').html(small_spinner());
-    $.ajax({
-        type: 'POST',
-        url: "{{ url('/admin/dashboard/loadCompletedCases') }}",
-        dataType: "json",
-        success: (data) => {
-            $('.owl-item.active #CompletedCases').text(data.total);
-        },
-        error: function () {
-            $('#CompletedCases').text('Error');
-        }
-    });
-}
-
-
-$('.redirect_url').on('click', function () {
-    redirect_url = $(this).attr('data-url');
-    window.location.href = redirect_url;
-});
-*/
-
-</script> 
+    }); // ajax end
+}));
+</script>
 @endsection
