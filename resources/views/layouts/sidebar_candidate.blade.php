@@ -41,7 +41,7 @@
                         </span>
                         <span class="hide-menu">Personal Info</span>
                     </a>
-                </li> 
+                </li>
                 <li class="sidebar-item">
                     <a class="sidebar-link  national_id_nav" href="{{url('candidate/form/national_id_verification')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -49,7 +49,7 @@
                         </span>
                         <span class="hide-menu">National ID Verification</span>
                     </a>
-                </li> 
+                </li>
                 <li class="sidebar-item">
                     <a class="sidebar-link  parmanent_address_nav" href="{{url('candidate/form/permanent_address')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -57,7 +57,7 @@
                         </span>
                         <span class="hide-menu">Permanent Address</span>
                     </a>
-                </li> 
+                </li>
                 <li class="sidebar-item">
                     <a class="sidebar-link  present_address_nav" href="{{url('candidate/form/present_address')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -65,15 +65,15 @@
                         </span>
                         <span class="hide-menu">Present Address</span>
                     </a>
-                </li> 
+                </li>
                 <li class="sidebar-item">
-                    <a class="sidebar-link  eduction_nav" href="{{url('candidate/form/education')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  education_nav" href="{{url('candidate/form/education')}}"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-aperture"></i>
                         </span>
-                        <span class="hide-menu">Eduction</span>
+                        <span class="hide-menu">Education</span>
                     </a>
-                </li> 
+                </li>
                 <li class="sidebar-item">
                     <a class="sidebar-link  employment_nav" href="{{url('candidate/form/employment')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -81,7 +81,7 @@
                         </span>
                         <span class="hide-menu">Employment</span>
                     </a>
-                </li> 
+                </li>
             </ul>
         </nav>
 

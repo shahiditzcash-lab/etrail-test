@@ -5,24 +5,27 @@ namespace App\Http\Controllers\Candidate;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+//*************Model****************************
+use App\Models\User;
+use App\Models\UserProfile;
 //*************Services****************************
-use App\Services\DashboardServices;
+use App\Services\CandidateFormServices;
 
 //*************Traits****************************
 
 
 class FormController extends Controller {
 
-    protected $DashboardServices;
+    protected $CandidateFormServices;
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct(DashboardServices $DashboardServices) {
+    public function __construct(CandidateFormServices $CandidateFormServices) {
         $this->middleware('candidate');
-        $this->DashboardServices = $DashboardServices;
+        $this->CandidateFormServices = $CandidateFormServices;
     }
 
     /**
@@ -31,10 +34,20 @@ class FormController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index(Request $request) {
-        return view('Candidate.personal_info');
+
+        $user_id = Auth::user()->id;
+
+        $data['user'] = Auth::user();
+        $data['user_profile'] = UserProfile::where('user_id', $user_id)->first();
+
+        return view('Candidate.personal_info', $data);
     }
 
     public function personal_info_save(Request $request) {
 
+       
+        $results = $this->CandidateFormServices->save_personal_info($request);
+        return response()->json($results);
     }
+
 }

@@ -5,24 +5,27 @@ namespace App\Http\Controllers\Candidate;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
+//*************Models****************************
+use App\Models\CandidateInfo;
 //*************Services****************************
-use App\Services\DashboardServices;
-
+use App\Services\CandidateFormServices;
 //*************Traits****************************
-
+use \App\Traits\Validation;
 
 class AadharPanController extends Controller {
 
-    protected $DashboardServices;
+    protected $CandidateFormServices;
+
+    use Validation;
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct(DashboardServices $DashboardServices) {
+    public function __construct(CandidateFormServices $CandidateFormServices) {
         $this->middleware('candidate');
-        $this->DashboardServices = $DashboardServices;
+        $this->CandidateFormServices = $CandidateFormServices;
     }
 
     /**
@@ -30,7 +33,27 @@ class AadharPanController extends Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index(Request $request) { 
-        return view('Candidate.aadhar_pan_verification');
-    } 
+    public function index(Request $request) {
+
+        $data['user_id'] = $user_id = Auth::user()->id;
+
+        $data['results'] = CandidateInfo::where('user_id', $user_id)->first();
+ 
+        return view('Candidate.aadhar_pan_verification', $data);
+    }
+
+    public function national_ID_save(Request $request) {
+
+        $validator = $this->NationalIDValidate($request);
+
+        if ($validator->fails()) {
+            return response()->json([
+                        'status' => 'error',
+                        'errors' => $validator->errors()
+                            ], 400);
+        }
+
+        $results = $this->CandidateFormServices->national_ID_save($request);
+        return response()->json($results);
+    }
 }

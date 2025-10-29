@@ -29,6 +29,29 @@
 
 @section('content')
 
+<?php
+$country_id = !empty($results->per_country_id) ? $results->per_country_id : 0;
+
+$state_id = !empty($results->per_state_id) ? $results->per_state_id : '';
+$city_id = !empty($results->per_city_id) ? $results->per_city_id : '';
+$postal_code = !empty($results->per_postal_code) ? $results->per_postal_code : '';
+
+$parmanent_address = !empty($results->per_parmanent_address) ? trim($results->per_parmanent_address) : '';
+$residence_from = !empty($results->per_residence_from) ? $results->per_residence_from : '';
+$residence_till_date = !empty($results->per_residence_till_date) ? 'checked' : '';
+$police_station = !empty($results->per_police_station) ? $results->per_police_station : '';
+$additional_landmark = !empty($results->per_additional_landmark) ? $results->per_additional_landmark : '';
+
+$ownership_status = !empty($results->per_ownership_status) ? $results->per_ownership_status : '';
+$description = !empty($results->per_description) ? $results->per_description : '';
+$address_proof = !empty($results->pre_address_proof) ? url('/')."/".$results->pre_address_proof : '';
+$address_proof_dispaly="display:none;";
+if($address_proof){
+    $address_proof_dispaly="";
+}
+
+?>
+
 <div class="body-wrapper">
     <div class="container-fluid">
         <div class="datatables">
@@ -39,7 +62,8 @@
                         <div class="card-header text-bg-primary">
                             <h4 class="text-white">Permanent Address</h4>
                         </div>
-                        <form action="{{url('/')}}/candidate/save" method="post" id="save_form" enctype="multipart/form-data">
+                        <form action="{{url('/')}}/candidate/parmanent_address_save" method="post" id="save_form" enctype="multipart/form-data">
+                            @csrf
                             <div>
                                 <div class="card-body">
                                     <!--<h4 class="card-title">Aadhar Card</h4>-->
@@ -47,13 +71,13 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Country</label>
-                                                <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
+                                                <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" required="">
                                                     <option value="0">--Select Country--</option>
                                                     @foreach($country as $row)
                                                     <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
                                                     @endforeach
                                                 </select>
-                                                <small class="form-control-feedback text-danger" id="error-country_id" >
+                                                <small class="form-control-feedback text-danger error-reset" id="error-country_id" >
 
                                                 </small>
                                             </div>
@@ -61,9 +85,9 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">State</label>
-                                                <select class="select2 form-control" id="state_id" name="state_id"   >
+                                                <select class="select2 form-control" id="state_id" name="state_id"   required="">
                                                 </select>
-                                                <small class="form-control-feedback text-danger" id="error-state_id" >
+                                                <small class="form-control-feedback text-danger error-reset" id="error-state_id" >
 
                                                 </small>
                                             </div>
@@ -71,9 +95,9 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="city_id" name="city_id"   >
+                                                <select class="select2 form-control"  id="city_id" name="city_id"   required="">
                                                 </select>
-                                                <small class="form-control-feedback text-danger" id="error-city_id" >
+                                                <small class="form-control-feedback text-danger error-reset" id="error-city_id" >
 
                                                 </small>
                                             </div>
@@ -83,8 +107,8 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Postal Code</label>
-                                                <input  type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" >
-                                                <small class="form-control-feedback text-danger" id="error-postal_code" >
+                                                <input value="{{$postal_code}}"  type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" required="" maxlength="6">
+                                                <small class="form-control-feedback text-danger error-reset" id="error-postal_code" >
 
                                                 </small>
                                             </div>
@@ -93,7 +117,7 @@
                                         <div class="col-md-12">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Parmanent Address<span class="text-danger">*</span></label>
-                                                <textarea id="paramanent_address" name="paramanent_address" class="form-control required" placeholder="Paramanent Address" required=""></textarea>
+                                                <textarea id="parmanent_address" name="parmanent_address" class="form-control required" placeholder="Paramanent Address" required="">{{$parmanent_address}}</textarea>
                                                 <small class="text-danger">use only("/") Dont use any special character(\,@,$,%,^,') In Address</small>
                                             </div>
                                         </div>
@@ -101,72 +125,72 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Residence From<span class="text-danger">*</span></label>
-                                                <input type="date" id="resigence_from" name="resigence_from" class="form-control required" placeholder="Resigence From" required="">
+                                                <input value="{{$residence_from}}"  type="date" id="residence_from" name="residence_from" class="form-control required" placeholder="Residence From" required="">
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div class="col-md-2">
                                             <div class="mb-3">
-                                                <label class="form-label" for="email">Till Date</label><br/>                                                 
+                                                <label class="form-label" for="email">Till Date</label><br/>
                                                 <div class="form-check form-check-inline">
-                                                    <input class="form-check-input success" id="till_date" name="till_date" type="checkbox">
+                                                    <input class="form-check-input success" id="till_date" name="till_date" type="checkbox" {{$residence_till_date}}/>
                                                 </div>
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Police Station<span class="text-danger">*</span></label>
-                                                <input type="text" id="police_station" name="police_station" class="form-control required" placeholder="Additional Landmark" required="">
+                                                <input value="{{$police_station}}"  type="text" id="police_station" name="police_station" class="form-control required" placeholder="Additional Landmark" required="">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Additional Landmark<span class="text-danger">*</span></label>
-                                                <input type="text" id="additional_landmark" name="additional_landmark" class="form-control required" placeholder="Additional Landmark" required="">
+                                                <input  value="{{$additional_landmark}}" type="text" id="additional_landmark" name="additional_landmark" class="form-control required" placeholder="Additional Landmark" >
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Ownership Status<span class="text-danger">*</span></label>
-                                                 <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
+                                                <select class="select2 form-control" id="ownership_status" name="ownership_status" placeholder="Ownership" >
                                                     <option value="0">--Select Ownership--</option>
-                                                    <option value="Owned">Owned</option>
-                                                    <option value="rental">Rental</option>
-                                                    <option value="accommodate">Accommodate</option>
-                                                    <option value="Other">Other</option>
-                                                    
+                                                    <option value="Owned" @if($ownership_status == 'Owned') selected="selected" @endif>Owned</option>
+                                                    <option value="Rental" @if($ownership_status == 'Rental') selected="selected" @endif>Rental</option>
+                                                    <option value="Accommodate" @if($ownership_status == 'Accommodate') selected="selected" @endif>Accommodate</option>
+                                                    <option value="Other" @if($ownership_status == 'Other') selected="selected" @endif>Other</option>
+
                                                 </select>
                                             </div>
                                         </div>
-                                        
+
                                         <div class="col-md-5">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Address Proof (jpg,png,jpeg, only)</label>
-                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg"> 
+                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div>
                                                 <label class="form-label">Preview Image</label><br/>
-                                                <img id="AddressProofPreviewImage" src="" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;display:none;"> 
+                                                <img id="AddressProofPreviewImage" src="{{$address_proof}}" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;{{$address_proof_dispaly}};">
                                             </div>
                                         </div>
                                         <div class="col-md-12">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">Description<span class="text-danger">*</span></label>
-                                                <textarea id="description" name="description" class="form-control required" placeholder="Description" required=""></textarea>
-                                             </div>
+                                                <textarea id="description" name="description" class="form-control required" placeholder="Description">{{$description}}</textarea>
+                                            </div>
                                         </div>
-                                        
-                                         
-                                        
-                                         
+
+
+
+
                                         <div class="col-md-12">
                                             <div id="error_message"></div>
-                                        </div> 
-                                    </div> 
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="form-actions"> 
+                                <div class="form-actions">
                                     <div class="card-body border-top" style="float:right;">
                                         <button type="submit" class="btn btn-primary" id="submit_button" name="submit_button">
                                             Save
@@ -207,6 +231,65 @@ setTimeout(function () {
     $('.parmanent_address_nav').addClass('active');
 }, 200);
 
+
+$('#save_form').on('submit', (function (e) {
+    e.preventDefault();
+
+
+
+    var id = $('#edit_id').val();
+    var formData = new FormData(this);
+    $('#submit_button').attr('disabled', true);
+    $('#submit_button').html(spinner());
+    //Ajax functionality here
+    $('.error-reset').text(''); // clear old errors
+
+    $.ajax({
+        url: $(this).attr('action'),
+        type: "post",
+        data: formData,
+        dataType: 'json',
+        contentType: false,
+        processData: false,
+        success: function (data) {
+            console.log(data);
+            $('#submit_button').attr('disabled', false);
+            $('#submit_button').html("Save");
+
+
+
+            if (data.status == false) {
+                toast_error(data.message);
+                return false;
+            } else {
+                toast_success(data.message);
+                setTimeout(function () {
+                    //window.location.href="{{url('/products')}}";
+                }, 2000);
+            }
+        },
+        error: function (xhr) {
+            $('#submit_button').html("Save");
+
+            $('#submit_button').attr('disabled', false);
+            if (xhr.status === 400) {
+                toast_error("Validation Error");
+
+
+                let errors = xhr.responseJSON.errors;
+                $.each(errors, function (key, value) {
+
+                    $('#error-' + key).html(value[0]);
+
+
+                    //   toastr.error(value[0], "");
+                });
+            }
+        }
+    });
+}));
+
+
 $('#address_proof').on('change', function () {
     var file = this.files[0]; // Get the selected file
     if (file) {
@@ -220,8 +303,8 @@ $('#address_proof').on('change', function () {
     }
 });
 
-var selected_state_id = "";
-var selected_city_id = "";
+var selected_state_id = "{{$state_id}}";
+var selected_city_id = "{{$city_id}}";
 
 $('body').on('change', '#country_id', function () {
     load_state();
@@ -284,5 +367,5 @@ function load_city() {
     });
 }
 
-</script> 
+</script>
 @endsection

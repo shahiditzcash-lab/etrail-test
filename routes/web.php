@@ -6,7 +6,6 @@ use App\Http\Controllers\GeneralController as GeneralController;
 use App\Http\Controllers\MasterController as MasterController;
 use App\Http\Controllers\Masters\CasePackageController as CasePackageController;
 use App\Http\Controllers\HomeController as HomeController;
-
 use App\Http\Controllers\Candidate\DashboardController as CandidateDashboardController;
 use App\Http\Controllers\Candidate\FormController as CandidateFormController;
 use App\Http\Controllers\Candidate\AadharPanController as AadharPanController;
@@ -14,7 +13,6 @@ use App\Http\Controllers\Candidate\PermanentAddressController as PermanentAddres
 use App\Http\Controllers\Candidate\PresentAddressController as PresentAddressController;
 use App\Http\Controllers\Candidate\EductionController as EductionController;
 use App\Http\Controllers\Candidate\EmploymentController as EmploymentController;
-
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
 use App\Http\Controllers\VendorsController as VendorsController;
@@ -173,16 +171,24 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
 
 Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function () {
     Route::get('/', [CandidateDashboardController::class, 'index'])->name('candidate.dashboard');
+    Route::post('/save_signature', [CandidateDashboardController::class, 'save_signature'])->name('save_signature');
+
     Route::get('/form/personal_info', [CandidateFormController::class, 'index'])->name('personal_info');
+    Route::post('/personal_info_save', [CandidateFormController::class, 'personal_info_save'])->name('personal_info_save');
+
     Route::get('/form/national_id_verification', [AadharPanController::class, 'index'])->name('national_id_verification');
+    Route::post('/national_ID_save', [AadharPanController::class, 'national_ID_save'])->name('national_ID_save');
+
     Route::get('/form/permanent_address', [PermanentAddressController::class, 'index'])->name('permanent_address');
+    Route::post('/parmanent_address_save', [PermanentAddressController::class, 'parmanent_address_save'])->name('parmanent_address_save');
+
     Route::get('/form/present_address', [PresentAddressController::class, 'index'])->name('present_address');
+    Route::post('/present_address_save', [PresentAddressController::class, 'present_address_save'])->name('present_address_save');
+
+
     Route::get('/form/education', [EductionController::class, 'index'])->name('education');
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
 
-
-    Route::post('/save_signature', [CandidateDashboardController::class, 'save_signature'])->name('save_signature');
-    Route::post('/personal_info_save', [CandidateFormController::class, 'personal_info_save'])->name('personal_info_save');
 
 
 });

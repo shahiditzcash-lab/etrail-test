@@ -18,6 +18,7 @@ trait Validation {
         ]);
         return $validator;
     }
+
     public function candidateLoginValidate($request) {
         $validator = Validator::make($request->all(), [
                     'username' => 'required',
@@ -130,6 +131,27 @@ trait Validation {
             $data['password'] = 'required';
         }
         $validator = Validator::make($request->all(), $data);
+        return $validator;
+    }
+
+    public function NationalIDValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'addhar_card_number' => 'required|digits:12',
+                    'pan_card_number' => 'required|size:10',
+        ]);
+        return $validator;
+    }
+
+    public function PermanentAddressValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'postal_code' => 'required|digits:6'
+        ]);
+        return $validator;
+    }
+    public function PresentAddressValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'postal_code' => 'required|digits:6'
+        ]);
         return $validator;
     }
 }

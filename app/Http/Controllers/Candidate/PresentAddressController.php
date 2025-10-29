@@ -7,25 +7,27 @@ use Illuminate\Http\Request;
 use Auth;
 //*************Model****************************
 use App\Models\CountryMaster;
+use App\Models\CandidateInfo;
 //*************************************************
 //*************Services****************************
-use App\Services\DashboardServices;
-
+use App\Services\CandidateFormServices;
 //*************Traits****************************
-
+use \App\Traits\Validation;
 
 class PresentAddressController extends Controller {
 
-    protected $DashboardServices;
+    protected $CandidateFormServices;
+
+    use Validation;
 
     /**
      * Create a new controller instance.
      *
      * @return void
      */
-    public function __construct(DashboardServices $DashboardServices) {
+    public function __construct(CandidateFormServices $CandidateFormServices) {
         $this->middleware('candidate');
-        $this->DashboardServices = $DashboardServices;
+        $this->CandidateFormServices = $CandidateFormServices;
     }
 
     /**
@@ -38,7 +40,22 @@ class PresentAddressController extends Controller {
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['country_id'] = '';
 
-        return view('Candidate.present_address',$data);
+        $data['user_id'] = $user_id = Auth::user()->id;
+        $data['results'] = CandidateInfo::where('user_id', $user_id)->first();
+
+        return view('Candidate.present_address', $data);
     }
 
+    public function present_address_save(Request $request) {
+        $validator = $this->PresentAddressValidate($request);
+        if ($validator->fails()) {
+            return response()->json([
+                        'status' => 'error',
+                        'errors' => $validator->errors()
+                            ], 400);
+        }
+
+        $results = $this->CandidateFormServices->present_address_save($request);
+        return response()->json($results);
+    }
 }

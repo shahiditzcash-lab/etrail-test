@@ -68,7 +68,7 @@
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Roll No./Seat No. <span style="color:red">*</span></label>
-                                                <input type="text" id="roll_no" class="form-control" placeholder="Roll No./Seat No." required="" name="roll_no"> 
+                                                <input type="text" id="roll_no" class="form-control" placeholder="Roll No./Seat No." required="" name="roll_no">
                                             </div>
                                         </div>
 
@@ -102,7 +102,7 @@
                                                     @endfor
                                                 </select>
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label">Batch End<span style="color:red">*</span></label>
@@ -112,13 +112,13 @@
                                                     @endfor
                                                 </select>
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">College Name<span class="text-danger">*</span></label>
                                                 <input type="text" id="college_name" name="college_name" class="form-control required" placeholder="College Name" required="">
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div class="col-md-3">
                                             <div class="mb-3">
                                                 <label class="form-label" for="email">University Name/Board Name<span class="text-danger">*</span></label>
@@ -139,30 +139,30 @@
                                         <div class="col-md-3">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Upload Degree (jpg, png, jpeg only)</label>
-                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg"> 
+                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Upload Marksheet (jpg, png, jpeg only)</label>
-                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg"> 
+                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg">
                                             </div>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="mb-3 "> <!--has-danger-->
                                                 <label class="form-label">Upload T.C./Migration Certificate</label>
-                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg"> 
+                                                <input type="file" id="address_proof" name="address_proof" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" accept="image/png, image/gif, image/jpeg">
                                             </div>
                                         </div>
-                                         
+
 
                                         <div class="col-md-12">
                                             <div id="error_message"></div>
-                                        </div> 
-                                    </div> 
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="form-actions"> 
+                                <div class="form-actions">
                                     <div class="card-body border-top" style="float:right;">
                                         <button type="submit" class="btn btn-primary" id="submit_button" name="submit_button">
                                             Save
@@ -281,7 +281,7 @@ function load_city() {
 }
 $('#other_text_div').hide();
 $('#university').on('change',function(){
-   university_name = $(this).val(); 
+   university_name = $(this).val();
    if(university_name == "others"){
        $('#other_text_div').show();
    }else{
@@ -289,5 +289,5 @@ $('#university').on('change',function(){
    }
 });
 
-</script> 
+</script>
 @endsection

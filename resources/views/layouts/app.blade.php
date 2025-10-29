@@ -19,12 +19,18 @@
         <title>{{env('APP_NAME')}} Admin</title>
         <!-- Owl Carousel  -->
         <link rel="stylesheet" href="{{url('/')}}/assets/libs/owl.carousel/dist/assets/owl.carousel.min.css" onload="this.onload = null;this.rel = 'stylesheet'"/>
-<style>
-    html[data-boxed-layout=boxed] .container-fluid, html[data-boxed-layout=boxed] .container-lg, html[data-boxed-layout=boxed] .container-md, html[data-boxed-layout=boxed] .container-sm, html[data-boxed-layout=boxed] .container-xl, html[data-boxed-layout=boxed] .container-xxl {
-        max-width: 100% !important;
-        margin: 0 auto;
-    }
-</style>
+        <style>
+            html[data-boxed-layout=boxed] .container-fluid, html[data-boxed-layout=boxed] .container-lg, html[data-boxed-layout=boxed] .container-md, html[data-boxed-layout=boxed] .container-sm, html[data-boxed-layout=boxed] .container-xl, html[data-boxed-layout=boxed] .container-xxl {
+                max-width: 100% !important;
+                margin: 0 auto;
+            }
+            .toast-middle-center {
+                top: 40%;
+                left: 40%;
+                position: fixed;
+                width: auto;
+            }
+        </style>
         @yield ('css')
 
     </head>
@@ -46,15 +52,15 @@
         </div>
         <div id="main-wrapper">
             <!-- Sidebar Start -->
- 
+
             @if(Auth::user()->role == 1) <!-- Admin -->
-                @include('layouts.sidebar')
+            @include('layouts.sidebar')
             @elseif(Auth::user()->role == 3) <!-- Client -->
-                @include('layouts.sidebar_client')
+            @include('layouts.sidebar_client')
             @elseif(Auth::user()->role == 6) <!-- Candidate -->
-                @include('layouts.sidebar_candidate')
-            @else  
-                @include('layouts.sidebar')
+            @include('layouts.sidebar_candidate')
+            @else
+            @include('layouts.sidebar')
             @endif
 
 
