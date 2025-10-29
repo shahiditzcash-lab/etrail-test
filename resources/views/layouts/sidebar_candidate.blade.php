@@ -1,3 +1,22 @@
+
+<?php
+$user_id = Auth::user()->id;
+
+$candidate_info = App\Models\CandidateInfo::where('user_id', $user_id)->first();
+
+$is_profile_completed = 0;
+$is_national_card_completed = 0;
+$is_present_address_completed = 0;
+$is_parament_address_completed = 0;
+
+if (!empty($candidate_info)) {
+    $is_profile_completed = $candidate_info->is_profile_completed;
+    $is_national_card_completed = $candidate_info->is_national_card_completed;
+    $is_present_address_completed = $candidate_info->is_present_address_completed;
+    $is_parament_address_completed = $candidate_info->is_parament_address_completed;
+}
+?>
+
 <aside class="left-sidebar with-vertical">
     <div><!-- ---------------------------------- -->
         <!-- Start Vertical Layout Sidebar -->
@@ -37,7 +56,11 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  personal_info_nav" href="{{url('candidate/form/personal_info')}}"  id="get-url"  aria-expanded="false">
                         <span>
+                            @if($is_profile_completed == 0)
                             <i class="ti ti-aperture"></i>
+                            @else
+                            <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            @endif
                         </span>
                         <span class="hide-menu">Personal Info</span>
                     </a>
@@ -45,7 +68,11 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  national_id_nav" href="{{url('candidate/form/national_id_verification')}}"  id="get-url"  aria-expanded="false">
                         <span>
+                            @if($is_national_card_completed == 0)
                             <i class="ti ti-aperture"></i>
+                            @else
+                            <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            @endif
                         </span>
                         <span class="hide-menu">National ID Verification</span>
                     </a>
@@ -53,7 +80,11 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  parmanent_address_nav" href="{{url('candidate/form/permanent_address')}}"  id="get-url"  aria-expanded="false">
                         <span>
+                            @if($is_parament_address_completed == 0)
                             <i class="ti ti-aperture"></i>
+                            @else
+                            <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            @endif
                         </span>
                         <span class="hide-menu">Permanent Address</span>
                     </a>
@@ -61,7 +92,11 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  present_address_nav" href="{{url('candidate/form/present_address')}}"  id="get-url"  aria-expanded="false">
                         <span>
+                            @if($is_present_address_completed == 0)
                             <i class="ti ti-aperture"></i>
+                            @else
+                            <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            @endif
                         </span>
                         <span class="hide-menu">Present Address</span>
                     </a>

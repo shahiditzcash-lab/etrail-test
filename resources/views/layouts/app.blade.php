@@ -30,6 +30,10 @@
                 position: fixed;
                 width: auto;
             }
+            .complete_form {
+                stroke: white;
+                fill: #13deb9;
+            }
         </style>
         @yield ('css')
 
