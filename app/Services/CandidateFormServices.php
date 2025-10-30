@@ -15,6 +15,7 @@ use App\Models\UserRoleMaster;
 use App\Models\UserTypeMaster;
 use App\Models\UserVerificationType;
 use App\Models\CandidateInfo;
+use App\Models\CandidateInfoEducation;
 
 //---------- Models -------------
 
@@ -182,9 +183,8 @@ class CandidateFormServices {
         } else {
             $dataObject->is_national_card_completed = 0;
         }
-      
-        $dataObject->save();
 
+        $dataObject->save();
 
         return array('status' => true, 'message' => 'National ID verification successfully!');
     }
@@ -295,6 +295,99 @@ class CandidateFormServices {
         }
         $dataObject->is_present_address_completed = 1;
         $dataObject->save();
+
+        return array('status' => true, 'message' => 'Present Address Save Successfully!');
+    }
+
+    public function education_save($request) {
+        $user_id = Auth::user()->id;
+
+        $qualification = !empty($request->qualification) ? $request->qualification : [];
+        $course_name = !empty($request->course_name) ? $request->course_name : [];
+        $roll_no = !empty($request->roll_no) ? $request->roll_no : [];
+        $enrollment_number = !empty($request->enrollment_number) ? $request->enrollment_number : [];
+        $class_obtained = !empty($request->class_obtained) ? $request->class_obtained : [];
+        $batch_start_date = !empty($request->batch_start_date) ? $request->batch_start_date : [];
+        $batch_end_date = !empty($request->batch_end_date) ? $request->batch_end_date : [];
+        $college_name = !empty($request->college_name) ? $request->college_name : [];
+        $university = !empty($request->university) ? $request->university : [];
+        $upload_degree = !empty($request->upload_degree) ? $request->upload_degree : [];
+        $upload_marksheet = !empty($request->upload_marksheet) ? $request->upload_marksheet : [];
+        $upload_certificate = !empty($request->upload_certificate) ? $request->upload_certificate : [];
+        $other = !empty($request->other) ? $request->other : [];
+
+        $dataObject = CandidateInfoEducation::where('user_id', $user_id)->delete();
+
+        foreach ($qualification as $key => $value) {
+            $dataObject = new CandidateInfoEducation();
+            $dataObject->user_id = $user_id;
+            $dataObject->qualification = $qualification[$key];
+            $dataObject->course_name = $course_name[$key];
+            $dataObject->roll_no = $roll_no[$key];
+            $dataObject->enrollment_number = $enrollment_number[$key];
+            $dataObject->class_obtained = $class_obtained[$key];
+            $dataObject->batch_start_date = $batch_start_date[$key];
+            $dataObject->batch_end_date = $batch_end_date[$key];
+            $dataObject->college_name = $college_name[$key];
+            $dataObject->university = $university[$key];
+            $dataObject->other = $other[$key];
+
+            if (!empty($_FILES['upload_degree']['name'][$key])) {
+
+                $path = $_FILES['upload_degree']['name'][$key];
+                $temp = $_FILES['upload_degree']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "degree_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/education/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->degree = "uploads/education/" . $filename;
+            }
+            if (!empty($_FILES['upload_marksheet']['name'][$key])) {
+
+                $path = $_FILES['upload_marksheet']['name'][$key];
+                $temp = $_FILES['upload_marksheet']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "marksheet_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/education/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->marksheet = "uploads/education/" . $filename;
+            }
+            if (!empty($_FILES['upload_certificate']['name'][$key])) {
+
+                $path = $_FILES['upload_certificate']['name'][$key];
+                $temp = $_FILES['upload_certificate']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "certificate_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/education/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->migration_certificate = "uploads/education/" . $filename;
+            }
+
+            $dataObject->save();
+        }
+
+         $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        if (empty($CandidateInfo)) {
+            $CandidateInfo = new CandidateInfo();
+            $CandidateInfo->user_id = $user_id;
+        }
+        $CandidateInfo->is_education_completed = 1;
+        $CandidateInfo->save();
 
         return array('status' => true, 'message' => 'Present Address Save Successfully!');
     }

@@ -4,17 +4,16 @@ use App\Models\WebTripBookingVisitors;
 use App\Models\CommentHistory;
 
 function random_code($character) {
-    /*$characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    $randomString = '';
+    /* $characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      $randomString = '';
 
-    for ($i = 0; $i < $character; $i++) {
-        $index = rand(0, strlen($characters) - 1);
-        $randomString .= $characters[$index];
-    } 
-    return $randomString;
-    */
+      for ($i = 0; $i < $character; $i++) {
+      $index = rand(0, strlen($characters) - 1);
+      $randomString .= $characters[$index];
+      }
+      return $randomString;
+     */
     return "password";
-    
 }
 
 function date_convert($date, $format) {
@@ -157,6 +156,45 @@ function PricingType() {
         2 => 'Check',
         3 => 'Multiple Package',
         4 => 'Package + Check'
+    );
+    return $results;
+}
+
+function Qualification() {
+    $results = array(
+        1 => "10th/Secondary/Metrics",
+        2 => "12th/Senior Secondary",
+        3 => "Graduation",
+        4 => "Post Graduation Diploma",
+        5 => "Post Graduate",
+        6 => "Doctorate"
+    );
+    return $results;
+}
+
+function University() {
+    $results = array(
+        1 => "IEC University",
+        2 => "Arni University",
+        3 => "APG (Alakh Prakash Goyal) Shimla University",
+        4 => "Baddi University of Emerging Sciences and Technologies",
+        5 => "Bahra University",
+        6 => "Central University of Himachal Pradesh",
+        7 => "Chitkara University",
+        8 => "Chaudhary Sarwan Kumar Himachal Pradesh Krishi Vishvavidyalaya",
+        9 => "Dr. Yashwant Singh Parmar University of Horticulture and Forestry",
+        10 => "Eternal University",
+        11 => "Himachal Pradesh Technical University",
+        12 => "Himachal Pradesh University",
+        13 => "Jaypee University of Information Technology",
+        14 => "Maharishi Markandeshwar University Solan",
+        15 => "Manav Bharti University",
+        16 => "Shoolini University of Biotechnology and Management Sciences",
+        17 => "Sri Sai University",
+        18 => "Indian Institute of Technology Mandi",
+        19 => "APG (Alakh Prakash Goyal) Shimla University, Shimla (The Queen of Hills), Himachal Pradesh",
+        20 => "Abhilashi University, Mandi Distt. Mandi",
+        21 => "others"
     );
     return $results;
 }

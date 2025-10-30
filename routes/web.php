@@ -187,6 +187,9 @@ Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function ()
 
 
     Route::get('/form/education', [EductionController::class, 'index'])->name('education');
+    Route::post('/education_save', [EductionController::class, 'education_save'])->name('education_save');
+
+
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
 
 
