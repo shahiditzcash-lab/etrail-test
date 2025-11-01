@@ -28,7 +28,7 @@
 @endsection
 
 @section('content')
-<?php $total_education = !empty($Education->price) ? (int) $Education->price : 0; ?>
+<?php $total = !empty($Education->price) ? (int) $Education->price : 0; ?>
 <div class="body-wrapper">
     <div class="container-fluid">
         <div class="datatables">
@@ -38,7 +38,7 @@
                     <form action="{{url('/')}}/candidate/education_save" method="post" id="save_form" enctype="multipart/form-data">
                         @csrf
                         <?php
-                        for ($start = 1; $start <= $total_education; $start++) {
+                        for ($start = 1; $start <= $total; $start++) {
                             ?>
 
                             <div class="card">
@@ -127,7 +127,7 @@
                                                     <label class="form-label" for="email">University Name/Board Name<span class="text-danger">*</span></label>
                                                     <select class="select2 form-control" id="university" name="university[]" placeholder="University" data-id="{{$start}}" >
                                                         <option value="">--Select University--</option>
-                                                       @foreach(University() as $key=>$value)
+                                                        @foreach(University() as $key=>$value)
                                                         <option value="{{$key}}" >{{$value}}</option>
                                                         @endforeach
                                                     </select>
@@ -166,7 +166,7 @@
                             </div>
 
                         <?php } ?>
-
+                        @if($total>=1)
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="submit" class="btn btn-primary" id="submit_button" name="submit_button" style="float:right;">
@@ -174,6 +174,7 @@
                                 </button>
                             </div>
                         </div>
+                        @endif
                     </form>
                 </div>
             </div>

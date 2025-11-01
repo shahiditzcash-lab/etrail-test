@@ -16,6 +16,7 @@ use App\Models\UserTypeMaster;
 use App\Models\UserVerificationType;
 use App\Models\CandidateInfo;
 use App\Models\CandidateInfoEducation;
+use App\Models\CandidateInfoReferenceVerification;
 
 //---------- Models -------------
 
@@ -387,6 +388,46 @@ class CandidateFormServices {
             $CandidateInfo->user_id = $user_id;
         }
         $CandidateInfo->is_education_completed = 1;
+        $CandidateInfo->save();
+
+        return array('status' => true, 'message' => 'Present Address Save Successfully!');
+    }
+
+    public function refrence_verification_save($request) {
+        $user_id = Auth::user()->id;
+
+        $refrence_level = !empty($request->refrence_level) ? $request->refrence_level : [];
+        $name = !empty($request->name) ? $request->name : [];
+        $roll_no = !empty($request->roll_no) ? $request->roll_no : [];
+        $contact_no = !empty($request->contact_no) ? $request->contact_no : [];
+        $contact_email = !empty($request->contact_email) ? $request->contact_email : [];
+        $company_name = !empty($request->company_name) ? $request->company_name : [];
+        $designation = !empty($request->designation) ? $request->designation : [];
+        $relationship = !empty($request->relationship) ? $request->relationship : [];
+        $best_time_to_reach = !empty($request->best_time_to_reach) ? $request->best_time_to_reach : [];
+
+        $dataObject = CandidateInfoReferenceVerification::where('user_id', $user_id)->delete();
+
+        foreach ($refrence_level as $key => $value) {
+            $dataObject = new CandidateInfoReferenceVerification();
+            $dataObject->user_id = $user_id;
+            $dataObject->refrence_level = $refrence_level[$key];
+            $dataObject->name = $name[$key];
+             $dataObject->contact_no = $contact_no[$key];
+            $dataObject->contact_email = $contact_email[$key];
+            $dataObject->company_name = $company_name[$key];
+            $dataObject->designation = $designation[$key];
+            $dataObject->relationship = $relationship[$key];
+            $dataObject->best_time_to_reach = $best_time_to_reach[$key];
+            $dataObject->save();
+        }
+
+         $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        if (empty($CandidateInfo)) {
+            $CandidateInfo = new CandidateInfo();
+            $CandidateInfo->user_id = $user_id;
+        }
+        $CandidateInfo->is_reference_verification_completed = 1;
         $CandidateInfo->save();
 
         return array('status' => true, 'message' => 'Present Address Save Successfully!');

@@ -13,6 +13,7 @@ use App\Http\Controllers\Candidate\PermanentAddressController as PermanentAddres
 use App\Http\Controllers\Candidate\PresentAddressController as PresentAddressController;
 use App\Http\Controllers\Candidate\EductionController as EductionController;
 use App\Http\Controllers\Candidate\EmploymentController as EmploymentController;
+use App\Http\Controllers\Candidate\RefernceVerificationController as RefernceVerificationController;
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
 use App\Http\Controllers\VendorsController as VendorsController;
@@ -191,6 +192,10 @@ Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function ()
 
 
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
+
+
+    Route::get('/form/refrence_verification', [RefernceVerificationController::class, 'index'])->name('refrence_verification');
+    Route::post('/refrence_verification_save', [RefernceVerificationController::class, 'refrence_verification_save'])->name('refrence_verification_save');
 
 
 

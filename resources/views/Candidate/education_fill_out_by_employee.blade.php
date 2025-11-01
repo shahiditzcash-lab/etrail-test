@@ -165,7 +165,7 @@
                             </div>
 
                         @endforeach
-
+                        @if(count($CandidateInfoEducation)>=1)
                         <div class="row">
                             <div class="col-md-12">
                                 <button type="submit" class="btn btn-primary" id="submit_button" name="submit_button" style="float:right;">
@@ -173,6 +173,7 @@
                                 </button>
                             </div>
                         </div>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -199,7 +200,7 @@
 
 <script>
 setTimeout(function () {
-    $('.education_nav').addClass('active');
+    $('.refrence_verification').addClass('active');
 }, 200);
 
 

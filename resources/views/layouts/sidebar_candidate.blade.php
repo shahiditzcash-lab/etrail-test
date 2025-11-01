@@ -9,6 +9,7 @@ $is_national_card_completed = 0;
 $is_present_address_completed = 0;
 $is_parament_address_completed = 0;
 $is_education_completed = 0;
+$is_reference_verification_completed = 0;
 
 if (!empty($candidate_info)) {
     $is_profile_completed = $candidate_info->is_profile_completed;
@@ -16,6 +17,7 @@ if (!empty($candidate_info)) {
     $is_present_address_completed = $candidate_info->is_present_address_completed;
     $is_parament_address_completed = $candidate_info->is_parament_address_completed;
     $is_education_completed = $candidate_info->is_education_completed;
+    $is_reference_verification_completed = $candidate_info->is_reference_verification_completed;
 }
 ?>
 
@@ -111,6 +113,7 @@ if (!empty($candidate_info)) {
                             @else
                             <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                             @endif
+
                         </span>
                         <span class="hide-menu">Education</span>
                     </a>
@@ -121,6 +124,18 @@ if (!empty($candidate_info)) {
                             <i class="ti ti-aperture"></i>
                         </span>
                         <span class="hide-menu">Employment</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link  refrence_verification" href="{{url('candidate/form/refrence_verification')}}"  id="get-url"  aria-expanded="false">
+                        <span>
+                            @if($is_reference_verification_completed == 0)
+                            <i class="ti ti-aperture"></i>
+                            @else
+                            <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            @endif
+                        </span>
+                        <span class="hide-menu">Refrence Verification</span>
                     </a>
                 </li>
             </ul>
