@@ -1,7 +1,5 @@
 <?php
 
-
-
 namespace App\Http\Controllers\Candidate;
 
 use App\Http\Controllers\Controller;
@@ -10,8 +8,9 @@ use Auth;
 //*************Model****************************
 use App\Models\InitiateCheck;
 use App\Models\CountryMaster;
-use App\Models\CandidateInfoReferenceVerification;
- //*************************************************
+use App\Models\CandidateInfo;
+use App\Models\CandidateInfoEmployeement;
+//*************************************************
 //*************Services****************************
 use App\Services\CandidateFormServices;
 
@@ -25,6 +24,7 @@ class EmploymentController extends Controller {
         $this->middleware('candidate');
         $this->CandidateFormServices = $CandidateFormServices;
     }
+
     public function index(Request $request) {
 
         $data['user_id'] = $user_id = Auth::user()->id;
@@ -32,12 +32,13 @@ class EmploymentController extends Controller {
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
         $data['country_id'] = '';
 
-        $data['CandidateInfoReferenceVerification'] = $CandidateInfoReferenceVerification = CandidateInfoReferenceVerification::where('user_id', $user_id)->get();
+        $data['CandidateInfoEmployeement'] = $CandidateInfoEmployeement = CandidateInfoEmployeement::where('user_id', $user_id)->get();
+        $data['CandidateInfo'] = CandidateInfo::where('user_id', $user_id)->first();
 
-     /*   if (count($CandidateInfoReferenceVerification) >=1) {
-            return view('Candidate.refrence_verification_fill_out_by_employee', $data);
-        } else {*/
-            $data['Education'] = $Education = InitiateCheck::join('client_checks_packages', 'client_checks_packages.id', '=', 'initiate_check.case_check_ids')
+        if (count($CandidateInfoEmployeement) >= 1) {
+            return view('Candidate.employment_fill_out_by_employee', $data);
+        } else {
+            $data['Results'] = $Education = InitiateCheck::join('client_checks_packages', 'client_checks_packages.id', '=', 'initiate_check.case_check_ids')
                     ->join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
                     ->where('initiate_check.pricing_type', 2)
                     ->where('initiate_check.user_id', $user_id)
@@ -45,12 +46,16 @@ class EmploymentController extends Controller {
                     ->select('initiate_check.*')
                     ->first();
 
-            return view('Candidate.refrence_verification', $data);
-     //   }
+            return view('Candidate.employment', $data);
+        }
     }
 
-    public function refrence_verification_save(Request $request) {
-        $results = $this->CandidateFormServices->refrence_verification_save($request);
+    public function employment_save(Request $request) {
+        $results = $this->CandidateFormServices->employment_save($request);
+        return response()->json($results);
+    }
+    public function employment_fresher_save(Request $request) {
+        $results = $this->CandidateFormServices->employment_fresher_save($request);
         return response()->json($results);
     }
 }

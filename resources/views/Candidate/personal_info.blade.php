@@ -102,15 +102,16 @@
                                         </div>
                                         <div class="col-md-4">
                                             <?php
-                                            $profile_url = 'display:none';
-                                            $is_none = '';
+                                            $profile_url = '';
+                                            $is_none = 'display:none';
                                             if(!empty($user->profile_image)){
                                                 $profile_url = url('/')."/".$user->profile_image;
                                                 $is_none = '';
                                             }
+
                                             ?>
                                             <div>
-                                                <img id="previewImage" src="{{$profile_url}}" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;{{$is_none}}};">
+                                                <img id="previewImage" src="{{$profile_url}}" alt="Preview Image" style="border-radius:1.5rem;max-width: 80px;{{$is_none}};">
                                             </div>
                                         </div>
                                         <div class="col-md-12">

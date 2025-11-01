@@ -192,6 +192,8 @@ Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function ()
 
 
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
+    Route::post('/employment_save', [EmploymentController::class, 'employment_save'])->name('employment_save');
+    Route::post('/employment_fresher_save', [EmploymentController::class, 'employment_fresher_save'])->name('employment_fresher_save');
 
 
     Route::get('/form/refrence_verification', [RefernceVerificationController::class, 'index'])->name('refrence_verification');

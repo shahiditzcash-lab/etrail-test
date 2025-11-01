@@ -17,11 +17,21 @@
                     <?php
                     $price = !empty($row->price) ? $row->price : 0;
                     $is_checked = !empty($row->is_checked) ? $row->is_checked : 0;
+                    $is_display = '';
+                    $checkbox_class_name = 'input-group-text';
+                    if(in_array($row->category_name, ['Reference','Employment','Education'])){
+                        $is_display = '';
+                    }else{
+                        $price = 0;
+                        $is_display = 'display:none';
+                        $checkbox_class_name = '';
+                    }
+
                     ?>
                     <div class="col-lg-3">
                         <label class="form-label">{{ucfirst($row->case_check_name)}}</label>
                         <div class="input-group mb-2">
-                            <div class="input-group-text">
+                            <div class="{{$checkbox_class_name}}">
                                 <div class="form-check">
                                     <input type="checkbox" class="form-check-input" name="case_check_ids[]"  id="checkbox{{$row->id}}" value="{{$row->id}}"
                                            @if($is_checked == 1) checked @endif
@@ -29,7 +39,7 @@
                                     <label class="form-check-label" for="checkbox{{$row->id}}"></label>
                                 </div>
                             </div>
-                            <input type="text" class="form-control number_allowed_only" name="completed_price[{{$row->id}}]"  value="{{$price}}" aria-label="Text input with checkbox">
+                            <input type="text" class="form-control number_allowed_only" name="completed_price[{{$row->id}}]"  value="{{$price}}" aria-label="Text input with checkbox" style="{{$is_display}}">
                         </div>
                     </div>
                     @endforeach

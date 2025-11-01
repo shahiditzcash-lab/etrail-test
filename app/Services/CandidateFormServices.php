@@ -16,6 +16,7 @@ use App\Models\UserTypeMaster;
 use App\Models\UserVerificationType;
 use App\Models\CandidateInfo;
 use App\Models\CandidateInfoEducation;
+use App\Models\CandidateInfoEmployeement;
 use App\Models\CandidateInfoReferenceVerification;
 
 //---------- Models -------------
@@ -382,7 +383,7 @@ class CandidateFormServices {
             $dataObject->save();
         }
 
-         $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
         if (empty($CandidateInfo)) {
             $CandidateInfo = new CandidateInfo();
             $CandidateInfo->user_id = $user_id;
@@ -413,7 +414,7 @@ class CandidateFormServices {
             $dataObject->user_id = $user_id;
             $dataObject->refrence_level = $refrence_level[$key];
             $dataObject->name = $name[$key];
-             $dataObject->contact_no = $contact_no[$key];
+            $dataObject->contact_no = $contact_no[$key];
             $dataObject->contact_email = $contact_email[$key];
             $dataObject->company_name = $company_name[$key];
             $dataObject->designation = $designation[$key];
@@ -422,7 +423,7 @@ class CandidateFormServices {
             $dataObject->save();
         }
 
-         $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
         if (empty($CandidateInfo)) {
             $CandidateInfo = new CandidateInfo();
             $CandidateInfo->user_id = $user_id;
@@ -431,5 +432,139 @@ class CandidateFormServices {
         $CandidateInfo->save();
 
         return array('status' => true, 'message' => 'Present Address Save Successfully!');
+    }
+
+    public function employment_save($request) {
+        $user_id = Auth::user()->id;
+
+        $are_you_fresher = !empty($request->are_you_fresher) ? 1 : 0;
+        $currently_working_organization = !empty($request->currently_working_organization) ? 1 : 0;
+
+        $company_name = !empty($request->company_name) ? $request->company_name : [];
+        $address = !empty($request->address) ? $request->address : [];
+        $designation = !empty($request->designation) ? $request->designation : [];
+        $country_id = !empty($request->country_id) ? $request->country_id : [];
+        $state_id = !empty($request->state_id) ? $request->state_id : [];
+        $city_id = !empty($request->city_id) ? $request->city_id : [];
+        $salary_currency = !empty($request->salary_currency) ? $request->salary_currency : [];
+        $emp_salary = !empty($request->emp_salary) ? $request->emp_salary : [];
+        $uan_no = !empty($request->uan_no) ? $request->uan_no : [];
+        $grade = !empty($request->grade) ? $request->grade : [];
+        $joining_date = !empty($request->joining_date) ? $request->joining_date : [];
+        $resigning_date = !empty($request->resigning_date) ? $request->resigning_date : [];
+        $reason_leaving = !empty($request->reason_leaving) ? $request->reason_leaving : [];
+        $supervisor_name = !empty($request->supervisor_name) ? $request->supervisor_name : [];
+        $supervisor_contact = !empty($request->supervisor_contact) ? $request->supervisor_contact : [];
+        $supervisor_email = !empty($request->supervisor_email) ? $request->supervisor_email : [];
+        $hr_name = !empty($request->hr_name) ? $request->hr_name : [];
+        $hr_contact = !empty($request->hr_contact) ? $request->hr_contact : [];
+        $hr_email = !empty($request->hr_name) ? $request->hr_email : [];
+
+        $dataObject = CandidateInfoEmployeement::where('user_id', $user_id)->delete();
+
+        foreach ($company_name as $key => $value) {
+            $dataObject = new CandidateInfoEmployeement();
+            $dataObject->user_id = $user_id;
+            $dataObject->company_name = $company_name[$key];
+            $dataObject->address = $address[$key];
+            $dataObject->designation = $designation[$key];
+            $dataObject->country_id = $country_id[$key];
+            $dataObject->state_id = $state_id[$key];
+            $dataObject->city_id = $city_id[$key];
+            $dataObject->salary_currency = $salary_currency[$key];
+            $dataObject->emp_salary = $emp_salary[$key];
+            $dataObject->uan_no = $uan_no[$key];
+            $dataObject->grade = $grade[$key];
+            $dataObject->joining_date = $joining_date[$key];
+            $dataObject->resigning_date = $resigning_date[$key];
+            $dataObject->reason_leaving = $reason_leaving[$key];
+            $dataObject->supervisor_name = $supervisor_name[$key];
+            $dataObject->supervisor_contact = $supervisor_contact[$key];
+            $dataObject->supervisor_email = $supervisor_email[$key];
+
+            $dataObject->hr_name = $hr_name[$key];
+            $dataObject->hr_contact = $hr_contact[$key];
+            $dataObject->hr_email = $hr_email[$key];
+
+            if (!empty($_FILES['upload_offer_letter']['name'][$key])) {
+
+                $path = $_FILES['upload_offer_letter']['name'][$key];
+                $temp = $_FILES['upload_offer_letter']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "offer_letter_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/employeement/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->upload_offer_letter = "uploads/employeement/" . $filename;
+            }
+            if (!empty($_FILES['upload_experience_letter']['name'][$key])) {
+
+                $path = $_FILES['upload_experience_letter']['name'][$key];
+                $temp = $_FILES['upload_experience_letter']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "experience_letter_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/employeement/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->upload_experience_letter = "uploads/employeement/" . $filename;
+            }
+            if (!empty($_FILES['upload_sallary_slip']['name'][$key])) {
+
+                $path = $_FILES['upload_sallary_slip']['name'][$key];
+                $temp = $_FILES['upload_sallary_slip']['tmp_name'][$key];
+                $ext = pathinfo($path, PATHINFO_EXTENSION);
+                $filename = "sallary_slip_" . $user_id . "" . time() . $key . "." . $ext;
+                $pathto = public_path() . "/uploads/employeement/" . $filename;
+
+                // Use common function for compression
+                if (!compressImage($temp, $pathto, $ext, 20)) {
+                    // If compression fails, just move the file
+                    move_uploaded_file($temp, $pathto);
+                }
+                $dataObject->upload_sallary_slip = "uploads/employeement/" . $filename;
+            }
+
+            $dataObject->save();
+        }
+
+
+        $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        if (empty($CandidateInfo)) {
+            $CandidateInfo = new CandidateInfo();
+            $CandidateInfo->user_id = $user_id;
+        }
+        $CandidateInfo->is_employeement_completed = 1;
+        $CandidateInfo->are_you_fresher = $are_you_fresher;
+        $CandidateInfo->currently_working_organization = $currently_working_organization;
+        $CandidateInfo->save();
+
+        return array('status' => true, 'message' => 'Employeement Check Save Successfully!');
+    }
+
+    public function employment_fresher_save($request) {
+        $user_id = Auth::user()->id;
+
+        $are_you_fresher = 1;
+
+
+        $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
+        if (empty($CandidateInfo)) {
+            $CandidateInfo = new CandidateInfo();
+            $CandidateInfo->user_id = $user_id;
+        }
+        $CandidateInfo->is_employeement_completed = 1;
+        $CandidateInfo->are_you_fresher = $are_you_fresher;
+
+        $CandidateInfo->save();
+
+        return array('status' => true, 'message' => 'Employeement Check Save Successfully!');
     }
 }
