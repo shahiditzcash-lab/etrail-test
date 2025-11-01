@@ -72,11 +72,11 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                     <!--<p class="card-subtitle mb-3"> You can us the validation like what we did </p>-->
                     <form action="{{url('/client/initiate_verification/save_single_case_collect_document')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
                         @csrf
-                        <input type=' ' name='edit_id' id='edit_id' value='{{$id}}'/>
+                        <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
 
-                        <input type=' ' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
+                        <input type='hidden' name='pricing_plan_id' id='pricing_plan_id' value="" required/>
 
-                        <input type=' ' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
+                        <input type='hidden' name="single_case_with_upload_document" id="single_case_with_upload_document" value="{{$single_case_with_upload_document}}" />
 
                         <!-- Step 1 -->
                         <h6>Pricing Info</h6>
