@@ -151,11 +151,15 @@ function ClientIndustry() {
 }
 
 function PricingType() {
-    $results = array(
+    /*$results = array(
         1 => 'Package',
         2 => 'Check',
         3 => 'Multiple Package',
         4 => 'Package + Check'
+    );*/
+    $results = array(
+        1 => 'Package',
+        2 => 'Check',
     );
     return $results;
 }
