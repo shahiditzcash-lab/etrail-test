@@ -302,7 +302,7 @@ class InitiateVerificationServices {
         }
 
         if (filter_var($candidate_email, FILTER_VALIDATE_EMAIL)) {
-            
+
         } else {
             return array('status' => false, 'message' => "Email Address is invalid!");
         }
@@ -488,7 +488,7 @@ class InitiateVerificationServices {
         $CLIENT_USER_ID = getCurrentUser()['id'];
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
-        $password = random_code(8); 
+        $password = random_code(8);
 
         $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
@@ -633,7 +633,7 @@ class InitiateVerificationServices {
                     )
             );
         } catch (\Exception $e) {
-            
+
         }
 
         return true;
