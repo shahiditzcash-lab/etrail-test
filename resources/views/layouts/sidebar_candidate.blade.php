@@ -2,7 +2,11 @@
 <?php
 $user_id = Auth::user()->id;
 
+$getPermissionModule = getPermissionCategoryCandidate();
+
+
 $candidate_info = App\Models\CandidateInfo::where('user_id', $user_id)->first();
+
 
 $is_profile_completed = 0;
 $is_national_card_completed = 0;
@@ -71,6 +75,7 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">Personal Info</span>
                     </a>
                 </li>
+                @if(!empty($getPermissionModule) && in_array('Identity',$getPermissionModule))
                 <li class="sidebar-item">
                     <a class="sidebar-link  national_id_nav" href="{{url('candidate/form/national_id_verification')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -83,6 +88,8 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">National ID Verification</span>
                     </a>
                 </li>
+                @endif
+                @if(!empty($getPermissionModule) && (in_array('Home Address',$getPermissionModule) || in_array('Police',$getPermissionModule) || in_array('Police',$getPermissionModule)))
                 <li class="sidebar-item">
                     <a class="sidebar-link  parmanent_address_nav" href="{{url('candidate/form/permanent_address')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -107,10 +114,12 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">Present Address</span>
                     </a>
                 </li>
+                @endif
+                @if(!empty($getPermissionModule) && in_array('Education',$getPermissionModule))
                 <li class="sidebar-item">
                     <a class="sidebar-link  education_nav" href="{{url('candidate/form/education')}}"  id="get-url"  aria-expanded="false">
                         <span>
-                             @if($is_education_completed == 0)
+                            @if($is_education_completed == 0)
                             <i class="ti ti-aperture"></i>
                             @else
                             <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
@@ -120,10 +129,14 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">Education</span>
                     </a>
                 </li>
+                @endif
+
+
+                @if(!empty($getPermissionModule) && in_array('Employment',$getPermissionModule))
                 <li class="sidebar-item">
                     <a class="sidebar-link  employment_nav" href="{{url('candidate/form/employment')}}"  id="get-url"  aria-expanded="false">
                         <span>
-                           @if($is_employeement_completed == 0)
+                            @if($is_employeement_completed == 0)
                             <i class="ti ti-aperture"></i>
                             @else
                             <svg class="complete_form" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
@@ -132,6 +145,8 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">Employment</span>
                     </a>
                 </li>
+                @endif
+                 @if(!empty($getPermissionModule) && in_array('Reference',$getPermissionModule))
                 <li class="sidebar-item">
                     <a class="sidebar-link  refrence_verification" href="{{url('candidate/form/refrence_verification')}}"  id="get-url"  aria-expanded="false">
                         <span>
@@ -145,6 +160,7 @@ if (!empty($candidate_info)) {
                         <span class="hide-menu">Refrence Verification</span>
                     </a>
                 </li>
+                 @endif
             </ul>
         </nav>
 

@@ -8,6 +8,7 @@ use Auth;
 //*************Model****************************
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Models\CandidateInfo;
 //*************Services****************************
 use App\Services\CandidateFormServices;
 
@@ -42,6 +43,7 @@ class FormController extends Controller {
 
         return view('Candidate.personal_info', $data);
     }
+
     /**
      * Show the application dashboard.
      *
@@ -53,6 +55,7 @@ class FormController extends Controller {
 
         $data['user'] = Auth::user();
         $data['user_profile'] = UserProfile::where('user_id', $user_id)->first();
+        $data['results'] = CandidateInfo::where('user_id', $user_id)->first();
 
         return view('Candidate.preview', $data);
     }
@@ -63,5 +66,4 @@ class FormController extends Controller {
         $results = $this->CandidateFormServices->save_personal_info($request);
         return response()->json($results);
     }
-
 }

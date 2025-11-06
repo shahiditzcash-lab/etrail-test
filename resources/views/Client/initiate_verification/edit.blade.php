@@ -160,14 +160,14 @@ $spoc_mobile_number = !empty($results->spoc_mobile_number) ? $results->spoc_mobi
                                 <div class="col-md-4">
                                     <div class="mb-3">
                                         <label class="form-label" for="email">Candidate Name <span class="text-danger">*</span></label>
-                                        <input type="text" id="candidate_name" name="candidate_name" class="form-control required" placeholder="Candidate Name" required>
+                                        <input type="text" id="candidate_name" name="candidate_name" class="form-control required" placeholder="Candidate Name" required maxlength="30">
                                     </div>
                                 </div>
                                 <!--/span-->
                                 <div class="col-md-4">
                                     <div class="mb-3 "> <!--has-danger-->
                                         <label class="form-label">Candidate Mobile <span class="text-danger">*</span></label>
-                                        <input type="text" id="candidate_mobile_number" name="candidate_mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" required>
+                                        <input type="text" id="candidate_mobile_number" name="candidate_mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" required maxlength="10">
 
                                     </div>
                                 </div>
@@ -407,6 +407,7 @@ function load_city() {
 $('body').on('click', '.pricing_type', function () {
     let selectedType = $(this).val();
     $('#pricing_type').val(selectedType);
+    $('#pricing_plan_id').val('');
 
     console.log(selectedType);
 
@@ -415,8 +416,8 @@ $('body').on('click', '.pricing_type', function () {
         $('#pricing_plan_id').removeAttr('required');
     }
 
-    if(selectedType == 1){
-       $('#pricing_plan_id').attr('required');
+    if (selectedType == 1) {
+        $('#pricing_plan_id').attr('required');
     }
     load_check(selectedType);
 
@@ -725,17 +726,17 @@ function load_check(selectedType) {
         var pricing_plan_id = $(this).attr('data-id');
         $('#pricing_plan_id').val(pricing_plan_id);
 
-        pricing_html = $('.choose_plan_' + pricing_plan_id).html();
+        var pricing_type = $("#pricing_type").val();
+if (pricing_type == 1) {
+            pricing_html = $('.choose_plan_' + pricing_plan_id).html();
 
-        $('.plan_preview').html(pricing_html);
-
-
-        $('.box_choose_plan').removeClass('highlight-card');
-        $('.choose_plan_' + pricing_plan_id).addClass('highlight-card');
-
-//
-
-
+            $('.plan_preview').html(pricing_html);
+            $('.box_choose_plan').removeClass('highlight-card');
+            $('.choose_plan_' + pricing_plan_id).addClass('highlight-card');
+        }
+        if (pricing_type == 2) {
+            $('.plan_preview').html('');
+        }
 
     });
 

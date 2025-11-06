@@ -2,6 +2,7 @@
 
 use App\Models\WebTripBookingVisitors;
 use App\Models\CommentHistory;
+use Illuminate\Support\Facades\Session;
 
 function random_code($character) {
     /* $characters = 'abcdefghijklmnopqrstuvwxy0123456789zABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -129,6 +130,40 @@ function getCurrentUserProfile() {
     return $user;
 }
 
+function getPermissionCategoryCandidate() {
+
+    $user_id = Auth::user()->id;
+
+    $user_profile = getCurrentUserProfile();
+    $getPermissionModule = [];
+
+    if (Session::has('getPermissionModule')) {
+        $getPermissionModule = Session::get('getPermissionModule');
+    } else {
+        if ($user_profile->pricing_type == 2) {
+            $getPermissionModule = App\Models\InitiateCheck::join('client_checks_packages', 'client_checks_packages.id', '=', 'initiate_check.case_check_ids')
+                            ->join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
+                            ->where('initiate_check.user_id', $user_id)
+                            ->select('case_check_masters.*')
+                            ->groupBy('case_check_masters.category_name')
+                            ->get()->pluck('category_name')->toArray();
+        }
+        if ($user_profile->pricing_type == 1) {
+            $pricing_plan_id = $user_profile->pricing_plan_id;
+
+            $getPermissionModule = App\Models\CasePackageAccess::where('case_package_id', $pricing_plan_id)
+                            ->join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                            ->select('case_check_masters.*')
+                            ->groupBy('case_check_masters.category_name')
+                            ->get()->pluck('category_name')->toArray();
+        }
+        Session::put('getPermissionModule', $getPermissionModule);
+    }
+
+
+    return $getPermissionModule;
+}
+
 function LegalIdentity() {
     $results = array(
         1 => 'Ltd',
@@ -151,12 +186,12 @@ function ClientIndustry() {
 }
 
 function PricingType() {
-    /*$results = array(
-        1 => 'Package',
-        2 => 'Check',
-        3 => 'Multiple Package',
-        4 => 'Package + Check'
-    );*/
+    /* $results = array(
+      1 => 'Package',
+      2 => 'Check',
+      3 => 'Multiple Package',
+      4 => 'Package + Check'
+      ); */
     $results = array(
         1 => 'Package',
         2 => 'Check',

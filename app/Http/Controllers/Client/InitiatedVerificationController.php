@@ -134,7 +134,7 @@ class InitiatedVerificationController extends Controller {
                                 ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
                                 ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
             }
-            
+
 
             return array(
                 'html' => view('Client.initiate_verification.check.package', $data)->render()

@@ -2,10 +2,20 @@
 
 @section('content')
 
+<?php
+$is_fully_completed = $given_percentage = $completed_percetage = 0;
+?>
+@foreach($CandidatePercentage as $row)
+
+<?php
+$given_percentage = $given_percentage + $row['given_percentage'];
+$completed_percetage = $completed_percetage + $row['completed_percetage'];
+?>
+
+@endforeach
+
 
 <link rel="stylesheet" href="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.css">
-
-
 <style>
     .redirect_url{
         cursor: pointer;
@@ -57,6 +67,7 @@
     }
 
 </style>
+
 <div class="body-wrapper">
     <div class="container-fluid">
         <div class="row">
@@ -84,10 +95,31 @@
                         <p class="mt-3">We are committed to ensuring a smooth and efficient verification process for you.</p>
                         <p>Please make sure to fill in all the necessary details accurately and upload the required documents promptly.</p>
                         <p>If you have any questions or need assistance, feel free to contact our support team.</p>
+
+                        @if($given_percentage == $completed_percetage)
+                        <a href="{{url('/')}}/candidate/preview"><button class="btn btn-primary">Preview 🚀</button></a>
+                        @else
                         <a href="{{url('/')}}/candidate/form/personal_info"><button class="btn btn-primary">Click  here to start fill out form! 🚀</button></a>
+                        @endif
+
                     </div>
                 </div>
             </div>
+            @foreach($CandidatePercentage as $row)
+
+            <div class="col-md-3 d-flex align-items-stretch">
+                <div class="card w-100">
+                    <div class="card-body">
+                        <h4 class="card-title mb-3">{{$row['module_name']}}</h4>
+                        <div class="progress" style="height: 20px">
+                            <div class="progress-bar text-bg-success" style="width: {{$row['completed_percetage']}}%;font-size: 14px;" role="progressbar">
+                                {{$row['completed_percetage']}}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endforeach
 
         </div>
         <!--  Row 1 -->
@@ -162,9 +194,9 @@
                                 <div class="col-md-12" >
                                     <canvas id="signature-pad"></canvas>
                                 </div>
-<!--                                <div class="col-md-12">
-                                    <button class="btn clear-btn" id="clear-signature">Clear</button>
-                                </div>-->
+                                <!--                                <div class="col-md-12">
+                                                                    <button class="btn clear-btn" id="clear-signature">Clear</button>
+                                                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -197,10 +229,16 @@
 @section('js')
 
 
+<!--<script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
+<script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>-->
+
+
 <script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>
 <script src="{{url('/')}}/assets/js/plugins/toastr-init.js"></script>
 <script src="{{url('/')}}/assets/libs/sweetalert2/dist/sweetalert2.min.js"></script>
 <script src="{{url('/')}}/assets/js/forms/sweet-alert.init.js"></script>
+
+
 
 @endsection
 @section('scripts')
@@ -370,5 +408,6 @@ setTimeout(function () {
 
 
 </script>
+
 
 @endsection

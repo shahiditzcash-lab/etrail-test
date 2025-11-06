@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\UserProfile;
 use App\Models\Admin;
 use App\Models\ManageCaseRegister;
+use App\Models\CandidatePercentage;
 use Auth;
 
 class DashboardServices {
@@ -45,6 +46,11 @@ class DashboardServices {
             $user_profile->signature_file = 'signature/' . $filename;
         }
         $user_profile->save();
+
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Signature')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
+
         return array('status' => true, 'message' => 'Signature Saved successfully!');
     }
 }

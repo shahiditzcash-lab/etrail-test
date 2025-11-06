@@ -93,11 +93,13 @@ class InitiateVerificationServices {
 
     public function save_user(Request $request) {
 
+
+
+
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
         //$password = rand(1111111, 99999999);
-        $password = random_code(8);
-
+        $password = random_code(8); 
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {
                     if (!empty($edit_id)) {
@@ -137,12 +139,20 @@ class InitiateVerificationServices {
         $dataObject->username = $username;
         $dataObject->save();
         if (empty($edit_id)) {
-            $mailRequest = array(
-                'name' => ucfirst($request->candidate_name),
-                'email' => strtolower($email),
-                'password' => $password,
-                'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
-            );
+             $mailRequest = array(
+                    'name' => ucfirst($request->candidate_name),
+                    'username' => $username,
+                    'email' => strtolower($email),
+                    'password' => $password,
+                    'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+                );
+//
+//            $mailRequest = array(
+//                'name' => ucfirst($request->candidate_name),
+//                'email' => strtolower($email),
+//                'password' => $password,
+//                'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+//            );
             $this->sendCandidateMail($mailRequest);
         }
 
@@ -618,12 +628,17 @@ class InitiateVerificationServices {
     }
 
     function sendCandidateMail($data) {
+
+
         try {
             $email = $to = $data['email'];
             $name = $data['name'];
             $username = $data['username'];
             $password = $data['password'];
             $url = $data['url'];
+
+
+
             // The email sending is done using the to method on the Mail facade
             Mail::to($to)->send(new CandidateRegistered(
                             array(
@@ -636,7 +651,8 @@ class InitiateVerificationServices {
                     )
             );
         } catch (\Exception $e) {
-
+            \Log::info('Send Mail Error '.$e->getMessage());
+            \Log::info('Json Data '. json_encode($data));
         }
 
         return true;

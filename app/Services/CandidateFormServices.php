@@ -18,6 +18,7 @@ use App\Models\CandidateInfo;
 use App\Models\CandidateInfoEducation;
 use App\Models\CandidateInfoEmployeement;
 use App\Models\CandidateInfoReferenceVerification;
+use App\Models\CandidatePercentage;
 
 //---------- Models -------------
 
@@ -83,6 +84,10 @@ class CandidateFormServices {
         }
         $dataObject->is_profile_completed = 1;
         $dataObject->save();
+
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Personal Info')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
 
         return array('status' => true, 'message' => 'Profile Updated successfully!');
     }
@@ -188,6 +193,10 @@ class CandidateFormServices {
 
         $dataObject->save();
 
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'National ID')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
+
         return array('status' => true, 'message' => 'National ID verification successfully!');
     }
 
@@ -243,6 +252,10 @@ class CandidateFormServices {
         $dataObject->is_parament_address_completed = 1;
         $dataObject->save();
 
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Parmanent Address')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
+
         return array('status' => true, 'message' => 'Parmanent Address Save Successfully!');
     }
 
@@ -297,6 +310,10 @@ class CandidateFormServices {
         }
         $dataObject->is_present_address_completed = 1;
         $dataObject->save();
+
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Present Address')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
 
         return array('status' => true, 'message' => 'Present Address Save Successfully!');
     }
@@ -391,6 +408,10 @@ class CandidateFormServices {
         $CandidateInfo->is_education_completed = 1;
         $CandidateInfo->save();
 
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Education')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
+
         return array('status' => true, 'message' => 'Present Address Save Successfully!');
     }
 
@@ -430,6 +451,10 @@ class CandidateFormServices {
         }
         $CandidateInfo->is_reference_verification_completed = 1;
         $CandidateInfo->save();
+
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Reference')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
 
         return array('status' => true, 'message' => 'Present Address Save Successfully!');
     }
@@ -546,6 +571,10 @@ class CandidateFormServices {
         $CandidateInfo->currently_working_organization = $currently_working_organization;
         $CandidateInfo->save();
 
+        $CandidatePercentage = CandidatePercentage::where('user_id', $user_id)->where('module_name', 'Employment')->first();
+        $CandidatePercentage->completed_percetage = 100;
+        $CandidatePercentage->save();
+
         return array('status' => true, 'message' => 'Employeement Check Save Successfully!');
     }
 
@@ -553,7 +582,6 @@ class CandidateFormServices {
         $user_id = Auth::user()->id;
 
         $are_you_fresher = 1;
-
 
         $CandidateInfo = CandidateInfo::where('user_id', $user_id)->first();
         if (empty($CandidateInfo)) {

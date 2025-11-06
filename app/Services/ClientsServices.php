@@ -95,9 +95,11 @@ class ClientsServices {
         return $data;
     }
 
-    public function save_user(Request $request) { 
+    public function save_user(Request $request) {
         $edit_id = $request->edit_id;
         $email = $request->email;
+
+
 
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {

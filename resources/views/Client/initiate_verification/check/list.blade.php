@@ -15,6 +15,7 @@
                 <div class="row">
                     @foreach($value as $row)
                     <?php
+                     $price = !empty($row->price) ? $row->price : 0;
                      $prices = !empty($row->prices) ? $row->prices : 0;
                     $is_checked = !empty($row->is_checked) ? $row->is_checked : 0;
                     $is_display = '';
@@ -22,7 +23,7 @@
                     if(in_array($row->category_name, ['Reference','Employment','Education'])){
                         $is_display = '';
                     }else{
-                        $prices = 0;
+                        $prices =$price= 0;
                         $is_display = 'display:none';
                         $checkbox_class_name = '';
                     }
@@ -55,7 +56,7 @@ if (strlen($case_check_name) > $limit) {
                                     <label class="form-check-label" for="checkbox{{$row->id}}"></label>
                                 </div>
                             </div>
-                            <input type="text" class="form-control number_allowed_only" name="completed_price[{{$row->id}}]"  value="{{$prices}}" aria-label="Text input with checkbox" style="{{$is_display}}">
+                            <input type="text" class="form-control number_allowed_only" name="completed_price[{{$row->id}}]"  value="{{$price}}" aria-label="Text input with checkbox" style="{{$is_display}}">
                         </div>
                     </div>
                     @endforeach
