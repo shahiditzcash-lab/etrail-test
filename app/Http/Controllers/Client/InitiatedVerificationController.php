@@ -68,8 +68,6 @@ class InitiatedVerificationController extends Controller {
 
         $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
 
-        // $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
-
         $data['single_case_with_upload_document'] = 0;
         return view('Client.initiate_verification.edit', $data);
     }
@@ -117,31 +115,54 @@ class InitiatedVerificationController extends Controller {
     }
 
     public function check_pricing_type(Request $request) {
+        $data['users'] = $users = getCurrentUserProfile();
 
         $CLIENT_USER_ID = getCurrentUser()['id'];
 
-        $CaseCheckMasters = ClientChecksPackages::
-                join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
-                ->where('client_checks_packages.user_id', $CLIENT_USER_ID)->where('type', 2)
-                ->select('client_checks_packages.*',
-                        'case_check_masters.category_name',
-                        'case_check_masters.case_check_name',
-                        'case_check_masters.check_code',
-                        'case_check_masters.category_id',
-                )
-                ->get();
+        $selectedType = $request->selectedType;
 
-        $grouped = [];
-        foreach ($CaseCheckMasters as $item) {
-            $catId = $item['category_name'];
-            $grouped[$catId][] = $item;
+        if ($selectedType == 1) {
+
+            $ClientPackagesSelected = ClientChecksPackages::join('case_package', 'case_package.id', '=', 'client_checks_packages.case_package_id')
+                            ->where('user_id', $users->id)->where('type', 1)->select('case_package.*', 'client_checks_packages.case_package_id')->get();
+
+            $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+            foreach ($ClientPackagesSelected as $row) {
+                $id = $row->id;
+                $row->access = \App\Models\CasePackageAccess::join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                                ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
+                                ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
+            }
+            
+
+            return array(
+                'html' => view('Client.initiate_verification.check.package', $data)->render()
+            );
+        } else {
+            $CaseCheckMasters = ClientChecksPackages::
+                    join('case_check_masters', 'case_check_masters.id', '=', 'client_checks_packages.case_check_masters_id')
+                    ->where('client_checks_packages.user_id', $CLIENT_USER_ID)->where('type', 2)
+                    ->select('client_checks_packages.*',
+                            'case_check_masters.category_name',
+                            'case_check_masters.case_check_name',
+                            'case_check_masters.check_code',
+                            'case_check_masters.category_id',
+                    )
+                    ->get();
+
+            $grouped = [];
+            foreach ($CaseCheckMasters as $item) {
+                $catId = $item['category_name'];
+                $grouped[$catId][] = $item;
+            }
+
+            $data['CaseCheckMasters'] = $grouped;
+
+            return array(
+                'html' => view('Client.initiate_verification.check.list', $data)->render()
+            );
         }
-
-        $data['CaseCheckMasters'] = $grouped;
-
-        return array(
-            'html' => view('Client.initiate_verification.check.list', $data)->render()
-        );
     }
 
     public function multiple_case_collect_document(Request $request) {
@@ -205,6 +226,7 @@ class InitiatedVerificationController extends Controller {
 
         return response()->json($results);
     }
+
     public function delete_temporary_candidate(Request $request) {
 
         $results = $this->InitiateVerificationServices->delete_temporary_candidate($request);

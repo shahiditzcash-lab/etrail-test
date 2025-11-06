@@ -1739,12 +1739,15 @@ $('body').on('click', '.delete_location_entry', function () {
     function pricingType() {
         pricing_type = $('#pricing_type').val();
         console.log(pricing_type);
-        if (pricing_type == 2) {
+        if (pricing_type == 1) {
+            $('#packages_div').show();
+            $('.check_div').hide();
+        } else if (pricing_type == 2) {
             $('#packages_div').hide();
             $('.check_div').show();
         } else {
             $('#packages_div').show();
-            $('.check_div').hide();
+            $('.check_div').show();
         }
     }
 

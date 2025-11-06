@@ -42,10 +42,24 @@ class FormController extends Controller {
 
         return view('Candidate.personal_info', $data);
     }
+    /**
+     * Show the application dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function preview(Request $request) {
+
+        $user_id = Auth::user()->id;
+
+        $data['user'] = Auth::user();
+        $data['user_profile'] = UserProfile::where('user_id', $user_id)->first();
+
+        return view('Candidate.preview', $data);
+    }
 
     public function personal_info_save(Request $request) {
 
-       
+
         $results = $this->CandidateFormServices->save_personal_info($request);
         return response()->json($results);
     }

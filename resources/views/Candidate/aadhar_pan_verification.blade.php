@@ -40,8 +40,7 @@ if(!empty($pan_card_image)){
             <!-- start Zero Configuration -->
             <div class="card">
                 <div class="card-body">
-                    <div class="card">
-                        <div class="card-header text-bg-primary">
+                         <div class="card-header text-bg-primary">
                             <h4 class="text-white">National Id Verification</h4>
                         </div>
                         <form action="{{url('/')}}/candidate/national_ID_save" method="post" id="save_form" enctype="multipart/form-data">
@@ -146,8 +145,7 @@ if(!empty($pan_card_image)){
                             </div>
 
                         </form>
-                    </div>
-                </div>
+                 </div>
             </div>
         </div>
 

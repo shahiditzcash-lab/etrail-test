@@ -95,8 +95,7 @@ class ClientsServices {
         return $data;
     }
 
-    public function save_user(Request $request) {
-
+    public function save_user(Request $request) { 
         $edit_id = $request->edit_id;
         $email = $request->email;
 
@@ -156,7 +155,7 @@ class ClientsServices {
         $user_id = $dataObject->id;
 
 
-         if ($request->pricing_type == 1 || $request->pricing_type == 3) {
+         if ($request->pricing_type == 1 || $request->pricing_type == 4) {
              ClientChecksPackages::where('user_id', $user_id)->where('type',1)->delete();
             if (!empty($request->case_packages_id)) {
                 $case_packages_id = $request->case_packages_id;
@@ -169,7 +168,7 @@ class ClientsServices {
                 }
             }
         }
-         if ($request->pricing_type == 2) {
+         if ($request->pricing_type == 2 || $request->pricing_type == 4) {
              $prices = $request->prices;
              ClientChecksPackages::where('user_id', $user_id)->where('type',2)->delete();
             if (!empty($request->case_check_ids)) {
@@ -183,7 +182,7 @@ class ClientsServices {
                     $ClientChecksPackages->save();
                 }
             }
-        } 
+        }
         $UserProfile = UserProfile::where('user_id', $user_id)->first();
 
         if (empty($UserProfile)) {

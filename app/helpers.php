@@ -160,6 +160,7 @@ function PricingType() {
     $results = array(
         1 => 'Package',
         2 => 'Check',
+        4 => 'Package + Check'
     );
     return $results;
 }

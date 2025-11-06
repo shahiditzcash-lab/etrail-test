@@ -411,13 +411,14 @@ $('body').on('click', '.pricing_type', function () {
     console.log(selectedType);
 
     if (selectedType == 2) {
-        load_check(selectedType);
+        //load_check(selectedType);
         $('#pricing_plan_id').removeAttr('required');
     }
 
-    if(selectedType == 2){
+    if(selectedType == 1){
        $('#pricing_plan_id').attr('required');
     }
+    load_check(selectedType);
 
 });
 if (pricing_type == 2) {

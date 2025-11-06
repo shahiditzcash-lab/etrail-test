@@ -186,20 +186,16 @@ Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function ()
     Route::get('/form/present_address', [PresentAddressController::class, 'index'])->name('present_address');
     Route::post('/present_address_save', [PresentAddressController::class, 'present_address_save'])->name('present_address_save');
 
-
     Route::get('/form/education', [EductionController::class, 'index'])->name('education');
     Route::post('/education_save', [EductionController::class, 'education_save'])->name('education_save');
-
 
     Route::get('/form/employment', [EmploymentController::class, 'index'])->name('employment');
     Route::post('/employment_save', [EmploymentController::class, 'employment_save'])->name('employment_save');
     Route::post('/employment_fresher_save', [EmploymentController::class, 'employment_fresher_save'])->name('employment_fresher_save');
 
-
     Route::get('/form/refrence_verification', [RefernceVerificationController::class, 'index'])->name('refrence_verification');
     Route::post('/refrence_verification_save', [RefernceVerificationController::class, 'refrence_verification_save'])->name('refrence_verification_save');
 
-
-
+    Route::get('/preview', [CandidateFormController::class, 'preview'])->name('preview');
 });
 
