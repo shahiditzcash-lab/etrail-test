@@ -82,6 +82,7 @@ class DashboardController extends Controller {
 
 
         $data['userProfile'] = getCurrentUserProfile();
+ 
 
         return view('Dashboard.Candidate.index', $data);
     }
@@ -91,5 +92,5 @@ class DashboardController extends Controller {
         $results = $this->DashboardServices->SaveSignature($request);
         return response()->json($results);
     }
- 
+
 }

@@ -29,7 +29,7 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  dashboard_nav" href="{{url('/')}}/client/dashboard"  id="get-url"  aria-expanded="false">
                         <span>
-                            <i class="ti ti-aperture"></i>
+                            <i class="ti ti-activity-heartbeat"></i>
                         </span>
                         <span class="hide-menu">Dashboard</span>
                     </a>
@@ -37,9 +37,17 @@
                 <li class="sidebar-item">
                     <a class="sidebar-link  initiate_verification_nav" href="{{url('client/initiate_verification')}}"  id="get-url"  aria-expanded="false">
                         <span>
-                            <i class="ti ti-aperture"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 3h7v18h-14v-18h7Z"/><path d="M14.5 3.5v3h-5v-3"/><path stroke-dasharray="10" stroke-dashoffset="10" d="M9 13l2 2l4 -4"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.2s" values="10;0"/></path></g></svg>
                         </span>
                         <span class="hide-menu">Initiate Verification</span>
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a class="sidebar-link  initiate_verification_nav" href="{{url('client/user')}}"  id="get-url"  aria-expanded="false">
+                        <span>
+                            <i class="ti ti-users"></i>
+                        </span>
+                        <span class="hide-menu">User</span>
                     </a>
                 </li>
 

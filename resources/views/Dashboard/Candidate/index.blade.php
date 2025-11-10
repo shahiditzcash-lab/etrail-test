@@ -65,7 +65,12 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
         cursor: crosshair;
         background: #fafafa;
     }
+    #sales-overview {
+        display: flex;
+        justify-content: center; /* horizontally center */
+        align-items: center;     /* vertically center */
 
+    }
 </style>
 
 <div class="body-wrapper">
@@ -88,14 +93,16 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 col-lg-12">
+            <div class="col-md-8 col-lg-8">
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title text-primary">Dear {{Auth::user()->candidate_title}}&nbsp;{{Auth::user()->name}}&nbsp;&nbsp;&nbsp;! 🎉</h5>
+                        <br/>
                         <p class="mt-3">We are committed to ensuring a smooth and efficient verification process for you.</p>
-                        <p>Please make sure to fill in all the necessary details accurately and upload the required documents promptly.</p>
-                        <p>If you have any questions or need assistance, feel free to contact our support team.</p>
-
+                        <p class="mt-3">Please make sure to fill in all the necessary details accurately and upload the required documents promptly.</p>
+                        <p class="mt-3">If you have any questions or need assistance, feel free to contact our support team.</p>
+                        <br/>
+                        <br/>
                         @if($given_percentage == $completed_percetage)
                         <a href="{{url('/')}}/candidate/preview"><button class="btn btn-primary">Preview 🚀</button></a>
                         @else
@@ -105,7 +112,23 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
                     </div>
                 </div>
             </div>
+            <div class="col-md-4 col-lg-4 d-flex align-items-stretch flex-column">
+                <!-- Yearly Breakup -->
+                <div class="card w-100">
+                    <div class="card-body">
+                        <h4 class="card-title fw-semibold">Candidate Form Progress</h4>
+                        <p class="card-subtitle mb-2">Current Form</p>
+                        <div id="sales-overview" class="mb-4"></div>
+
+                    </div>
+                </div>
+
+            </div>
+            <?php $overall_percentage = 0; ?>
+            <?php $completed = 0; ?>
             @foreach($CandidatePercentage as $row)
+            <?php $completed = $completed + $row['completed_percetage']; ?>
+            <?php $overall_percentage = $overall_percentage + $row['given_percentage']; ?>
 
             <div class="col-md-3 d-flex align-items-stretch">
                 <div class="card w-100">
@@ -119,8 +142,12 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
                     </div>
                 </div>
             </div>
-            @endforeach
 
+            @endforeach
+            <?php
+            $completed_percentage = !empty($completed) ? ($completed / $overall_percentage) * 100 : 0;
+            $pending_percentag = 100 - $completed_percentage;
+            ?>
         </div>
         <!--  Row 1 -->
 
@@ -229,8 +256,8 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
 @section('js')
 
 
-<!--<script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>
-<script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>-->
+<!--<script src="{{url('/')}}/assets/libs/owl.carousel/dist/owl.carousel.min.js"></script>--->
+<script src="{{url('/')}}/assets/libs/apexcharts/dist/apexcharts.min.js"></script>
 
 
 <script src="{{url('/')}}/assets/libs/dropzone/dist/min/dropzone.min.js"></script>
@@ -244,143 +271,122 @@ $completed_percetage = $completed_percetage + $row['completed_percetage'];
 @section('scripts')
 
 
-
-@if(!empty($userProfile->signature_type) && !empty($userProfile->signature_file))
+ @if(!empty($userProfile->signature_type) && !empty($userProfile->signature_file))
 
 @else
 <script>
 setTimeout(function () {
-    $('#staticBackdrop').modal('show');
-}, 500);
-</script>
+$('#staticBackdrop').modal('show');
+}, 500);</script>
 @endif
 <script>
     setTimeout(function () {
-        $('.dashboard_nav').addClass('active');
+    $('.dashboard_nav').addClass('active');
     }, 20);
-
-
     $('.redirect_url').on('click', function () {
-        redirect_url = $(this).attr('data-url');
-        window.location.href = redirect_url;
+    redirect_url = $(this).attr('data-url');
+    window.location.href = redirect_url;
     });
-
     $('body').on('keyup', '#type_signature_name', function () {
-        signature_name()
+    signature_name()
     });
     signature_name()
-    function signature_name() {
-        var signature = $('#type_signature_name').val();
-        $('#virtual_signature_name').val(signature);
-
-
-        let name = $('#type_signature_name').val().trim();
-        if (name !== '') {
+            function signature_name() {
+            var signature = $('#type_signature_name').val();
+            $('#virtual_signature_name').val(signature);
+            let name = $('#type_signature_name').val().trim();
+            if (name !== '') {
             $('#signature').text(name);
-        } else {
+            } else {
             $('#signature').text('Signature Preview');
-        }
-    }
+            }
+            }
 </script>
 
 
 <script>
     $(document).ready(function () {
-        // Set current date
+    // Set current date
 
 
-        // Canvas setup
-        const canvas = document.getElementById('signature-pad');
-        const ctx = canvas.getContext('2d');
-        let drawing = false;
+    // Canvas setup
+    const canvas = document.getElementById('signature-pad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    function getPos(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+    x: event.clientX - rect.left,
+            y: event.clientY - rect.top
+    };
+    }
 
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-
-        function getPos(event) {
-            const rect = canvas.getBoundingClientRect();
-            return {
-                x: event.clientX - rect.left,
-                y: event.clientY - rect.top
-            };
-        }
-
-        $(canvas).on('mousedown touchstart', function (e) {
-            drawing = true;
-            const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
-            ctx.beginPath();
-            ctx.moveTo(pos.x, pos.y);
-        });
-
-        $(canvas).on('mousemove touchmove', function (e) {
-            if (!drawing)
-                return;
-            const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
-            ctx.lineTo(pos.x, pos.y);
-            ctx.strokeStyle = "#000";
-            ctx.lineWidth = 2;
-            ctx.lineCap = "round";
-            ctx.stroke();
-        });
-
-        $(canvas).on('mouseup mouseleave touchend', function () {
-            drawing = false;
-        });
-
-        // Clear button
-        $('#clear-signature').click(function () {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        });
-
-        // Accept button
-        $('#acceptBtn').click(function () {
-            const dataURL = canvas.toDataURL();
-            if (dataURL === canvas.toDataURL('image/png', 0)) {
-                alert('Please draw your signature before continuing.');
-            } else {
-                alert('Signature captured successfully!');
-                console.log(dataURL); // base64 image data
-            }
-        });
+    $(canvas).on('mousedown touchstart', function (e) {
+    drawing = true;
+    const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
     });
-
-</script>
+    $(canvas).on('mousemove touchmove', function (e) {
+    if (!drawing)
+            return;
+    const pos = getPos(e.originalEvent.touches ? e.originalEvent.touches[0] : e);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.strokeStyle = "#000";
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    });
+    $(canvas).on('mouseup mouseleave touchend', function () {
+    drawing = false;
+    });
+    // Clear button
+    $('#clear-signature').click(function () {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+    // Accept button
+    $('#acceptBtn').click(function () {
+    const dataURL = canvas.toDataURL();
+    if (dataURL === canvas.toDataURL('image/png', 0)) {
+    alert('Please draw your signature before continuing.');
+    } else {
+    alert('Signature captured successfully!');
+    console.log(dataURL); // base64 image data
+    }
+    });
+    });</script>
 
 
 <script>
     $('body').on('click', '#accept_and_continuee', function () {
-        type_signature_name = $('#type_signature_name').val();
-        signature_file = $('#signature_file').val();
+    type_signature_name = $('#type_signature_name').val();
+    signature_file = $('#signature_file').val();
+    if (!type_signature_name) {
+    toastr.error("Please Enter Signature Type", "");
+    return false;
+    }
+    if (!signature_file) {
+    toastr.error("Please upload Signature", "");
+    return false;
+    }
 
-        if (!type_signature_name) {
-            toastr.error("Please Enter Signature Type", "");
-            return false;
-        }
-        if (!signature_file) {
-            toastr.error("Please upload Signature", "");
-            return false;
-        }
+    var fileInput = $('#signature_file')[0];
+    var formData = new FormData();
+    if ($('#signature_file').val()) {
+    var file = fileInput.files[0]; // ✅ Get the file object
+    formData.append("signature_file", file); // ✅ Append file to FormData
 
-        var fileInput = $('#signature_file')[0];
-
-
-        var formData = new FormData();
-
-        if ($('#signature_file').val()) {
-            var file = fileInput.files[0]; // ✅ Get the file object
-            formData.append("signature_file", file); // ✅ Append file to FormData
-
-        }
-        formData.append('type_signature_name', type_signature_name);
-
-
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        $.ajax({
-            type: 'POST',
+    }
+    formData.append('type_signature_name', type_signature_name);
+    $.ajaxSetup({
+    headers: {
+    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+    });
+    $.ajax({
+    type: 'POST',
             url: "{{url('/')}}/candidate/save_signature",
             data: formData,
             cache: false,
@@ -388,24 +394,77 @@ setTimeout(function () {
             processData: false,
             success: (data) => {
 
-                if (data.status == true) {
-                    toastr.success(data.message, "");
-
-                } else {
-                    toastr.error(data.message, "");
-                    return false;
-                }
-                setTimeout(function () {
-                    window.location.reload()
-                }, 1000);
-            },
+    if (data.status == true) {
+    toastr.success(data.message, "");
+    } else {
+    toastr.error(data.message, "");
+    return false;
+    }
+    setTimeout(function () {
+    window.location.reload()
+    }, 1000);
+    },
             error: function (data) {
 
             }
-        });
-
     });
-
+    });
+    // =====================================
+    // Revenue Updates
+    // =====================================
+    var options = {
+    color: "#adb5bd",
+            series: [{{$completed_percentage}}, {{$pending_percentag}}],
+            labels: ["Completed", "Pending"],
+            chart: {
+            type: "donut",
+                    fontFamily: "inherit",
+                    foreColor: "#adb0bb",
+                    width: 195, // smaller width
+                    height: 195, // smaller height
+            },
+            plotOptions: {
+            pie: {
+            donut: {
+            size: '88%',
+                    background: 'transparent',
+                    labels: {
+                    show: true,
+                            name: {
+                            show: true,
+                                    offsetY: 7,
+                            },
+                            value: {
+                            show: false,
+                            },
+                            total: {
+                            show: true,
+                                    color: '#7C8FAC',
+                                    fontSize: '20px',
+                                    fontWeight: "600",
+                                    label: '{{$completed_percentage}}' + '%',
+                            },
+                    },
+            },
+            },
+            },
+            stroke: {
+            show: false,
+            },
+            dataLabels: {
+            enabled: false,
+            },
+            legend: {
+            show: false,
+            },
+            colors: ["var(--bs-primary)", "#EAEFF4", "var(--bs-secondary)"],
+            tooltip: {
+            theme: "dark",
+                    fillSeriesColor: false,
+            },
+    };
+    var chart = new ApexCharts(document.querySelector("#sales-overview"), options);
+    chart.render();
 
 </script>
 

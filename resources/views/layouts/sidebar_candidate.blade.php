@@ -58,7 +58,7 @@ if (!empty($candidate_info)) {
                 <li class="sidebar-item">
                     <a class="sidebar-link  dashboard_nav" href="{{url('/')}}/candidate"  id="get-url"  aria-expanded="false">
                         <span>
-                            <i class="ti ti-aperture"></i>
+                            <i class="ti ti-activity-heartbeat"></i>
                         </span>
                         <span class="hide-menu">Dashboard</span>
                     </a>

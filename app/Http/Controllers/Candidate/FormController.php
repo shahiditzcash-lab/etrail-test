@@ -9,6 +9,11 @@ use Auth;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Models\CandidateInfo;
+use App\Models\CandidateInfoEmployeement;
+use App\Models\CandidateInfoEducation;
+use App\Models\CandidateInfoReferenceVerification;
+use App\Models\CandidatePercentage;
+
 //*************Services****************************
 use App\Services\CandidateFormServices;
 
@@ -57,6 +62,12 @@ class FormController extends Controller {
         $data['user_profile'] = UserProfile::where('user_id', $user_id)->first();
         $data['results'] = CandidateInfo::where('user_id', $user_id)->first();
 
+        $data['CandidateInfoEducation'] = $CandidateInfoEducation = CandidateInfoEducation::where('user_id', $user_id)->get();
+        $data['CandidateInfoEmployeement'] = $CandidateInfoEmployeement = CandidateInfoEmployeement::where('user_id', $user_id)->get();
+        $data['CandidateInfo'] = CandidateInfo::where('user_id', $user_id)->first();
+
+        $data['CandidateInfoReferenceVerification'] = $CandidateInfoReferenceVerification = CandidateInfoReferenceVerification::where('user_id', $user_id)->get();
+ 
         return view('Candidate.preview', $data);
     }
 
