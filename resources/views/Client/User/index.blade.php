@@ -17,10 +17,10 @@
                     <div class="row">
                         <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
                             <h4 class="card-title">
-                                Users
+                                Team Users
                             </h4>
                             <p class="card-subtitle mb-3">
-                                Registered Users listing
+                                Registered Team Users listing
                             </p>
                         </div>
                         <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 col-12 mb-3">
