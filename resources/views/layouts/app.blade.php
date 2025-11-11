@@ -11,7 +11,7 @@
 
 
         <!-- Favicon icon-->
-        <!--<link rel="shortcut icon" type="image/png" href="{{url('/')}}/assets/images/logos/favicon.png" onload="this.onload = null;this.rel = 'stylesheet'" />-->
+        <link rel="shortcut icon" type="image/png" href="{{url('/')}}/assets/images/logos/favicon.png?t=1" onload="this.onload = null;this.rel = 'stylesheet'" />
 
         <!-- Core Css -->
         <link rel="stylesheet" href="{{url('/')}}/assets/css/styles.css" onload="this.onload = null;this.rel = 'stylesheet'"/>
