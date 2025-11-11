@@ -16,13 +16,18 @@ use App\Http\Controllers\Candidate\EmploymentController as EmploymentController;
 use App\Http\Controllers\Candidate\RefernceVerificationController as RefernceVerificationController;
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
+
 use App\Http\Controllers\VendorsController as VendorsController;
 use App\Http\Controllers\ClientsController as ClientsController;
 use App\Http\Controllers\Masters\ProductTypesController;
 use App\Http\Controllers\Masters\CategoryController;
 use App\Http\Controllers\Masters\ProductsController;
+
+//-------------------Client-------------------------------
+
 use App\Http\Controllers\Client\DashboardController as DashboardClientController;
 use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVerificationController;
+use App\Http\Controllers\Client\UsersController as UsersClientController;
 
 /*
   |--------------------------------------------------------------------------
@@ -168,6 +173,16 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('/save_candidate', [InitiatedVerificationController::class, 'save_candidate'])->name('initiate_varification.save_candidate');
         Route::post('/delete_temporary_candidate', [InitiatedVerificationController::class, 'delete_temporary_candidate'])->name('initiate_varification.delete_temporary_candidate');
     });
+
+     Route::group(['prefix' => 'users'], function () {
+        Route::get('/', [UsersClientController::class, 'index'])->name('users.index');
+        Route::post('list', [UsersClientController::class, 'list'])->name('users.list');
+        Route::get('add', [UsersClientController::class, 'add'])->name('users.add');
+        Route::get('edit', [UsersClientController::class, 'edit'])->name('users.edit');
+        Route::post('save', [UsersClientController::class, 'save'])->name('users.save');
+        Route::post('delete_record', [UsersClientController::class, 'delete_record'])->name('users.delete_record');
+    });
+
 });
 
 Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function () {

@@ -43,7 +43,7 @@
                     </a>
                 </li>
                 <li class="sidebar-item">
-                    <a class="sidebar-link  initiate_verification_nav" href="{{url('client/user')}}"  id="get-url"  aria-expanded="false">
+                    <a class="sidebar-link  initiate_verification_nav" href="{{url('client/users')}}"  id="get-url"  aria-expanded="false">
                         <span>
                             <i class="ti ti-users"></i>
                         </span>
