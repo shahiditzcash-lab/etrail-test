@@ -28,7 +28,7 @@ class UserClientServices {
         $id = decrypt_data($request->i);
 
         $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
+                    $join->on('users.user_role', '=', 'users_role_master.id');
                 })
                 ->where('users.id', $id)
                 ->where('users.role', 2)
@@ -69,7 +69,7 @@ class UserClientServices {
         $search = $request->search;
 
         $data['results'] = $results = User::join('users_role_master', function ($join) {
-                    $join->on('users.user_role', '=', 'users_role_master.user_role_id');
+                    $join->on('users.user_role', '=', 'users_role_master.id');
                 })
                 ->orderBy('users.id', 'desc')
                 ->select(

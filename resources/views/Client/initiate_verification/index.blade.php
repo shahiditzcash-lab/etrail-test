@@ -34,7 +34,7 @@
                             <a href="javascript:;"  id="search_button" class="btn btn-primary w-100 btn-sm"    style="margin-top: 5px;">Search</a>
 
                         </div>
-                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
+<!--                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/client/initiate_verification/single_case_collect_document')}}">Single Case Collect Document Through Candidate</a>
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
@@ -43,7 +43,7 @@
                         </div>
                         <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                             <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/client/initiate_verification/multiple_case_collect_document')}}">Multiple Case Collect Document Through Candidate</a>
-                        </div>
+                        </div>-->
                         <!--                        <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 col-12 mt-2">
                                                     <a class="btn btn-primary w-100 btn-sm" id="add_model" href="{{url('/clients/add')}}">Multiple Case Do It Your Self</a>
                                                 </div>-->

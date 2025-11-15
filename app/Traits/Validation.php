@@ -27,6 +27,23 @@ trait Validation {
         return $validator;
     }
 
+    public function rolesSaveValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'role_name' => 'required'
+        ]);
+        return $validator;
+    }
+
+    public function SavePermissionValidate($request) {
+        $validator = Validator::make($request->all(), [
+                    'edit_id' => 'required',
+                    'role_name' => 'required',
+                    'permissions' => 'required',
+                    'status' => 'required'
+        ]);
+        return $validator;
+    }
+
     public function UserSaveValidate($request) {
 
         $data = [
@@ -148,6 +165,7 @@ trait Validation {
         ]);
         return $validator;
     }
+
     public function PresentAddressValidate($request) {
         $validator = Validator::make($request->all(), [
                     'postal_code' => 'required|digits:6'

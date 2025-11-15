@@ -59,7 +59,7 @@
 
             @if(Auth::user()->role == 1) <!-- Admin -->
             @include('layouts.sidebar')
-            @elseif(Auth::user()->role == 3) <!-- Client -->
+            @elseif(Auth::user()->role == 3 || Auth::user()->role_id == 'client') <!-- Client -->
             @include('layouts.sidebar_client')
             @elseif(Auth::user()->role == 6) <!-- Candidate -->
             @include('layouts.sidebar_candidate')

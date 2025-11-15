@@ -167,7 +167,7 @@ $status = !empty($results->status) ? $results->status : '';
                                                 <select id="role_id" name="role_id" class="select2 form-control"  tabindex="1" >
                                                     <option value="">--Select Role--</option>
                                                     @foreach($role as $row)
-                                                    <option value="{{$row->user_role_id}}" @if($row->user_role_id == $user_role) selected="selected" @endif>{{$row->user_role_name}}</option>
+                                                    <option value="{{$row->id}}" @if($row->id == $user_role) selected="selected" @endif>{{$row->user_role_name}}</option>
                                                     @endforeach
                                                 </select>
                                                 <small class="form-control-feedback text-danger" id="error-role_id" >

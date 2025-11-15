@@ -16,18 +16,17 @@ use App\Http\Controllers\Candidate\EmploymentController as EmploymentController;
 use App\Http\Controllers\Candidate\RefernceVerificationController as RefernceVerificationController;
 use App\Http\Controllers\DashboardController as DashboardController;
 use App\Http\Controllers\UsersController as UsersController;
-
 use App\Http\Controllers\VendorsController as VendorsController;
 use App\Http\Controllers\ClientsController as ClientsController;
 use App\Http\Controllers\Masters\ProductTypesController;
 use App\Http\Controllers\Masters\CategoryController;
 use App\Http\Controllers\Masters\ProductsController;
-
 //-------------------Client-------------------------------
-
 use App\Http\Controllers\Client\DashboardController as DashboardClientController;
 use App\Http\Controllers\Client\InitiatedVerificationController as InitiatedVerificationController;
 use App\Http\Controllers\Client\UsersController as UsersClientController;
+use App\Http\Controllers\Client\RolesController as RolesClientController;
+use App\Http\Controllers\Client\PermissionsController as PermissionsClientController;
 
 /*
   |--------------------------------------------------------------------------
@@ -163,7 +162,6 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
 
         Route::get('/', [InitiatedVerificationController::class, 'index'])->name('initiate_varification.index');
 
-
         Route::post('/list', [InitiatedVerificationController::class, 'list'])->name('initiate_varification.list');
         Route::get('/single_case_collect_document', [InitiatedVerificationController::class, 'single_case_collect_document'])->name('initiate_varification.single_case_collect_document');
         Route::get('/single_case_collect_with_document_upload', [InitiatedVerificationController::class, 'single_case_collect_with_document_upload'])->name('initiate_varification.single_case_collect_with_document_upload');
@@ -181,7 +179,7 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('/delete_temporary_candidate', [InitiatedVerificationController::class, 'delete_temporary_candidate'])->name('initiate_varification.delete_temporary_candidate');
     });
 
-     Route::group(['prefix' => 'users'], function () {
+    Route::group(['prefix' => 'users'], function () {
         Route::get('/', [UsersClientController::class, 'index'])->name('users.index');
         Route::post('list', [UsersClientController::class, 'list'])->name('users.list');
         Route::get('add', [UsersClientController::class, 'add'])->name('users.add');
@@ -190,6 +188,14 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('delete_record', [UsersClientController::class, 'delete_record'])->name('users.delete_record');
     });
 
+    Route::get('/roles', [RolesClientController::class, 'index'])->name('roles');
+    Route::post('/roles/list', [RolesClientController::class, 'list'])->name('roles.list');
+    Route::get('/roles/edit', [RolesClientController::class, 'edit'])->name('roles.edit');
+
+    Route::post('/roles/save_permission', [RolesClientController::class, 'save_permission'])->name('roles.save_permission');
+    Route::post('/roles/save', [RolesClientController::class, 'save'])->name('roles.save');
+    Route::post('/roles/delete_record', [RolesClientController::class, 'delete_record'])->name('roles.delete_record');
+ 
 });
 
 Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function () {
