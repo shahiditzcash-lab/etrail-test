@@ -50,6 +50,48 @@ class InitiatedVerificationController extends Controller {
         );
     }
 
+    public function initiation_doc(Request $request) {
+
+        $data['users'] = $users = getCurrentUserProfile();
+
+        $ClientPackagesSelected = ClientChecksPackages::join('case_package', 'case_package.id', '=', 'client_checks_packages.case_package_id')
+                        ->where('user_id', $users->id)->where('type', 1)->select('case_package.*', 'client_checks_packages.case_package_id')->get();
+
+        $data['ClientPackagesSelected'] = $ClientPackagesSelected;
+
+        foreach ($ClientPackagesSelected as $row) {
+            $id = $row->id;
+            $row->access = \App\Models\CasePackageAccess::join('case_check_masters', 'case_check_masters.id', '=', 'case_package_access.case_check_masters_id')
+                            ->where('case_package_access.case_package_id', $id)->where('case_package_access.is_checked', 1)
+                            ->select('case_check_masters.case_check_name', 'case_check_masters.id', 'case_package_access.price')->get();
+        }
+
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        $data['single_case_with_upload_document'] = 0;
+        return view('Client.initiate_verification.initiation_doc', $data);
+    }
+
+    public function candidate_form(Request $request) {
+
+        $case_type = $request->case_type;
+        $data['users'] = $users = getCurrentUserProfile();
+        $data['ClientLocation'] = $ClientLocation = ClientLocation::where('client_id', $users->id)->where('is_deleted', 0)->where('status', 1)->get();
+
+        if (in_array($case_type, [0, 1])) {
+            $data['single_case_with_upload_document'] = $case_type;
+            return array(
+                'html' => view('Client.initiate_verification.check.single_candidate_form', $data)->render()
+            );
+        }
+        if (in_array($case_type, [2, 3])) {
+            $data['multiple_case_with_upload_document'] = $case_type;
+            return array(
+                'html' => view('Client.initiate_verification.check.bulk_candidate_form', $data)->render()
+            );
+        }
+    }
+
     public function single_case_collect_document(Request $request) {
 
         $data['users'] = $users = getCurrentUserProfile();
@@ -76,14 +118,16 @@ class InitiatedVerificationController extends Controller {
 
 
 
-        if ($request->pricing_type == 1) {
-            $results = $this->InitiateVerificationServices->save_user($request);
+        if ($request->initiate_type == 2 || $request->initiate_type == 3) {
+            $results = $this->InitiateVerificationServices->save_multiple_case_collect_document($request);
+        } else {
+            if ($request->pricing_type == 1 || $request->pricing_type == 4) {
+                $results = $this->InitiateVerificationServices->save_user($request);
+            }
+            if ($request->pricing_type == 2) {
+                $results = $this->InitiateVerificationServices->save_check_user($request);
+            }
         }
-        if ($request->pricing_type == 2) {
-            $results = $this->InitiateVerificationServices->save_check_user($request);
-        }
-
-
 
 
 

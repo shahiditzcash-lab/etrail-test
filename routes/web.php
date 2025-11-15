@@ -155,8 +155,15 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
         Route::post('loadOutTatCases', [DashboardController::class, 'loadOutTatCases'])->name('dashboard.loadOutTatCases');
         Route::post('loadCompletedCases', [DashboardController::class, 'loadCompletedCases'])->name('dashboard.loadCompletedCases');
     });
+
+    Route::get('/initiation_doc', [InitiatedVerificationController::class, 'initiation_doc'])->name('initiate_varification.initiation_doc');
+    Route::post('/initiation_doc/candidate_form', [InitiatedVerificationController::class, 'candidate_form'])->name('initiate_varification.candidate_form');
+
     Route::group(['prefix' => 'initiate_verification'], function () {
+
         Route::get('/', [InitiatedVerificationController::class, 'index'])->name('initiate_varification.index');
+
+
         Route::post('/list', [InitiatedVerificationController::class, 'list'])->name('initiate_varification.list');
         Route::get('/single_case_collect_document', [InitiatedVerificationController::class, 'single_case_collect_document'])->name('initiate_varification.single_case_collect_document');
         Route::get('/single_case_collect_with_document_upload', [InitiatedVerificationController::class, 'single_case_collect_with_document_upload'])->name('initiate_varification.single_case_collect_with_document_upload');

@@ -224,7 +224,7 @@ $(function () {
 
 });
 setTimeout(function () {
-    $('.clients_nav').addClass('active');
+    $('.candidate_nav').addClass('active');
 }, 200);
 </script>
 <!-- Example in a Blade template (Laravel) -->

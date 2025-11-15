@@ -36,11 +36,18 @@ $filePath = public_path('uploads/' . $row->profile_image);
         @endif
     </th>
     <th>
+
         @if($row->initiate_verification_type == 1)
         <span class="badge bg-success-subtle text-success">Single Case</span>
         @endif
         @if($row->initiate_verification_type == 2)
         <span class="badge bg-info-subtle text-info">Single Case Document</span>
+        @endif
+        @if($row->initiate_verification_type == 3)
+        <span class="badge bg-info-subtle text-info">Multiple Document</span>
+        @endif
+        @if($row->initiate_verification_type == 4)
+        <span class="badge bg-info-subtle text-info">Multiple Candidate</span>
         @endif
     </th>
     <th>{{IndiaDateStandardFormat($row->created_at)}}</th>

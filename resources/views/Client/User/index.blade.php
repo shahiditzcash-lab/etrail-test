@@ -218,7 +218,7 @@ $(function () {
 
 });
 setTimeout(function () {
-    $('.users_nav').addClass('active');
+    $('.teams_nav').addClass('active');
 }, 200);
 </script>
 

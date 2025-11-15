@@ -99,7 +99,7 @@ class InitiateVerificationServices {
         $edit_id = $request->edit_id;
         $email = strtolower($request->candidate_email);
         //$password = rand(1111111, 99999999);
-        $password = random_code(8); 
+        $password = random_code(8);
         $checkExits = User::where('email', $email)
                 ->where(function ($query) use ($edit_id) {
                     if (!empty($edit_id)) {
@@ -139,13 +139,13 @@ class InitiateVerificationServices {
         $dataObject->username = $username;
         $dataObject->save();
         if (empty($edit_id)) {
-             $mailRequest = array(
-                    'name' => ucfirst($request->candidate_name),
-                    'username' => $username,
-                    'email' => strtolower($email),
-                    'password' => $password,
-                    'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
-                );
+            $mailRequest = array(
+                'name' => ucfirst($request->candidate_name),
+                'username' => $username,
+                'email' => strtolower($email),
+                'password' => $password,
+                'url' => url('/') . "/account/verify/" . encrypt_data($user_id)
+            );
 //
 //            $mailRequest = array(
 //                'name' => ucfirst($request->candidate_name),
@@ -396,12 +396,54 @@ class InitiateVerificationServices {
 
     public function save_multiple_case_collect_document(Request $request) {
 
-        $CLIENT_USER_ID = getCurrentUser()['id'];
+        $CLIENT_USER_ID = $user_id = getCurrentUser()['id'];
 
         $getCandidateObject = TemporaryCandidate::where('client_user_id', $CLIENT_USER_ID)->where('upload_status', 0)->get();
 
+        if(count($getCandidateObject) == 0){
+            echo json_encode(['status' => false, 'message' => "Error: Please upload candidate record!"]);
+                exit;
+        }
+       
         $case_check_ids = $request->case_check_ids;
         $completed_price = $request->completed_price;
+        $document_upload = '';
+        if (!empty($_FILES['document_upload']['name'])) {
+            // Delete old file if exists
+            if (!empty($check_exists->document_upload)) {
+                try {
+                    $oldFile = public_path() . "/" . $check_exists->document_upload;
+                    if (file_exists($oldFile)) {
+                        unlink($oldFile);
+                    }
+                } catch (Exception $e) {
+                    error_log("File delete error: " . $e->getMessage());
+                }
+            }
+
+            // Upload logic
+            $path = $_FILES['document_upload']['name'];
+            $temp = $_FILES['document_upload']['tmp_name'];
+            $ext = pathinfo($path, PATHINFO_EXTENSION);
+            $maxFileSize = 6 * 1024 * 1024; // 3MB
+
+            if ($_FILES['document_upload']['size'] > $maxFileSize) {
+                echo json_encode(['status' => false, 'message' => "Error: File size should not be more than 3 MB."]);
+                exit;
+            }
+
+            $filename = "multiple_case_" . $user_id . "." . $ext;
+            $pathto = public_path() . "/uploads/initiate_verification_document_upload/" . $filename;
+
+            // Use common function for compression
+            if (!compressImage($temp, $pathto, $ext, 20)) {
+                // If compression fails, just move the file
+                move_uploaded_file($temp, $pathto);
+            }
+            $document_upload = "uploads/initiate_verification_document_upload/" . $filename;
+        }
+
+
 
         foreach ($getCandidateObject as $row) {
             $email = strtolower($row->candidate_email);
@@ -464,6 +506,15 @@ class InitiateVerificationServices {
             $UserProfile->designation = $row->designation;
             $UserProfile->remark = $row->remark;
             $UserProfile->status = 1;
+            $UserProfile->document_upload = $document_upload;
+            if (!empty($document_upload)) {
+                $UserProfile->initiate_verification_type = 3;
+            } else {
+                $UserProfile->initiate_verification_type = 4;
+            }
+
+
+            $UserProfile->initiate_verification_type = 3;
             $UserProfile->save();
 
             InitiateCheck::where('user_id', $user_id)->delete();
@@ -637,8 +688,6 @@ class InitiateVerificationServices {
             $password = $data['password'];
             $url = $data['url'];
 
-
-
             // The email sending is done using the to method on the Mail facade
             Mail::to($to)->send(new CandidateRegistered(
                             array(
@@ -651,8 +700,8 @@ class InitiateVerificationServices {
                     )
             );
         } catch (\Exception $e) {
-            \Log::info('Send Mail Error '.$e->getMessage());
-            \Log::info('Json Data '. json_encode($data));
+            \Log::info('Send Mail Error ' . $e->getMessage());
+            \Log::info('Json Data ' . json_encode($data));
         }
 
         return true;
