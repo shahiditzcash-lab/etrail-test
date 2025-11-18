@@ -13,6 +13,7 @@ use App\Models\CountryMaster;
 use App\Models\UserRoleMaster;
 use App\Models\PermissionsMasters;
 use App\Models\UserTypeMaster;
+use App\Models\Permissions;
 //*************Traits****************************
 use \App\Traits\Validation;
 //*************Services****************************
@@ -65,6 +66,7 @@ class RolesController extends Controller {
         $data = $this->RolesClientServices->save($request);
         echo json_encode($data);
     }
+
     public function save_permission(Request $request) {
 
         $validator = $this->SavePermissionValidate($request);
@@ -85,7 +87,6 @@ class RolesController extends Controller {
             return redirect('/client/permissions')->with('back_message', 'You are not authorized to access this page.');
         }
         $data['permissionsMaster'] = PermissionsMasters::where('status', 1)->where('module_type', 'Client')->where('status', 1)->get();
-
 
         return view('Client.Role.edit', $data);
     }
@@ -121,5 +122,14 @@ class RolesController extends Controller {
         UserRoleMaster::where('id', $id)->delete();
 
         echo json_encode(array('status' => true, 'message' => "Record Deleted successfully"));
+    }
+
+    public function get_permission(Request $request) {
+
+        $data['permissionsMaster'] = \App\Models\Permissions::where('role_id', $request->role_id)->get();
+
+        echo json_encode(array(
+            'html' => view('Client.User.Role.list', $data)->render()
+        ));
     }
 }

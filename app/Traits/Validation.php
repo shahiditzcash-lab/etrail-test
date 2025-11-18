@@ -50,13 +50,10 @@ trait Validation {
             'username' => 'required',
             'email' => 'required|email',
             'mobile_number' => 'required',
-            'country_id' => 'required|not_in:0',
-            'state_id' => 'required|not_in:0',
-            'city_id' => 'required|not_in:0',
-            'postal_code' => 'required|digits:6',
+
+
             'role_id' => 'required|not_in:0',
-            'gender' => 'required|not_in:0',
-            'status' => 'required|not_in:0',
+             'status' => 'required|not_in:0',
         ];
 
         if (empty($request->edit_id)) {

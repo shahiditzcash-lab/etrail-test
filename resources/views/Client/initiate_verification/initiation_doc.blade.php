@@ -86,25 +86,26 @@
 
                             <form action="{{url('/client/initiate_verification/save_single_case_collect_document')}}" method="post" id="save_form" enctype="multipart/form-data" class="validation-wizard wizard-circle">
                                 @csrf
-                                <input type="hidden" name="initiate_type" id="initiate_type" value="0"/>
+                                <input type="hidden" name="initiate_verification" id="initiate_verification" value=""/>
+                                <input type="hidden" name="initiate_type" id="initiate_type" value=""/>
                                 <input type="hidden" name='pricing_plan_id' id='pricing_plan_id' value="" placeholder="pricing_plan_id"/>
                                 <input type="hidden" name="single_case_with_upload_document" id="single_case_with_upload_document"  value="single_case_with_upload_document" />
                                 <input type="hidden" name="pricing_type" id="pricing_type" value="{{$users->pricing_type}}"/>
                                 <!-- Step 1 -->
-                                <h6>Initiation & Docs</h6>
+                                <h6>Initiation Verification</h6>
                                 <section>
 
 
                                     <div class=" ">
-                                        <h3 class="card-title fw-semibold">Step 1: Initiation Details</h3>
+                                        <h3 class="card-title fw-semibold">Step 1: Initiation Verification</h3>
                                         <p class="card-subtitle mb-4">Choose Type of verification and how document will be collected.</p>
                                         <div class="row">
                                             <div class="col-md-12 col-lg-12 mb-3">
                                                 <h5>Initiation Type</h5>
                                             </div>
-                                            <div class="col-md-6 col-lg-6 initiate_type" data-id='0'>
+                                            <div class="col-md-6 col-lg-6 initiate_verification" data-name='single'>
                                                 <div class="card rounded-3 card-hover">
-                                                    <div class="card-body select-box active">
+                                                    <div class="card-body select-box">
                                                         <center><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="6" r="4"/><path stroke-linecap="round" d="M21 10h-2m0 0h-2m2 0V8m0 2v2m-1.002 6q.002-.246.002-.5c0-2.485-3.582-4.5-8-4.5s-8 2.015-8 4.5S2 22 10 22c2.231 0 3.84-.157 5-.437"/></g></svg></center>
 
                                                         <center><p class="mt-2">Single Verification</p></center>
@@ -113,7 +114,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6 col-lg-6 initiate_type" data-id='2'>
+                                            <div class="col-md-6 col-lg-6 initiate_verification" data-name='multiple'>
                                                 <div class="card rounded-3 card-hover">
                                                     <div class="card-body select-box">
                                                         <center><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="6" r="4"/><path stroke-linecap="round" d="M15 9a3 3 0 1 0 0-6M5.89 20.584C6.825 20.85 7.882 21 9 21c3.866 0 7-1.79 7-4s-3.134-4-7-4s-7 1.79-7 4c0 .345.077.68.22 1M18 14c1.754.385 3 1.359 3 2.5c0 1.03-1.014 1.923-2.5 2.37"/></g></svg></center>
@@ -125,16 +126,54 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-12 col-lg-12 mb-3 ">
-                                                <h6>Document Collection Method</h6>
+                                    </div>
+
+
+
+
+                                </section>
+                                <h6>Initiation Case</h6>
+                                <section>
+
+                                    <div class=" ">
+                                        <h3 class="card-title fw-semibold">Step 2: Initiation Case</h3>
+                                        <p class="card-subtitle mb-4">Choose Type of verification and how document will be collected.</p>
+                                        <div class="row single_inititate">
+                                            <div class="col-md-12 col-lg-12 mb-3">
+                                                <h5>Initiation Case</h5>
+                                            </div>
+                                            <div class="col-md-6 col-lg-6 initiate_type" data-id='0'>
+                                                <div class="card rounded-3 card-hover">
+                                                    <div class="card-body select-box active">
+                                                        <center><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="6" r="4"/><path stroke-linecap="round" d="M21 10h-2m0 0h-2m2 0V8m0 2v2m-1.002 6q.002-.246.002-.5c0-2.485-3.582-4.5-8-4.5s-8 2.015-8 4.5S2 22 10 22c2.231 0 3.84-.157 5-.437"/></g></svg></center>
+
+                                                        <center><p class="mt-2">Single Candidate Verifications</p></center>
+
+                                                        <center><p class="mt-1">Collect Document Through Candidate</p></center>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div class="col-md-6 col-lg-6 initiate_type" data-id='1'>
                                                 <div class="card rounded-3 card-hover">
                                                     <div class="card-body select-box">
                                                         <center><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.25a.75.75 0 0 1 .57.262l3 3.5a.75.75 0 1 1-1.14.976l-1.68-1.96V15a.75.75 0 0 1-1.5 0V4.027L9.57 5.988a.75.75 0 1 1-1.14-.976l3-3.5A.75.75 0 0 1 12 1.25M6.996 8.252a.75.75 0 0 1 .008 1.5c-1.093.006-1.868.034-2.457.142c-.566.105-.895.272-1.138.515c-.277.277-.457.666-.556 1.4c-.101.755-.103 1.756-.103 3.191v1c0 1.436.002 2.437.103 3.192c.099.734.28 1.122.556 1.4c.277.276.665.456 1.4.555c.754.102 1.756.103 3.191.103h8c1.435 0 2.436-.001 3.192-.103c.734-.099 1.122-.279 1.399-.556s.457-.665.556-1.399c.101-.755.103-1.756.103-3.192v-1c0-1.435-.002-2.436-.103-3.192c-.099-.733-.28-1.122-.556-1.399c-.244-.243-.572-.41-1.138-.515c-.589-.108-1.364-.136-2.457-.142a.75.75 0 1 1 .008-1.5c1.082.006 1.983.032 2.72.167c.758.14 1.403.405 1.928.93c.602.601.86 1.36.982 2.26c.116.866.116 1.969.116 3.336v1.11c0 1.368 0 2.47-.116 3.337c-.122.9-.38 1.658-.982 2.26s-1.36.86-2.26.982c-.867.116-1.97.116-3.337.116h-8.11c-1.367 0-2.47 0-3.337-.116c-.9-.121-1.658-.38-2.26-.982s-.86-1.36-.981-2.26c-.117-.867-.117-1.97-.117-3.337v-1.11c0-1.367 0-2.47.117-3.337c.12-.9.38-1.658.981-2.26c.525-.524 1.17-.79 1.928-.929c.737-.135 1.638-.161 2.72-.167" clip-rule="evenodd"/></svg></center>
-                                                        <center><p class="mt-2">I will upload Documents</p></center>
+                                                        <center><p class="mt-2">I will upload Documents with Single Candidate</p></center>
                                                         <center><p class="mt-1">upload the candidate's document file now.</p></center>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row multiple_initiate">
+
+                                            <div class="col-md-6 col-lg-6 initiate_type" data-id='2'>
+                                                <div class="card rounded-3 card-hover">
+                                                    <div class="card-body select-box">
+                                                        <center><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="6" r="4"/><path stroke-linecap="round" d="M15 9a3 3 0 1 0 0-6M5.89 20.584C6.825 20.85 7.882 21 9 21c3.866 0 7-1.79 7-4s-3.134-4-7-4s-7 1.79-7 4c0 .345.077.68.22 1M18 14c1.754.385 3 1.359 3 2.5c0 1.03-1.014 1.923-2.5 2.37"/></g></svg></center>
+
+                                                        <center><p class="mt-2">Multiple Candidate Verifications</p></center>
+
+                                                        <center><p class="mt-1">Collect Document Through Candidate</p></center>
                                                     </div>
                                                 </div>
                                             </div>
@@ -159,12 +198,11 @@
                                 <h6>Pricing Info</h6>
                                 <section>
                                     <div class=" ">
-                                        <h3 class="card-title fw-semibold">Step 2: Pricing Info</h3>
+                                        <h3 class="card-title fw-semibold">Step 3: Pricing Info</h3>
                                         <p class="card-subtitle mb-4">Choose Type of pricing type either Package or Check.</p>
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="mt-3">
-
                                                     @if($users->pricing_type == 1 ||   $users->pricing_type == 4)
                                                     <input type="radio" class="btn-check pricing_type" name="pricing_type" id="pricing_type_package" value="1" autocomplete="off"/>
                                                     <label class="btn btn-outline-primary " for="pricing_type_package">Package</label>
@@ -174,7 +212,6 @@
                                                     <label class="btn btn-outline-warning " for="pricing_type_check">Check</label>
                                                     @endif
                                                 </div>
-
                                             </div>
                                         </div>
                                         <div class="row mt-3" id="pricing_type_div">
@@ -234,7 +271,11 @@
                                                         <div class="my-1">
                                                             <center>  <img src="{{url('/')}}/uploads/pricing/silver.png" alt="modernize-img" class="img-fluid" width="80" height="80"></center>
                                                         </div>
-                                                        <h4 class="fw-bolder mb-1">Candidate</h4>
+                                                        <h4 class="fw-bolder mb-1">Candidate
+                                                            <a href="javascript:;" style="float: right;margin-right: 39px;">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M10 21.995c-3.413-.03-5.295-.219-6.536-1.46C2 19.072 2 16.714 2 12s0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464c.974.974 1.3 2.343 1.41 4.536"/><path fill="currentColor" d="M2.5 7.25a.75.75 0 0 0 0 1.5zm19.5 0H2.5v1.5H22z"/><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M10.5 2.5L7 8m10-5.5L13.5 8"/><path stroke="currentColor" stroke-width="1.5" d="m18.562 13.935l.417-.417a1.77 1.77 0 1 1 2.503 2.503l-.417.417m-2.503-2.503s.052.887.834 1.669s1.669.834 1.669.834m-2.503-2.503l-3.835 3.835c-.26.26-.39.39-.5.533a3 3 0 0 0-.338.545c-.078.164-.136.338-.252.686l-.372 1.116l-.12.36m7.92-4.572l-3.835 3.835c-.26.26-.39.39-.533.5a3 3 0 0 1-.545.338c-.164.078-.338.136-.686.252l-1.116.372l-.36.12m0 0l-.362.12a.477.477 0 0 1-.604-.603l.12-.361m.845.844l-.844-.844"/></g></svg>
+                                                            </a>
+                                                        </h4>
                                                         <ul class="list-unstyled mt-2 candidate_preview">
                                                         </ul>
                                                     </div>
@@ -379,6 +420,26 @@ setTimeout(function () {
     $('.initiate_verification_nav').addClass('active');
 }, 200);
 
+$('body').on('click', '.initiate_verification', function () {
+    type_name = $(this).attr('data-name');
+    $('#initiate_verification').val(type_name)
+    if (type_name == "single") {
+        $('.single_inititate').show();
+        $('.multiple_initiate').hide();
+    }
+    if (type_name == "multiple") {
+        $('.single_inititate').hide();
+        $('.multiple_initiate').show();
+    }
+});
+$('body').on('click', '.sub_check', function () {
+    id = $(this).attr('data-id');
+    $(".sub_check_"+id).slideToggle("slow");
+});
+
+
+
+
 $(document).on('click', '.select-box', function () {
     $('.select-box').removeClass('active');
     $(this).addClass('active');
@@ -420,6 +481,9 @@ $(document).on('click', '.initiate_type', function () {
 
 });
 
+//$(document).on('click', '.change_package', function () {
+//    $('#step2').click();
+//});
 $(document).on('click', '.choose_plan', function () {
 
     var pricing_plan_id = $(this).attr('data-id');
@@ -430,6 +494,8 @@ $(document).on('click', '.choose_plan', function () {
 
     if (pricing_type == 1 || pricing_type == 4) {
         pricing_html = $('.choose_plan_' + pricing_plan_id).html();
+       // pricing_html += '<a class="btn btn-primary fw-bolder py-6 w-100 text-capitalize mt-3 change_package" >Change Package</a>';
+
 
         $('.plan_preview').html(pricing_html);
         $('.box_choose_plan').removeClass('highlight-card');
@@ -515,16 +581,18 @@ $('body').on('click', '.pricing_type', function () {
     console.log(selectedType);
 
     if (selectedType == 2) {
-//load_check(selectedType);
         $('#pricing_plan_id').removeAttr('required');
     }
-
     if (selectedType == 1) {
         $('#pricing_plan_id').attr('required');
     }
     load_check(selectedType);
 
 });
+
+if (pricing_type == 4) {
+    load_check(1);
+}
 if (pricing_type == 2) {
     load_check(pricing_type);
 }
@@ -700,10 +768,23 @@ function load_check(selectedType) {
                 onStepChanging: function (event, currentIndex, newIndex) {
 
 
+                    var initiate_verification = $('#initiate_verification').val();
                     var initiate_type = $('#initiate_type').val();
                     var pricing_type = $('#pricing_type').val();
-                     console.log("----------- " + currentIndex + " " + newIndex + "  " + pricing_type);
-                    if (currentIndex == 1) {
+                    console.log("----------- " + currentIndex + " " + newIndex + "  " + pricing_type);
+                    if (newIndex == 1 ) {
+                            if (!initiate_verification) {
+                                toastr.error("Please select at least one Initiate Verification!", "");
+                                return false;
+                            }
+                        }
+                    if (newIndex == 2 ) {
+                            if (!initiate_type) {
+                                toastr.error("Please select at least one Initiate Case!", "");
+                                return false;
+                            }
+                        }
+                    if (currentIndex == 2 && newIndex != 1) {
                         if (pricing_type == 1 || pricing_type == 4) {
                             pricing_plan_id = $('#pricing_plan_id').val();
                             if (!pricing_plan_id) {
@@ -713,7 +794,7 @@ function load_check(selectedType) {
 
                         }
                     }
-                    if (newIndex == 2) {
+                    if (newIndex == 4) {
                         $('.choose_plan').hide();
 
                         if (initiate_type == 2 || initiate_type == 3) {
@@ -737,7 +818,7 @@ function load_check(selectedType) {
                         }, 1000);
                     }
                     console.log("Next : " + currentIndex + " " + newIndex)
-                    if (currentIndex == 2) {
+                    if (currentIndex == 3) {
                         candidate_title = $('#candidate_title').val();
                         candidate_name = $('#candidate_name').val();
                         candidate_mobile_number = $('#candidate_mobile_number').val();

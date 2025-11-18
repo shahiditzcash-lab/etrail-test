@@ -52,7 +52,7 @@
                                     <th>Name</th>
 
                                     <th>Mobile Number</th>
-                                    <th>Gender</th>
+                                    <!--<th>Gender</th>-->
                                     <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>

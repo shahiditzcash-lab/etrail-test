@@ -192,9 +192,9 @@ class InitiatedVerificationController extends Controller {
                             'case_check_masters.case_check_name',
                             'case_check_masters.check_code',
                             'case_check_masters.category_id',
-                    )
+                    )->groupBy('client_checks_packages.case_check_masters_id')
                     ->get();
-
+ 
             $grouped = [];
             foreach ($CaseCheckMasters as $item) {
                 $catId = $item['category_name'];

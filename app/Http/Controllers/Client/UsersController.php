@@ -70,7 +70,7 @@ class UsersController extends Controller {
         $data['results'] = [];
 
         $data['country'] = CountryMaster::where('status', 1)->orderBy('country_name', 'desc')->get();
-        $data['role'] = UserRoleMaster::where('status', 1)->where('display_for', 'client')->orderBy('user_role_name', 'desc')->get();
+        $data['role'] = UserRoleMaster::where('status', 1)->where('display_for', 'client')->where('created_by',  getCurrentUser()['id'])->orderBy('user_role_name', 'desc')->get();
         $data['UserTypeMaster'] = UserTypeMaster::where('status', 1)->orderBy('user_type_name', 'asc')->get();
 
         return view('Client.User.edit', $data);

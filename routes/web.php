@@ -191,11 +191,12 @@ Route::middleware(['auth', 'client'])->prefix('client')->group(function () {
     Route::get('/roles', [RolesClientController::class, 'index'])->name('roles');
     Route::post('/roles/list', [RolesClientController::class, 'list'])->name('roles.list');
     Route::get('/roles/edit', [RolesClientController::class, 'edit'])->name('roles.edit');
+    Route::post('/roles/get_permission', [RolesClientController::class, 'get_permission'])->name('roles.get_permission');
 
     Route::post('/roles/save_permission', [RolesClientController::class, 'save_permission'])->name('roles.save_permission');
     Route::post('/roles/save', [RolesClientController::class, 'save'])->name('roles.save');
     Route::post('/roles/delete_record', [RolesClientController::class, 'delete_record'])->name('roles.delete_record');
- 
+
 });
 
 Route::middleware(['auth', 'candidate'])->prefix('candidate')->group(function () {

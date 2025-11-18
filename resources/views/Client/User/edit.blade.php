@@ -47,195 +47,189 @@ $status = !empty($results->status) ? $results->status : '';
     <div class="container-fluid">
         <div class="datatables">
             <!-- start Zero Configuration -->
-            <div class="card">
-                <div class="card-body">
-                    <div class="card">
-                        <div class="card-header text-bg-primary">
-                            <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif Team Users</h4>
-                        </div>
-                        <form action="{{url('/client/users/save')}}" method="post" id="save_form" enctype="multipart/form-data">
-                            @csrf
-                            <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
-                            <div>
-                                <div class="card-body">
-                                    <!--<h4 class="card-title">Person Info</h4>-->
-                                    <div class="row pt-3">
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">User Name</label>
-                                                <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
-                                                <small class="form-control-feedback text-danger" id="error-username" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email</label>
-                                                <input type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
-                                                <small class="form-control-feedback text-danger" id="error-email">
+            <form action="{{url('/client/users/save')}}" method="post" id="save_form" enctype="multipart/form-data">
+                @csrf
+                <input type='hidden' name='edit_id' id='edit_id' value='{{$id}}'/>
+                <div class="card">
+                    <div class="card-header text-bg-primary">
+                        <h4 class="text-white">@if(!empty($id)) Edit @else Add @endif Team Users</h4>
+                    </div>
+                    <div>
+                        <div class="card-body">
+                            <!--<h4 class="card-title">Person Info</h4>-->
+                            <div class="row pt-3">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">User Name</label>
+                                        <input value="{{$username}}" type="text" id="username" name="username" class="form-control" placeholder="User Name" >
+                                        <small class="form-control-feedback text-danger" id="error-username" >
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <!--/span-->
-                                        <div class="col-md-4">
-                                            <div class="mb-3 "> <!--has-danger-->
-                                                <label class="form-label">Mobile Number</label>
-                                                <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" maxlength="10" >
-                                                <small class="form-control-feedback text-danger" id="error-mobile_number" >
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="text" id="email" name="email" class="form-control" placeholder="Email" value="{{$user_email}}" >
+                                        <small class="form-control-feedback text-danger" id="error-email">
 
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <!--/span-->
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Password</label>
-                                                <input type="text" id="password" name="password" class="form-control" placeholder="Password" >
-                                                <small class="form-control-feedback text-danger" id="error-password" >
+                                        </small>
+                                    </div>
+                                </div>
+                                <!--/span-->
+                                <div class="col-md-4">
+                                    <div class="mb-3 "> <!--has-danger-->
+                                        <label class="form-label">Mobile Number</label>
+                                        <input  value="{{$user_mobile}}" type="text" id="mobile_number" name="mobile_number" class="form-control number_allowed_only" placeholder="Ex:XXXXXXXXX" maxlength="10" >
+                                        <small class="form-control-feedback text-danger" id="error-mobile_number" >
 
-                                                </small>
-                                            </div>
-                                        </div>
+                                        </small>
+                                    </div>
+                                </div>
+                                <!--/span-->
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="text" id="password" name="password" class="form-control" placeholder="Password" >
+                                        <small class="form-control-feedback text-danger" id="error-password" >
 
-                                        <div class="col-md-4">
-                                            <div class="mb-3 has-success">
-                                                <label class="form-label">Gender</label>
-                                                <select class="form-select" name="gender" id="gender" >
-                                                    <option value="0">--Select Gender--</option>
-                                                    <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
-                                                    <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-gender" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Country</label>
-                                                <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
-                                                    <option value="0">--Select Country--</option>
-                                                    @foreach($country as $row)
-                                                    <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-country_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">State</label>
-                                                <select class="select2 form-control" id="state_id" name="state_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-state_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">City</label>
-                                                <select class="select2 form-control"  id="city_id" name="city_id"   >
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-city_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Postal Code</label>
-                                                <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" maxlength="6">
-                                                <small class="form-control-feedback text-danger" id="error-postal_code" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-
-
-
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Role</label>
-                                                <select id="role_id" name="role_id" class="select2 form-control"  tabindex="1" >
-                                                    <option value="">--Select Role--</option>
-                                                    @foreach($role as $row)
-                                                    <option value="{{$row->id}}" @if($row->id == $user_role) selected="selected" @endif>{{$row->user_role_name}}</option>
-                                                    @endforeach
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-role_id" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status</label>
-                                                <select id="status" name="status" class="select2 form-control" tabindex="1" >
-                                                    <option value="">--Select Status--</option>
-                                                    <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
-                                                    <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
-                                                </select>
-                                                <small class="form-control-feedback text-danger" id="error-status" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div class="mb-3">
-                                                <label class="form-label">Profile Image</label>
-                                                <input class="form-control" type="file" name="profile_image" id="profile_image" accept="image/png, image/gif, image/jpeg" >
-                                                <small class="form-control-feedback text-danger" id="error-profile_image" >
-
-                                                </small>
-                                            </div>
-                                        </div>
-<!--                                        <div class="col-md-12">
-                                            <label class="form-label">Department</label>
-                                            <div class="row">
-                                                @foreach($UserTypeMaster as  $row)
-                                                <div class="col-md-3">
-                                                    <div class="mb-3">
-                                                        <div class="form-check form-check-inline">
-                                                            <input class="form-check-input success" id="user_type" name="user_type[]" type="checkbox" id="success2-check{{$row->user_type_id}}" value="{{$row->user_type_id}}" @if(in_array($row->user_type_id,$user_type_array)) checked="" @endif>
-                                                            <label class="form-check-label" for="success2-check{{$row->user_type_id}}">{{$row->user_type_name}}</label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @endforeach
-                                            </div>
-                                        </div>-->
-
-                                        <div class="col-md-12">
-                                            <div id="error_message"></div>
-                                        </div>
+                                        </small>
                                     </div>
                                 </div>
 
-                                <div class="form-actions">
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3 has-success">
+                                        <label class="form-label">Gender</label>
+                                        <select class="form-select" name="gender" id="gender" >
+                                            <option value="0">--Select Gender--</option>
+                                            <option value="1" @if($gender == 1) selected="selected" @endif>Male</option>
+                                            <option value="2" @if($gender == 2) selected="selected" @endif>Female</option>
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-gender" >
 
-                                    <div class="card-body border-top">
-                                        <button type="submit" class="btn btn-primary" id='submit_button' name='submit_button'>
-                                            Save
-                                        </button>
-                                        <a type="button" class="btn bg-danger-subtle text-danger ms-6" href="{{url('/client/users')}}">
-                                            Cancel
-                                        </a>
+                                        </small>
                                     </div>
+                                </div>
+
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label">Country</label>
+                                        <select class="select2 form-control" id="country_id" name="country_id" placeholder="Country" >
+                                            <option value="0">--Select Country--</option>
+                                            @foreach($country as $row)
+                                            <option value="{{$row->country_id}}" @if($country_id == $row->country_id) selected="selected" @endif>{{$row->country_name}}</option>
+                                            @endforeach
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-country_id" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label">State</label>
+                                        <select class="select2 form-control" id="state_id" name="state_id"   >
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-state_id" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label">City</label>
+                                        <select class="select2 form-control"  id="city_id" name="city_id"   >
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-city_id" >
+
+                                        </small>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label">Postal Code</label>
+                                        <input value="{{$postal_code}}" type="text" id="postal_code" name="postal_code" class="form-control number_allowed_only" placeholder="Postal Code" maxlength="6">
+                                        <small class="form-control-feedback text-danger" id="error-postal_code" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Status</label>
+                                        <select id="status" name="status" class="select2 form-control" tabindex="1" >
+                                            <option value="">--Select Status--</option>
+                                            <option value="1" @if($status == 1) selected="selected" @endif>Active</option>
+                                            <option value="2" @if($status == 2) selected="selected" @endif>In-Active</option>
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-status" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label">Profile Image</label>
+                                        <input class="form-control" type="file" name="profile_image" id="profile_image" accept="image/png, image/gif, image/jpeg" >
+                                        <small class="form-control-feedback text-danger" id="error-profile_image" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" >
+                                    <hr/>
+                                </div>
+                                <div class="col-md-4" >
+                                    <div class="mb-3" style="width: 300px">
+                                        <h4 class="fs-5 mb-3">Role</h4>
+                                        <hr/>
+                                        <!--<label class="form-label">Role</label>-->
+                                        <select id="role_id" name="role_id" class="select2 form-control"  tabindex="1" >
+                                            <option value="">--Select Role--</option>
+                                            @foreach($role as $row)
+                                            <option value="{{$row->id}}" @if($row->id == $user_role) selected="selected" @endif>{{$row->user_role_name}}</option>
+                                            @endforeach
+                                        </select>
+                                        <small class="form-control-feedback text-danger" id="error-role_id" >
+
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="col-md-8" >
+                                    <h4 class="fs-5 mb-3">Permission</h4>
+                                    <hr/>
+                                    <div id="load_permission">
+
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-12">
+                                    <div id="error_message"></div>
                                 </div>
                             </div>
-                        </form>
+                        </div>
+
+                        <div class="form-actions">
+
+                            <div class="card-body border-top">
+                                <button type="submit" class="btn btn-primary" id='submit_button' name='submit_button'>
+                                    Save
+                                </button>
+                                <a type="button" class="btn bg-danger-subtle text-danger ms-6" href="{{url('/client/users')}}">
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+            </form>
         </div>
+
     </div>
 </div>
 
@@ -262,7 +256,7 @@ $status = !empty($results->status) ? $results->status : '';
 
 <script>
 setTimeout(function () {
-    $('.settings_nav').addClass('active');
+    $('.teams_nav').addClass('active');
 }, 200);
 
 var selected_state_id = "{{$state_id}}";
@@ -328,6 +322,34 @@ function load_city() {
         }
     });
 }
+$('body').on('change', '#role_id', function () {
+    load_permission();
+});
+load_permission();
+function load_permission() {
+    role_id = $('#role_id').val();
+
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+    var action_url = "{{ url('/client/roles/get_permission') }}";
+    $.ajax({
+        type: 'POST',
+        url: action_url,
+        data: {
+            role_id: role_id
+        },
+        dataType: "json",
+        success: (data) => {
+            $('#load_permission').html(data.html);
+        },
+        error: function (data) {
+
+        }
+    });
+}
 
 $('#save_form').on('submit', (function (e) {
     e.preventDefault();
@@ -351,7 +373,7 @@ $('#save_form').on('submit', (function (e) {
 
             if (data.status == true) {
                 $('#error_message').html('<center><h4 class="text-success">' + data.message + '</h4></center>');
-                  toastr.success("Record saved Successfully", "");
+                toastr.success("Record saved Successfully", "");
                 setTimeout(function () {
                     window.location.href = "{{url('/client/users')}}";
                 }, 1000);

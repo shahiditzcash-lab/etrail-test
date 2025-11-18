@@ -1,6 +1,9 @@
+
 <div class="row">
-    <div class="col-md-12 mb-2">
-        <h5>General Info</h5>
+    <div class="col-md-12 mb-3">
+        <h5 class="mb-1 badge  bg-secondary-subtle text-secondary" style="padding: 10px 10px 10px 10px;font-size:20px;">
+            General Info
+        </h5>
     </div>
     <div class="col-md-4">
         <div class="mb-3">
@@ -60,9 +63,10 @@
 </div>
 <hr/>
 <div class="row">
-    <div class="col-md-12 mb-2">
-
-        <h5>Optional Info </h5>
+    <div class="col-md-12 mb-3">
+        <h5 class="mb-1 badge  bg-secondary-subtle text-secondary" style="padding: 10px 10px 10px 10px;font-size:20px;">
+            Optional Info
+        </h5>
     </div>
     <div class="col-md-4">
         <div class="mb-3">

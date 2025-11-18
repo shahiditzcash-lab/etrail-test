@@ -24,13 +24,13 @@ $filePath = public_path('uploads/' . $row->profile_image);
     </th>
 
     <th>{{$row->mobile}}</th>
-    <th>
+<!--    <th>
 
         @if($row->gender == 1) Male @endif
         @if($row->gender == 2) Female @endif
 
 
-    </th>
+    </th>-->
     <th>{{$row->user_role_name}}</th>
     <th>
         @if($row->status == 1)
